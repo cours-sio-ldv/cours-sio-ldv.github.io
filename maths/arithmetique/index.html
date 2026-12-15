@@ -1,0 +1,4810 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../systemes-numeration/">
+      
+      
+        <link rel="next" href="../congruences/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Arithmetique - cours-sio-ldv</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/pdf.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#larithmetique" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../.." title="cours-sio-ldv" class="md-header__button md-logo" aria-label="cours-sio-ldv" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            cours-sio-ldv
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Arithmetique
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Passer en mode clair"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Passer en mode clair" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Passer en mode sombre"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Passer en mode sombre" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="cours-sio-ldv" class="md-nav__button md-logo" aria-label="cours-sio-ldv" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    cours-sio-ldv
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CEJM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CEJM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-imperfections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vue d'ensemble
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-concurrence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-marches/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Marchés
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-agents-economiques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents économiques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-vue-ensemble/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vue d'ensemble Th1 Q1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q2-clauses-du-contrat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clauses du contrat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q2-effets-et-inexecution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Effets et inexecution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q2-formation-du-contrat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formation du contrat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q2-validite-du-contrat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validite du contrat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-finalites-et-rse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finalites et RSE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-logiques-entrepreneuriale-manageriale/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logique entrepreneuriale manageriale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-methode-et-cas-decathlon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Méthode et cas décathlon
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-parties-prenantes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parties prenantes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-performance-indicateurs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance indicateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-schema-notionnel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Th1 Schéma notionnel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cybersécurité
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cybersécurité
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Humez
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Humez
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cybersecurite/humez/menaces-attaques-services-en-ligne/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Menace attaques services en ligne
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dassonville
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dassonville
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cybersecurite/dassonville/temp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Développement
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Développement
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Java
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-variables-saisie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variables & Saisie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-caracteres-chaines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caractères & Chaines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-conditions-booleens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conditions & Booléens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-boucles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boucles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-tableaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tableaux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-procedures-fonctions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Procédures fonctions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maths
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Maths
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../systemes-numeration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Système Numération
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arithmetique
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arithmetique
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#plan-du-cours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plan du cours
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-la-division-euclidienne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. La division euclidienne
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. La division euclidienne">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lidee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'idée
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Définition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#le-theoreme-un-seul-resultat-possible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le théorème : un seul résultat possible
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#autres-exemples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Autres exemples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avec-un-programme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avec un programme
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-multiples-et-diviseurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Multiples et diviseurs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Multiples et diviseurs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#definition_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Définition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemples-a-savoir-completer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemples à savoir compléter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-criteres-de-divisibilite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les critères de divisibilité
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deux-propositions-utiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deux propositions utiles
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-les-nombres-premiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Les nombres premiers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Les nombres premiers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#definition_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Définition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trouver-les-nombres-premiers-le-crible-deratosthene" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trouver les nombres premiers : le crible d'Ératosthène
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pourquoi-les-nombres-premiers-sont-importants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi les nombres premiers sont importants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deux-theoremes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deux théorèmes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consequence-comment-savoir-si-un-nombre-est-premier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conséquence : comment savoir si un nombre est premier
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-decomposer-un-nombre-et-compter-ses-diviseurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Décomposer un nombre et compter ses diviseurs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Décomposer un nombre et compter ses diviseurs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-la-decomposition-en-facteurs-premiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 La décomposition en facteurs premiers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-compter-les-diviseurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Compter les diviseurs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-lister-tous-les-diviseurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Lister tous les diviseurs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-le-pgcd-et-les-nombres-premiers-entre-eux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Le PGCD et les nombres premiers entre eux
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Le PGCD et les nombres premiers entre eux">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#definition_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Définition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#methode-1-lister-les-diviseurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Méthode 1 : lister les diviseurs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#methode-2-la-decomposition-en-facteurs-premiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Méthode 2 : la décomposition en facteurs premiers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#methode-3-lalgorithme-deuclide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Méthode 3 : l'algorithme d'Euclide
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nombres-premiers-entre-eux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nombres premiers entre eux
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-quoi-sert-le-pgcd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À quoi sert le PGCD ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-le-ppcm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Le PPCM
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Le PPCM">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#definition_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Définition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#methode-1-lister-les-multiples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Méthode 1 : lister les multiples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#methode-2-la-decomposition-en-facteurs-premiers_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Méthode 2 : la décomposition en facteurs premiers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#une-relation-pratique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Une relation pratique
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-quoi-sert-le-ppcm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À quoi sert le PPCM ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-larithmetique-en-programmation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. L'arithmétique en programmation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../congruences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Congruences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../calcul-matriciel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calcul matriciel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maths Approfondies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Maths Approfondies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths-appro/statistiques-une-variable/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistiques une variable
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths-appro/statistiques-deux-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistiques deux variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths-appro/statistiques-ajustement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistiques ajustement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths-appro/probabilites-conditionnelles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Probabilités conditionnelles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths-appro/denombrement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dénombrement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Réseau
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Réseau
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/architecture-reseaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Réseau
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/adresse-ip-classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adresse IP classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/adresse-ip-cidr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adresse IP CIDR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/sous-reseaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sous-réseaux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/client-serveur-et-ports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client serveur et ports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/modeles-osi-tcp-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modèles OSI TCP IP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/tcp-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/protocole-ftp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocole FTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Système
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Système
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_1" id="__nav_8_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Humez
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Humez
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/humez/sql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cousien
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cousien
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/cousien/chemins-absolu-relatif/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chemins absolu et relatif
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/cousien/commandes-ms-dos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commandes MS-DOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/cousien/jokers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les jokers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/cousien/commandes-batch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commandes Batch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#plan-du-cours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plan du cours
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-la-division-euclidienne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. La division euclidienne
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. La division euclidienne">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lidee" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L'idée
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Définition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#le-theoreme-un-seul-resultat-possible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le théorème : un seul résultat possible
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#autres-exemples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Autres exemples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avec-un-programme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Avec un programme
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-multiples-et-diviseurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Multiples et diviseurs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Multiples et diviseurs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#definition_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Définition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemples-a-savoir-completer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemples à savoir compléter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-criteres-de-divisibilite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les critères de divisibilité
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deux-propositions-utiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deux propositions utiles
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-les-nombres-premiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Les nombres premiers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Les nombres premiers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#definition_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Définition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#trouver-les-nombres-premiers-le-crible-deratosthene" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trouver les nombres premiers : le crible d'Ératosthène
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pourquoi-les-nombres-premiers-sont-importants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi les nombres premiers sont importants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deux-theoremes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deux théorèmes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consequence-comment-savoir-si-un-nombre-est-premier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conséquence : comment savoir si un nombre est premier
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-decomposer-un-nombre-et-compter-ses-diviseurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Décomposer un nombre et compter ses diviseurs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Décomposer un nombre et compter ses diviseurs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-la-decomposition-en-facteurs-premiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 La décomposition en facteurs premiers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-compter-les-diviseurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Compter les diviseurs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-lister-tous-les-diviseurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Lister tous les diviseurs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-le-pgcd-et-les-nombres-premiers-entre-eux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Le PGCD et les nombres premiers entre eux
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Le PGCD et les nombres premiers entre eux">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#definition_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Définition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#methode-1-lister-les-diviseurs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Méthode 1 : lister les diviseurs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#methode-2-la-decomposition-en-facteurs-premiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Méthode 2 : la décomposition en facteurs premiers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#methode-3-lalgorithme-deuclide" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Méthode 3 : l'algorithme d'Euclide
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nombres-premiers-entre-eux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nombres premiers entre eux
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-quoi-sert-le-pgcd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À quoi sert le PGCD ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-le-ppcm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Le PPCM
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Le PPCM">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#definition_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Définition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#methode-1-lister-les-multiples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Méthode 1 : lister les multiples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#methode-2-la-decomposition-en-facteurs-premiers_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Méthode 2 : la décomposition en facteurs premiers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#une-relation-pratique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Une relation pratique
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-quoi-sert-le-ppcm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À quoi sert le PPCM ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-larithmetique-en-programmation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. L'arithmétique en programmation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Accueil
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../systemes-numeration/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Maths
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="larithmetique">L'arithmétique<a class="headerlink" href="#larithmetique" title="Permanent link">&para;</a></h1>
+<p>L'arithmétique, c'est l'étude des <strong>nombres entiers</strong> : on les découpe, on cherche ce qui les compose, on regarde ce qu'ils ont en commun. En informatique, on s'en sert tout le temps : trouver le reste d'une division (<code>%</code>), vérifier qu'un nombre est pair, simplifier une fraction, planifier des tâches qui se répètent, chiffrer des données avec le système <strong>RSA</strong>...</p>
+<div class="admonition tip">
+<p class="admonition-title">L'idée à retenir pour tout le chapitre</p>
+<p>Un entier peut être <strong>découpé en briques</strong> : ses <strong>diviseurs</strong>. Les briques les plus petites, celles qu'on ne peut plus découper, sont les <strong>nombres premiers</strong>. Presque tout le chapitre consiste à utiliser ces briques pour comparer deux nombres : ce qu'ils ont <strong>en commun</strong> (PGCD) et ce qu'il faut pour les <strong>faire coïncider</strong> (PPCM).</p>
+</div>
+<h2 id="plan-du-cours">Plan du cours<a class="headerlink" href="#plan-du-cours" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Partie</th>
+<th>Contenu</th>
+<th>Exercices liés</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>La division euclidienne</td>
+<td>Exercices 1, 2 et 3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Multiples et diviseurs</td>
+<td>Exercices 4, 5, 6, 7 et 8</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Les nombres premiers</td>
+<td>Exercices 9 et 10</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Décomposer un nombre et compter ses diviseurs</td>
+<td>Exercices 11 et 12</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Le PGCD et les nombres premiers entre eux</td>
+<td>Exercices 13 et 14</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Le PPCM</td>
+<td>Exercice 15</td>
+</tr>
+<tr>
+<td>7</td>
+<td>L'arithmétique en programmation</td>
+<td>(dans le cours)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Et la suite ?</p>
+<p>Les restes de division sont le point de départ du chapitre suivant : <a href="../congruences/">les congruences</a>.</p>
+</div>
+<hr />
+<h2 id="1-la-division-euclidienne">1. La division euclidienne<a class="headerlink" href="#1-la-division-euclidienne" title="Permanent link">&para;</a></h2>
+<h3 id="lidee">L'idée<a class="headerlink" href="#lidee" title="Permanent link">&para;</a></h3>
+<p>C'est la division que tu faisais à l'école primaire, celle <strong>avec un reste</strong> : on cherche <strong>combien de fois</strong> un nombre en contient un autre, et <strong>ce qu'il reste</strong>.</p>
+<p><strong>Exemple :</strong> on partage 23 bonbons entre 4 enfants. Chacun en reçoit 5, et il en reste 3.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>23 = 4 × 5 + 3
+</code></pre></div>
+<h3 id="definition">Définition<a class="headerlink" href="#definition" title="Permanent link">&para;</a></h3>
+<p>Soient deux entiers naturels <code>a</code> et <code>b</code>, avec <code>b ≠ 0</code>. <strong>Effectuer la division euclidienne de <code>a</code> par <code>b</code></strong>, c'est trouver deux entiers naturels <code>q</code> et <code>r</code> tels que :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>a = b × q + r      avec      0 ≤ r &lt; b
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Lettre</th>
+<th>Nom</th>
+<th>Dans l'exemple 23 ÷ 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a</code></td>
+<td>le <strong>dividende</strong> (ce qu'on divise)</td>
+<td>23</td>
+</tr>
+<tr>
+<td><code>b</code></td>
+<td>le <strong>diviseur</strong> (par quoi on divise)</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>q</code></td>
+<td>le <strong>quotient</strong> (combien de fois ça rentre)</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>r</code></td>
+<td>le <strong>reste</strong> (ce qui n'est pas rentré)</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Pourquoi <code>r &lt; b</code> ?</p>
+<p>Si le reste était plus grand que le diviseur, on pourrait encore « faire rentrer » <code>b</code> une fois de plus. Exemple : <code>23 = 4 × 4 + 7</code> est vrai, mais ce n'est <strong>pas</strong> la division euclidienne, car 7 n'est pas inférieur à 4. Le reste est toujours <strong>strictement plus petit</strong> que le diviseur.</p>
+</div>
+<h3 id="le-theoreme-un-seul-resultat-possible">Le théorème : un seul résultat possible<a class="headerlink" href="#le-theoreme-un-seul-resultat-possible" title="Permanent link">&para;</a></h3>
+<p>Le quotient et le reste <strong>existent toujours</strong> et sont <strong>uniques</strong> : pour deux entiers <code>a</code> et <code>b</code> (avec <code>b ≠ 0</code>), il n'existe qu'<strong>un seul couple</strong> <code>(q, r)</code> qui convient. Il n'y a donc jamais d'hésitation sur le résultat.</p>
+<h3 id="autres-exemples">Autres exemples<a class="headerlink" href="#autres-exemples" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Division</th>
+<th>Écriture</th>
+<th>Quotient</th>
+<th>Reste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>17 par 5</td>
+<td>17 = 5 × 3 + 2</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>40 par 8</td>
+<td>40 = 8 × 5 + 0</td>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr>
+<td>4 par 9</td>
+<td>4 = 9 × 0 + 4</td>
+<td>0</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Cas particuliers à comprendre</p>
+<ul>
+<li>Quand le <strong>reste vaut 0</strong>, <code>b</code> « rentre » exactement dans <code>a</code> : on dit que <code>a</code> est un <strong>multiple</strong> de <code>b</code> (voir partie 2).</li>
+<li>Quand <code>a &lt; b</code>, le quotient vaut 0 et le reste est <code>a</code> lui-même.</li>
+</ul>
+</div>
+<h3 id="avec-un-programme">Avec un programme<a class="headerlink" href="#avec-un-programme" title="Permanent link">&para;</a></h3>
+<p>La division euclidienne existe dans tous les langages. En <strong>Python</strong>, <code>//</code> donne le quotient et <code>%</code> donne le reste. En <strong>Batch</strong>, <code>/</code> donne le quotient entier et <code>%%</code> le reste (c'est le <code>%</code> doublé dont on parle dans le cours de Batch).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Python</th>
+<th>Batch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quotient de 23 par 4</td>
+<td><code>23 // 4</code> → <code>5</code></td>
+<td><code>set /a q = 23 / 4</code> → <code>5</code></td>
+</tr>
+<tr>
+<td>Reste de 23 par 4</td>
+<td><code>23 % 4</code> → <code>3</code></td>
+<td><code>set /a r = 23 %% 4</code> → <code>3</code></td>
+</tr>
+<tr>
+<td>Les deux d'un coup</td>
+<td><code>divmod(23, 4)</code> → <code>(5, 3)</code></td>
+<td>(pas d'équivalent)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>À toi de t'entraîner :</strong> exercices 1, 2 et 3.</p>
+<hr />
+<h2 id="2-multiples-et-diviseurs">2. Multiples et diviseurs<a class="headerlink" href="#2-multiples-et-diviseurs" title="Permanent link">&para;</a></h2>
+<h3 id="definition_1">Définition<a class="headerlink" href="#definition_1" title="Permanent link">&para;</a></h3>
+<p>Soient <code>a</code> et <code>b</code> deux entiers. On dit que :</p>
+<ul>
+<li><code>a</code> est un <strong>multiple</strong> de <code>b</code></li>
+<li><code>b</code> est un <strong>diviseur</strong> de <code>a</code></li>
+</ul>
+<p>s'il existe un entier <code>q</code> tel que :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>a = b × q
+</code></pre></div>
+<p>On note alors <strong><code>b | a</code></strong> (se lit « <code>b</code> divise <code>a</code> »).</p>
+<div class="admonition note">
+<p class="admonition-title">Autrement dit</p>
+<p><code>b</code> est un diviseur de <code>a</code> quand <strong>la division de <code>a</code> par <code>b</code> tombe juste</strong> (le reste vaut 0). Les multiples de 6 sont les nombres de la table de 6 : 0, 6, 12, 18, 24...</p>
+</div>
+<h3 id="exemples-a-savoir-completer">Exemples à savoir compléter<a class="headerlink" href="#exemples-a-savoir-completer" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Phrase</th>
+<th>Réponse</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>48 est un ... de 6</td>
+<td><strong>multiple</strong></td>
+<td>48 = 6 × 8</td>
+</tr>
+<tr>
+<td>7 est un ... de 56</td>
+<td><strong>diviseur</strong></td>
+<td>56 = 7 × 8</td>
+</tr>
+<tr>
+<td>Tout entier est un ... de 1</td>
+<td><strong>multiple</strong></td>
+<td>n = 1 × n</td>
+</tr>
+<tr>
+<td>Tout entier est un ... de 0</td>
+<td><strong>diviseur</strong></td>
+<td>0 = n × 0</td>
+</tr>
+<tr>
+<td>Liste des diviseurs de 15</td>
+<td><strong>1, 3, 5, 15</strong></td>
+<td>15 = 1×15 = 3×5</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Remarque à retenir</p>
+<p>Tout entier naturel <code>n</code> admet <strong>au moins deux diviseurs : 1 et lui-même</strong>. Pour trouver tous les diviseurs d'un petit nombre, on les cherche <strong>par paires</strong> : 15 = 1 × 15, puis 15 = 3 × 5. On s'arrête quand les paires se répètent.</p>
+</div>
+<h3 id="les-criteres-de-divisibilite">Les critères de divisibilité<a class="headerlink" href="#les-criteres-de-divisibilite" title="Permanent link">&para;</a></h3>
+<p>Ce sont des <strong>raccourcis</strong> pour savoir si un nombre est un multiple de 2, 3, 5... sans faire la division.</p>
+<table>
+<thead>
+<tr>
+<th>Un nombre est multiple de...</th>
+<th>si...</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2</strong></td>
+<td>il se termine par 0, 2, 4, 6 ou 8 (il est <strong>pair</strong>)</td>
+<td>1 348 ✓</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>la <strong>somme de ses chiffres</strong> est un multiple de 3</td>
+<td>4 512 : 4+5+1+2 = 12 ✓</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>il se termine par <strong>0 ou 5</strong></td>
+<td>735 ✓</td>
+</tr>
+<tr>
+<td><strong>9</strong></td>
+<td>la <strong>somme de ses chiffres</strong> est un multiple de 9</td>
+<td>7 128 : 7+1+2+8 = 18 ✓</td>
+</tr>
+<tr>
+<td><strong>10</strong></td>
+<td>il se termine par <strong>0</strong></td>
+<td>340 ✓</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Pourquoi le critère du 3 marche</p>
+<p>Prenons 4 512 = 4×1000 + 5×100 + 1×10 + 2. Or 1000, 100 et 10 valent chacun « un multiple de 3 (ou de 9) <strong>plus 1</strong> » : 1000 = 999 + 1, 100 = 99 + 1, 10 = 9 + 1. Il reste donc la somme des chiffres, 4+5+1+2, plus des paquets de 9 qui sont des multiples de 3. C'est aussi ce qui explique le critère du 9, et c'est le même raisonnement qu'on refera avec les <a href="../congruences/">congruences</a>.</p>
+</div>
+<h3 id="deux-propositions-utiles">Deux propositions utiles<a class="headerlink" href="#deux-propositions-utiles" title="Permanent link">&para;</a></h3>
+<div class="admonition tip">
+<p class="admonition-title">Propositions</p>
+<ol>
+<li>Si <code>a | c</code>, alors pour <strong>tout</strong> entier <code>b</code>, <code>a | b×c</code>.</li>
+<li>Si <code>c | a</code> et <code>c | b</code>, alors pour <strong>tous</strong> entiers <code>u</code> et <code>v</code>, <code>c | (a×u + b×v)</code>.</li>
+</ol>
+</div>
+<p><strong>En clair :</strong></p>
+<ol>
+<li>Si <code>a</code> divise <code>c</code>, alors <code>a</code> divise aussi tous les multiples de <code>c</code>. (Exemple : 3 divise 12, donc 3 divise 12×7 = 84.)</li>
+<li>Si <code>c</code> divise deux nombres, alors <code>c</code> divise <strong>n'importe quelle combinaison</strong> de ces deux nombres (additions, soustractions, multiplications par un entier).</li>
+</ol>
+<p><strong>Exemple :</strong> 5 | 15 et 5 | 20. Donc 5 divise 15 + 20 = 35, et aussi 2×15 + 3×20 = 90.</p>
+<div class="admonition note">
+<p class="admonition-title">Pourquoi c'est vrai ?</p>
+<p>Si <code>a = c×k</code> et <code>b = c×m</code>, alors <code>a×u + b×v = c×k×u + c×m×v = c × (k×u + m×v)</code>. On peut donc <strong>factoriser par <code>c</code></strong> : le résultat est bien un multiple de <code>c</code>. Retiens ce réflexe : <strong>pour montrer qu'un nombre est un multiple de <code>c</code>, on le factorise par <code>c</code>.</strong></p>
+</div>
+<p><strong>À toi de t'entraîner :</strong> exercices 4, 5, 6, 7 et 8.</p>
+<hr />
+<h2 id="3-les-nombres-premiers">3. Les nombres premiers<a class="headerlink" href="#3-les-nombres-premiers" title="Permanent link">&para;</a></h2>
+<h3 id="definition_2">Définition<a class="headerlink" href="#definition_2" title="Permanent link">&para;</a></h3>
+<p>Un <strong>nombre premier</strong> est un entier naturel qui admet <strong>exactement deux diviseurs</strong> positifs distincts : <strong>1 et lui-même</strong>. Il y en a une <strong>infinité</strong>. Un nombre qui n'est pas premier est dit <strong>composé</strong>.</p>
+<h3 id="exemples">Exemples<a class="headerlink" href="#exemples" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Premier ?</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>non</strong></td>
+<td>un seul diviseur (lui-même), il en faut deux</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>oui</strong></td>
+<td>diviseurs : 1 et 2</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>non</strong></td>
+<td>diviseurs : 1, 2, 3, 6</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">À retenir</p>
+<ul>
+<li><strong>1 n'est pas premier.</strong></li>
+<li><strong>2 est le seul nombre premier pair</strong> : tout autre nombre pair est divisible par 2, donc composé.</li>
+<li>Les premiers nombres premiers : 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37...</li>
+</ul>
+</div>
+<h3 id="trouver-les-nombres-premiers-le-crible-deratosthene">Trouver les nombres premiers : le crible d'Ératosthène<a class="headerlink" href="#trouver-les-nombres-premiers-le-crible-deratosthene" title="Permanent link">&para;</a></h3>
+<p>C'est une méthode qui consiste à <strong>barrer</strong> tout ce qui n'est pas premier. Exemple avec les nombres jusqu'à 20 :</p>
+<table>
+<thead>
+<tr>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+<td>9</td>
+<td>10</td>
+</tr>
+<tr>
+<td>11</td>
+<td>12</td>
+<td>13</td>
+<td>14</td>
+<td>15</td>
+</tr>
+<tr>
+<td>16</td>
+<td>17</td>
+<td>18</td>
+<td>19</td>
+<td>20</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Étapes :</strong></p>
+<ol>
+<li>On barre <strong>1</strong> (il n'est pas premier).</li>
+<li><strong>2</strong> est premier : on le garde, et on barre tous ses multiples : 4, 6, 8, 10, 12, 14, 16, 18, 20.</li>
+<li>Le prochain nombre non barré est <strong>3</strong> : on le garde et on barre ses multiples : 6, 9, 12, 15, 18 (certains sont déjà barrés).</li>
+<li>Le prochain non barré est 4 ? Non, <strong>4 est déjà barré</strong> (multiple de 2). On passe à <strong>5</strong> : on le garde et on barre 10, 15, 20.</li>
+<li>On continue : tout ce qui reste non barré est premier.</li>
+</ol>
+<p><strong>Résultat :</strong> les nombres premiers inférieurs à 20 sont <strong>2, 3, 5, 7, 11, 13, 17 et 19</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">Jusqu'où faut-il aller ?</p>
+<p>On peut s'arrêter dès que le carré du nombre testé dépasse la limite. Pour un crible jusqu'à 100, il suffit de barrer les multiples de 2, 3, 5 et 7, car 11² = 121 &gt; 100. Cette idée est expliquée juste en dessous.</p>
+</div>
+<h3 id="pourquoi-les-nombres-premiers-sont-importants">Pourquoi les nombres premiers sont importants<a class="headerlink" href="#pourquoi-les-nombres-premiers-sont-importants" title="Permanent link">&para;</a></h3>
+<p>Le système de chiffrement <strong>RSA</strong>, très utilisé sur Internet (achats en ligne, HTTPS...), repose sur les nombres premiers. Multiplier deux très grands nombres premiers est facile pour un ordinateur, mais <strong>retrouver ces deux nombres à partir du produit est extrêmement long</strong>. Plus les nombres premiers utilisés sont grands, plus le chiffrement est sûr.</p>
+<h3 id="deux-theoremes">Deux théorèmes<a class="headerlink" href="#deux-theoremes" title="Permanent link">&para;</a></h3>
+<div class="admonition tip">
+<p class="admonition-title">Théorèmes</p>
+<ol>
+<li>Tout entier naturel <code>n ≥ 2</code> admet <strong>au moins un diviseur premier</strong>.</li>
+<li>Si <code>n</code> n'est <strong>pas premier</strong>, alors il admet un diviseur premier <code>p</code> tel que : <strong>2 ≤ p ≤ √n</strong>.</li>
+</ol>
+</div>
+<h3 id="consequence-comment-savoir-si-un-nombre-est-premier">Conséquence : comment savoir si un nombre est premier<a class="headerlink" href="#consequence-comment-savoir-si-un-nombre-est-premier" title="Permanent link">&para;</a></h3>
+<p>Pour savoir si <code>n</code> est premier, on le divise par <strong>tous les nombres premiers inférieurs ou égaux à √n</strong>.</p>
+<ul>
+<li>Si l'un d'eux divise <code>n</code>, alors <code>n</code> n'est <strong>pas</strong> premier.</li>
+<li>Si aucun ne le divise, alors <code>n</code> est <strong>premier</strong>.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Pourquoi <code>√n</code> suffit ?</p>
+<p>Si <code>n = a × b</code> avec <code>a ≤ b</code>, alors <code>a × a ≤ a × b = n</code>, donc <code>a ≤ √n</code>. Un nombre composé a donc forcément un diviseur plus petit que sa racine carrée. S'il n'y en a pas, c'est qu'il n'y a pas de diviseur du tout, et le nombre est premier. Cela évite de tester des centaines de diviseurs.</p>
+</div>
+<p><strong>Exemple 1 : 143 est-il premier ?</strong></p>
+<p>√143 ≈ 11,96. Il suffit de tester les premiers jusqu'à 11 : 2, 3, 5, 7, 11. On trouve 143 = 11 × 13. Donc <strong>143 n'est pas premier</strong>.</p>
+<p><strong>Exemple 2 : 97 est-il premier ?</strong></p>
+<p>√97 ≈ 9,8. On teste 2, 3, 5, 7.</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Calcul</th>
+<th>Reste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>97 ÷ 2</td>
+<td>2 × 48 = 96</td>
+<td>1</td>
+</tr>
+<tr>
+<td>97 ÷ 3</td>
+<td>3 × 32 = 96</td>
+<td>1</td>
+</tr>
+<tr>
+<td>97 ÷ 5</td>
+<td>5 × 19 = 95</td>
+<td>2</td>
+</tr>
+<tr>
+<td>97 ÷ 7</td>
+<td>7 × 13 = 91</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<p>Aucun reste n'est nul : <strong>97 est premier</strong>.</p>
+<p><strong>À toi de t'entraîner :</strong> exercices 9 et 10.</p>
+<hr />
+<h2 id="4-decomposer-un-nombre-et-compter-ses-diviseurs">4. Décomposer un nombre et compter ses diviseurs<a class="headerlink" href="#4-decomposer-un-nombre-et-compter-ses-diviseurs" title="Permanent link">&para;</a></h2>
+<h3 id="41-la-decomposition-en-facteurs-premiers">4.1 La décomposition en facteurs premiers<a class="headerlink" href="#41-la-decomposition-en-facteurs-premiers" title="Permanent link">&para;</a></h3>
+<p>Tout entier supérieur ou égal à 2 s'écrit <strong>de façon unique</strong> comme un <strong>produit de nombres premiers</strong>. C'est sa « carte d'identité ».</p>
+<p><strong>Méthode :</strong> on divise le nombre par le <strong>plus petit nombre premier possible</strong>, puis on recommence avec le quotient, jusqu'à arriver à 1.</p>
+<p><strong>Exemple : 56</strong></p>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Divisé par</th>
+<th>Quotient</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>56</td>
+<td>2</td>
+<td>28</td>
+</tr>
+<tr>
+<td>28</td>
+<td>2</td>
+<td>14</td>
+</tr>
+<tr>
+<td>14</td>
+<td>2</td>
+<td>7</td>
+</tr>
+<tr>
+<td>7</td>
+<td>7</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>On lit les diviseurs utilisés : <strong>56 = 2 × 2 × 2 × 7 = 2³ × 7</strong>.</p>
+<h3 id="42-compter-les-diviseurs">4.2 Compter les diviseurs<a class="headerlink" href="#42-compter-les-diviseurs" title="Permanent link">&para;</a></h3>
+<p><strong>Règle :</strong> on écrit la décomposition en facteurs premiers, on prend <strong>l'exposant de chaque facteur, on lui ajoute 1</strong>, puis on <strong>multiplie</strong> les résultats.</p>
+<p><strong>Exemple : 56 = 2³ × 7¹</strong></p>
+<ul>
+<li>exposant de 2 : 3, et 3 + 1 = 4</li>
+<li>exposant de 7 : 1, et 1 + 1 = 2</li>
+<li>4 × 2 = <strong>8 diviseurs</strong></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Pourquoi « exposant + 1 » ?</p>
+<p>Un diviseur de 56 s'écrit 2ᵃ × 7ᵇ, avec <code>a</code> qui peut valoir 0, 1, 2 ou 3 (<strong>4 choix</strong>) et <code>b</code> qui peut valoir 0 ou 1 (<strong>2 choix</strong>). Chaque choix de <code>a</code> peut être combiné avec chaque choix de <code>b</code> : 4 × 2 = 8 possibilités. Le « +1 » vient du fait que l'exposant <strong>0</strong> est aussi un choix.</p>
+</div>
+<h3 id="43-lister-tous-les-diviseurs">4.3 Lister tous les diviseurs<a class="headerlink" href="#43-lister-tous-les-diviseurs" title="Permanent link">&para;</a></h3>
+<p>On met les puissances de chaque facteur premier de <strong>0 jusqu'à leur exposant</strong>, et on multiplie toutes les combinaisons possibles.</p>
+<p><strong>Exemple : 56 = 2³ × 7</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>7⁰ = 1</th>
+<th>7¹ = 7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2⁰ = 1</strong></td>
+<td>1</td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong>2¹ = 2</strong></td>
+<td>2</td>
+<td>14</td>
+</tr>
+<tr>
+<td><strong>2² = 4</strong></td>
+<td>4</td>
+<td>28</td>
+</tr>
+<tr>
+<td><strong>2³ = 8</strong></td>
+<td>8</td>
+<td>56</td>
+</tr>
+</tbody>
+</table>
+<p>Les diviseurs de 56 sont : <strong>1, 2, 4, 7, 8, 14, 28, 56</strong>.</p>
+<p><strong>Exemple plus gros : 300 = 2² × 3 × 5²</strong></p>
+<p>Nombre de diviseurs : (2+1) × (1+1) × (2+1) = 3 × 2 × 3 = <strong>18 diviseurs</strong>.</p>
+<p>Chaque ligne du tableau est une combinaison de <code>2ᵃ × 3ᵇ</code>, et les colonnes correspondent aux puissances de 5 :</p>
+<table>
+<thead>
+<tr>
+<th>2ᵃ × 3ᵇ</th>
+<th>× 5⁰ = ×1</th>
+<th>× 5¹ = ×5</th>
+<th>× 5² = ×25</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>5</td>
+<td>25</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>15</td>
+<td>75</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>10</td>
+<td>50</td>
+</tr>
+<tr>
+<td>2 × 3 = 6</td>
+<td>6</td>
+<td>30</td>
+<td>150</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4</td>
+<td>20</td>
+<td>100</td>
+</tr>
+<tr>
+<td>4 × 3 = 12</td>
+<td>12</td>
+<td>60</td>
+<td>300</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exemple 2 : 550 a combien de diviseurs ?</strong> 550 = 2 × 5² × 11, donc (1+1) × (2+1) × (1+1) = 2 × 3 × 2 = <strong>12 diviseurs</strong>.</p>
+<p><strong>À toi de t'entraîner :</strong> exercices 11 et 12.</p>
+<hr />
+<h2 id="5-le-pgcd-et-les-nombres-premiers-entre-eux">5. Le PGCD et les nombres premiers entre eux<a class="headerlink" href="#5-le-pgcd-et-les-nombres-premiers-entre-eux" title="Permanent link">&para;</a></h2>
+<h3 id="definition_3">Définition<a class="headerlink" href="#definition_3" title="Permanent link">&para;</a></h3>
+<p>Le <strong>PGCD</strong> de <code>a</code> et <code>b</code>, noté <strong>PGCD(a ; b)</strong>, est le <strong>Plus Grand Diviseur Commun</strong> à <code>a</code> et à <code>b</code>.</p>
+<h3 id="methode-1-lister-les-diviseurs">Méthode 1 : lister les diviseurs<a class="headerlink" href="#methode-1-lister-les-diviseurs" title="Permanent link">&para;</a></h3>
+<p>C'est la méthode la plus simple à comprendre, mais elle devient longue avec de gros nombres.</p>
+<p><strong>Exemple : PGCD(35 ; 56)</strong></p>
+<ul>
+<li>35 a pour diviseurs : 1, 5, 7, 35</li>
+<li>56 a pour diviseurs : 1, 2, 4, 7, 8, 14, 28, 56</li>
+<li>Les diviseurs <strong>communs</strong> : 1 et 7. Le plus grand est 7.</li>
+</ul>
+<p>Donc <strong>PGCD(35 ; 56) = 7</strong>.</p>
+<h3 id="methode-2-la-decomposition-en-facteurs-premiers">Méthode 2 : la décomposition en facteurs premiers<a class="headerlink" href="#methode-2-la-decomposition-en-facteurs-premiers" title="Permanent link">&para;</a></h3>
+<p>On décompose les deux nombres, puis on garde <strong>les facteurs premiers communs, avec le plus PETIT exposant</strong>.</p>
+<p><strong>Exemple : PGCD(48 ; 124)</strong></p>
+<ul>
+<li>48 = 2⁴ × 3</li>
+<li>124 = 2² × 31</li>
+<li>Facteur commun : seulement 2. Plus petit exposant : 2.</li>
+</ul>
+<p>Donc <strong>PGCD(48 ; 124) = 2² = 4</strong>.</p>
+<h3 id="methode-3-lalgorithme-deuclide">Méthode 3 : l'algorithme d'Euclide<a class="headerlink" href="#methode-3-lalgorithme-deuclide" title="Permanent link">&para;</a></h3>
+<p>C'est la méthode la plus efficace pour les gros nombres, et celle qu'on programme. On effectue la division euclidienne de <code>a</code> par <code>b</code>, puis de <code>b</code> par le reste obtenu, et ainsi de suite <strong>jusqu'à obtenir un reste nul</strong>. <strong>Le dernier reste non nul est le PGCD.</strong></p>
+<div class="admonition note">
+<p class="admonition-title">Pourquoi ça marche ?</p>
+<p>Si <code>a = b × q + r</code>, tout nombre qui divise <code>a</code> et <code>b</code> divise aussi <code>r</code> (grâce à la proposition de la partie 2 : <code>r = a − b×q</code>). Les diviseurs communs de <code>(a, b)</code> sont donc les mêmes que ceux de <code>(b, r)</code>. On remplace le problème par un problème plus petit, jusqu'à tomber sur un reste nul.</p>
+</div>
+<p><strong>Exemple 1 : PGCD(15 ; 6)</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>15 = 6 × 2 + 3
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a> 6 = 3 × 2 + 0
+</code></pre></div>
+<p>Le dernier reste non nul est 3. Donc <strong>PGCD(15 ; 6) = 3</strong>.</p>
+<p><strong>Exemple 2 : PGCD(56 ; 35)</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>56 = 35 × 1 + 21
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>35 = 21 × 1 + 14
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>21 = 14 × 1 + 7
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>14 =  7 × 2 + 0
+</code></pre></div>
+<p>Le dernier reste non nul est 7. Donc <strong>PGCD(56 ; 35) = 7</strong> (on retrouve le résultat de la méthode 1).</p>
+<h3 id="nombres-premiers-entre-eux">Nombres premiers entre eux<a class="headerlink" href="#nombres-premiers-entre-eux" title="Permanent link">&para;</a></h3>
+<p>Deux entiers naturels sont dits <strong>premiers entre eux</strong> si leur <strong>PGCD vaut 1</strong>, c'est-à-dire qu'ils n'ont <strong>aucun diviseur commun</strong> à part 1.</p>
+<p><strong>Exemple : 121 et 16</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>121 = 16 × 7 + 9
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a> 16 =  9 × 1 + 7
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>  9 =  7 × 1 + 2
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>  7 =  2 × 3 + 1
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>  2 =  1 × 2 + 0
+</code></pre></div>
+<p>Le dernier reste non nul est 1 : <strong>PGCD(121 ; 16) = 1</strong>, donc 121 et 16 sont premiers entre eux.</p>
+<div class="admonition warning">
+<p class="admonition-title">Ne pas confondre</p>
+<p><strong>« Premier »</strong> s'applique à <strong>un seul</strong> nombre (il n'a que deux diviseurs). <strong>« Premiers entre eux »</strong> s'applique à <strong>deux</strong> nombres (ils n'ont aucun diviseur commun, sauf 1). Exemple : 121 n'est pas premier (121 = 11²) et 16 non plus, pourtant ils sont premiers entre eux.</p>
+</div>
+<h3 id="a-quoi-sert-le-pgcd">À quoi sert le PGCD ?<a class="headerlink" href="#a-quoi-sert-le-pgcd" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Simplifier une fraction</strong> : 48/124. PGCD(48 ; 124) = 4, donc 48/124 = 12/31 (on divise le haut et le bas par 4, et on obtient une fraction <strong>irréductible</strong>).</li>
+<li><strong>Découper en morceaux identiques sans perte</strong> (exercice 14).</li>
+<li><strong>Les congruences</strong> : on verra qu'on peut « diviser » dans une congruence seulement si les nombres sont premiers entre eux (voir le <a href="../congruences/">cours sur les congruences</a>, partie 8).</li>
+</ul>
+<p><strong>À toi de t'entraîner :</strong> exercices 13 et 14.</p>
+<hr />
+<h2 id="6-le-ppcm">6. Le PPCM<a class="headerlink" href="#6-le-ppcm" title="Permanent link">&para;</a></h2>
+<h3 id="definition_4">Définition<a class="headerlink" href="#definition_4" title="Permanent link">&para;</a></h3>
+<p>Le <strong>PPCM</strong> de <code>a</code> et <code>b</code>, noté <strong>PPCM(a ; b)</strong>, est le <strong>Plus Petit Multiple Commun</strong> à <code>a</code> et à <code>b</code> (autre que 0).</p>
+<h3 id="methode-1-lister-les-multiples">Méthode 1 : lister les multiples<a class="headerlink" href="#methode-1-lister-les-multiples" title="Permanent link">&para;</a></h3>
+<p><strong>Exemple : PPCM(4 ; 6)</strong></p>
+<ul>
+<li>Multiples de 4 : 4, 8, <strong>12</strong>, 16, 20, 24...</li>
+<li>Multiples de 6 : 6, <strong>12</strong>, 18, 24...</li>
+<li>Le plus petit multiple commun est 12.</li>
+</ul>
+<p>Donc <strong>PPCM(4 ; 6) = 12</strong>.</p>
+<h3 id="methode-2-la-decomposition-en-facteurs-premiers_1">Méthode 2 : la décomposition en facteurs premiers<a class="headerlink" href="#methode-2-la-decomposition-en-facteurs-premiers_1" title="Permanent link">&para;</a></h3>
+<p>On décompose les deux nombres, puis on prend <strong>tous les facteurs premiers qui apparaissent, avec leur plus GRAND exposant</strong>.</p>
+<p><strong>Exemple : PPCM(48 ; 124)</strong></p>
+<ul>
+<li>48 = 2⁴ × 3</li>
+<li>124 = 2² × 31</li>
+<li>On prend : 2⁴ (le plus grand exposant de 2), 3, et 31.</li>
+</ul>
+<p>Donc <strong>PPCM(48 ; 124) = 2⁴ × 3 × 31 = 16 × 93 = 1 488</strong>.</p>
+<div class="admonition tip">
+<p class="admonition-title">PGCD ou PPCM : comment ne pas se tromper ?</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>PGCD</th>
+<th>PPCM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Facteurs premiers pris</td>
+<td>seulement les <strong>communs</strong></td>
+<td><strong>tous</strong> (communs et non communs)</td>
+</tr>
+<tr>
+<td>Exposant pris</td>
+<td>le plus <strong>petit</strong></td>
+<td>le plus <strong>grand</strong></td>
+</tr>
+<tr>
+<td>Résultat</td>
+<td><strong>plus petit ou égal</strong> aux deux nombres</td>
+<td><strong>plus grand ou égal</strong> aux deux nombres</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="une-relation-pratique">Une relation pratique<a class="headerlink" href="#une-relation-pratique" title="Permanent link">&para;</a></h3>
+<div class="admonition tip">
+<p class="admonition-title">Propriété</p>
+<p><strong>a × b = PGCD(a ; b) × PPCM(a ; b)</strong></p>
+</div>
+<p>Vérification avec 48 et 124 : 48 × 124 = 5 952 et 4 × 1 488 = 5 952 ✓. On peut donc calculer le PPCM sans décomposer : <strong>PPCM = (a × b) ÷ PGCD</strong>.</p>
+<h3 id="a-quoi-sert-le-ppcm">À quoi sert le PPCM ?<a class="headerlink" href="#a-quoi-sert-le-ppcm" title="Permanent link">&para;</a></h3>
+<p>Il sert à savoir <strong>quand deux événements périodiques coïncident</strong>. Exemple : une sauvegarde se lance toutes les 4 heures, une autre toutes les 6 heures. Elles se lancent en même temps toutes les <strong>PPCM(4 ; 6) = 12 heures</strong>.</p>
+<p><strong>À toi de t'entraîner :</strong> exercice 15.</p>
+<hr />
+<h2 id="7-larithmetique-en-programmation">7. L'arithmétique en programmation<a class="headerlink" href="#7-larithmetique-en-programmation" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Je veux...</th>
+<th>Python</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Le quotient</td>
+<td><code>a // b</code></td>
+<td><code>23 // 4</code> → <code>5</code></td>
+</tr>
+<tr>
+<td>Le reste</td>
+<td><code>a % b</code></td>
+<td><code>23 % 4</code> → <code>3</code></td>
+</tr>
+<tr>
+<td>Tester si <code>b</code> divise <code>a</code></td>
+<td><code>a % b == 0</code></td>
+<td><code>56 % 7 == 0</code> → <code>True</code></td>
+</tr>
+<tr>
+<td>Tester si <code>a</code> est pair</td>
+<td><code>a % 2 == 0</code></td>
+<td><code>48 % 2 == 0</code> → <code>True</code></td>
+</tr>
+<tr>
+<td>Le PGCD</td>
+<td><code>math.gcd(a, b)</code></td>
+<td><code>math.gcd(48, 124)</code> → <code>4</code></td>
+</tr>
+<tr>
+<td>Le PPCM</td>
+<td><code>math.lcm(a, b)</code></td>
+<td><code>math.lcm(48, 124)</code> → <code>1488</code></td>
+</tr>
+</tbody>
+</table>
+<p>Voici un programme qui teste si un nombre est premier, <strong>exactement avec la méthode de la partie 3</strong> (on teste les diviseurs jusqu'à √n) :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">est_premier</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>        <span class="k">return</span> <span class="kc">False</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="n">d</span> <span class="o">=</span> <span class="mi">2</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="k">while</span> <span class="n">d</span> <span class="o">*</span> <span class="n">d</span> <span class="o">&lt;=</span> <span class="n">n</span><span class="p">:</span>       <span class="c1"># d &lt;= racine de n</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>        <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>      <span class="c1"># d divise n : n n'est pas premier</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>            <span class="k">return</span> <span class="kc">False</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>        <span class="n">d</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="k">return</span> <span class="kc">True</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">est_premier</span><span class="p">(</span><span class="mi">143</span><span class="p">))</span>   <span class="c1"># False (143 = 11 x 13)</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="nb">print</span><span class="p">(</span><span class="n">est_premier</span><span class="p">(</span><span class="mi">97</span><span class="p">))</span>    <span class="c1"># True</span>
+</code></pre></div>
+<p>Et l'algorithme d'Euclide (partie 5) en quelques lignes :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">pgcd</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="k">while</span> <span class="n">b</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>        <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">,</span> <span class="n">a</span> <span class="o">%</span> <span class="n">b</span>     <span class="c1"># on remplace (a, b) par (b, reste)</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="k">return</span> <span class="n">a</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">pgcd</span><span class="p">(</span><span class="mi">56</span><span class="p">,</span> <span class="mi">35</span><span class="p">))</span>   <span class="c1"># 7</span>
+</code></pre></div>
+<hr />
+<h1 id="exercices">Exercices<a class="headerlink" href="#exercices" title="Permanent link">&para;</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Comment utiliser les exercices</p>
+<p>Chaque exercice indique le <strong>cours associé</strong> : relis la partie correspondante <strong>avant</strong> de regarder le corrigé. Essaie d'abord seul sur une feuille.</p>
+</div>
+<h2 id="exercice-1-halloween">Exercice 1 : Halloween<a class="headerlink" href="#exercice-1-halloween" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 1 (division euclidienne).</strong></p>
+<p>Pour Halloween, Bob doit livrer 1 976 kg de citrouilles. Malheureusement, sa camionnette est trop petite : elle ne peut transporter que 28 kg de citrouilles par trajet. Combien de trajets Bob doit-il effectuer au minimum ? La camionnette est pleine à chaque trajet, sauf au dernier. Combien de kilos transporte-t-il lors de son dernier trajet ?</p>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p>On cherche <strong>combien de fois 28 rentre dans 1 976</strong>, et ce qui reste : c'est une division euclidienne.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>1976 = 28 × 70 + 16
+</code></pre></div>
+<ul>
+<li>Le <strong>quotient 70</strong> : 70 trajets pleins, qui transportent 70 × 28 = 1 960 kg.</li>
+<li>Le <strong>reste 16</strong> : il reste 16 kg à livrer, ce qui demande <strong>un trajet de plus</strong>.</li>
+</ul>
+<p>Bob effectue <strong>71 trajets</strong> au minimum, et le dernier transporte <strong>16 kg</strong>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Le réflexe</p>
+<p>Quand on demande « combien de trajets / boîtes / paquets », on prend le <strong>quotient</strong>, <strong>plus 1 si le reste n'est pas nul</strong>.</p>
+</div>
+</div>
+<h2 id="exercice-2-quel-jour-de-la-semaine">Exercice 2 : quel jour de la semaine ?<a class="headerlink" href="#exercice-2-quel-jour-de-la-semaine" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 1 (division euclidienne par 7).</strong></p>
+<p>Le 25 septembre 2015 était un vendredi. Quel jour était le 25 septembre 2016 (attention, 2016 est bissextile) ? Et le 25 septembre 2017 ?</p>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p>Les jours de la semaine se répètent <strong>tous les 7 jours</strong> : ce qui compte, c'est le <strong>reste de la division par 7</strong> du nombre de jours écoulés.</p>
+<p><strong>De 2015 à 2016.</strong> Entre le 25/09/2015 et le 25/09/2016, il y a le 29 février 2016, donc <strong>366 jours</strong>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>366 = 7 × 52 + 2
+</code></pre></div>
+<p>Le reste est 2 : on avance de 2 jours. Vendredi → samedi → <strong>dimanche</strong>.</p>
+<p><strong>De 2016 à 2017.</strong> Il n'y a pas de 29 février, donc <strong>365 jours</strong>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>365 = 7 × 52 + 1
+</code></pre></div>
+<p>Le reste est 1 : on avance d'un jour. Dimanche → <strong>lundi</strong>.</p>
+<p>Le 25 septembre 2016 était un <strong>dimanche</strong> et le 25 septembre 2017 un <strong>lundi</strong>.</p>
+</div>
+<h2 id="exercice-3-multiples-diviseurs-et-chiffre-manquant">Exercice 3 : multiples, diviseurs et chiffre manquant<a class="headerlink" href="#exercice-3-multiples-diviseurs-et-chiffre-manquant" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : parties 1 et 2 (multiples, diviseurs, critère du 9).</strong></p>
+<ol>
+<li>Donner la liste des multiples de 0.</li>
+<li>Donner la liste des diviseurs de 56.</li>
+<li>Déterminer le chiffre <code>x</code> pour que le nombre <code>712x</code> soit divisible par 9.</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>1. Les multiples de 0.</strong> Un multiple de 0 s'écrit 0 × q, et 0 × q = 0 pour tout <code>q</code>. Il n'y en a donc <strong>qu'un seul : 0</strong>.</p>
+<p>(Si l'énoncé de ta feuille parle des multiples de 6, la liste est 0, 6, 12, 18, 24, 30... : on ajoute 6 à chaque fois.)</p>
+<p><strong>2. Les diviseurs de 56.</strong> On cherche par paires :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>56 = 1 × 56
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>56 = 2 × 28
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>56 = 4 × 14
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>56 = 7 × 8
+</code></pre></div>
+<p>Les diviseurs de 56 sont <strong>1, 2, 4, 7, 8, 14, 28, 56</strong> (8 diviseurs, comme prévu par la partie 4 : 56 = 2³ × 7, soit 4 × 2 = 8).</p>
+<p><strong>3. Le chiffre <code>x</code>.</strong> D'après le critère du 9, <code>712x</code> est divisible par 9 si la somme de ses chiffres l'est.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>7 + 1 + 2 + x = 10 + x
+</code></pre></div>
+<p><code>x</code> est un chiffre entre 0 et 9, donc <code>10 + x</code> est compris entre 10 et 19. Le seul multiple de 9 dans cet intervalle est 18, donc <code>x = 8</code>.</p>
+<p>Vérification : 7 128 = 9 × 792 ✓.</p>
+</div>
+<h2 id="exercice-4-un-multiple-de-21-avec-un-quotient-impose">Exercice 4 : un multiple de 21 avec un quotient imposé<a class="headerlink" href="#exercice-4-un-multiple-de-21-avec-un-quotient-impose" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : parties 1 et 2 (division euclidienne et multiples).</strong></p>
+<p>On cherche un nombre multiple de 21 dont le quotient dans la division euclidienne par 35 vaut 33. Quelles sont les possibilités ?</p>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p>Notons <code>N</code> ce nombre. Dire que le quotient de <code>N</code> par 35 vaut 33, c'est écrire :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>N = 35 × 33 + r      avec 0 ≤ r &lt; 35
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>N = 1155 + r
+</code></pre></div>
+<p>Or 1 155 = 21 × 55 : <strong>1 155 est déjà un multiple de 21</strong>. Pour que <code>N = 1155 + r</code> en soit un aussi, il faut que <strong><code>r</code> soit un multiple de 21</strong> (proposition de la partie 2 : un multiple de 21 moins un multiple de 21 est un multiple de 21).</p>
+<p>Les multiples de 21 qui sont plus petits que 35 sont 0 et 21.</p>
+<table>
+<thead>
+<tr>
+<th><code>r</code></th>
+<th><code>N = 1155 + r</code></th>
+<th>Vérification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><strong>1 155</strong></td>
+<td>21 × 55 ✓</td>
+</tr>
+<tr>
+<td>21</td>
+<td><strong>1 176</strong></td>
+<td>21 × 56 ✓</td>
+</tr>
+</tbody>
+</table>
+<p>Il y a <strong>deux possibilités : 1 155 et 1 176</strong>.</p>
+</div>
+<h2 id="exercice-5-trois-nombres-consecutifs">Exercice 5 : trois nombres consécutifs<a class="headerlink" href="#exercice-5-trois-nombres-consecutifs" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 2 (factoriser pour montrer un multiple).</strong></p>
+<p>Démontrer que la somme de trois nombres consécutifs est toujours un multiple de 3.</p>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p>Trois entiers consécutifs s'écrivent <code>n</code>, <code>n + 1</code> et <code>n + 2</code>. Leur somme est :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>n + (n + 1) + (n + 2) = 3n + 3 = 3 × (n + 1)
+</code></pre></div>
+<p>On a <strong>factorisé par 3</strong> : la somme s'écrit <code>3 × (entier)</code>, c'est donc un multiple de 3, <strong>quel que soit <code>n</code></strong>. ∎</p>
+<p>Exemple : 7 + 8 + 9 = 24 = 3 × 8 ✓.</p>
+</div>
+<h2 id="exercice-6-compter-des-multiples">Exercice 6 : compter des multiples<a class="headerlink" href="#exercice-6-compter-des-multiples" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : parties 1 et 2.</strong></p>
+<p>Combien y a-t-il de multiples de 13 entre 1 000 et 2 000 ? (On pourra commencer par diviser 1 000 et 2 000 par 13.)</p>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>Le plus petit multiple de 13 supérieur ou égal à 1 000.</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>1000 = 13 × 76 + 12
+</code></pre></div>
+<p>13 × 76 = 988 est trop petit. Le multiple suivant est 13 × 77 = <strong>1 001</strong>.</p>
+<p><strong>Le plus grand multiple de 13 inférieur ou égal à 2 000.</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>2000 = 13 × 153 + 11
+</code></pre></div>
+<p>Le plus grand multiple est 13 × 153 = <strong>1 989</strong>.</p>
+<p><strong>On compte.</strong> Les multiples sont 13 × 77, 13 × 78, ..., 13 × 153. Il y a donc 153 − 77 + 1 = <strong>77 multiples</strong>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Le piège du « +1 »</p>
+<p>De 77 à 153 inclus, on compte 153 − 77 = 76 « pas », mais <strong>77 nombres</strong> (on compte aussi le premier).</p>
+</div>
+</div>
+<h2 id="exercice-7-les-multiples-de-37">Exercice 7 : les multiples de 37<a class="headerlink" href="#exercice-7-les-multiples-de-37" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 2 (propriétés des multiples).</strong></p>
+<ol>
+<li>Justifier que 111, 111 111 et 10 101 sont divisibles par 37.</li>
+<li>En déduire que sont divisibles par 37 :<ul>
+<li>a) les nombres de trois chiffres identiques (222, 777...)</li>
+<li>b) les nombres de six chiffres identiques (333 333, 888 888...)</li>
+<li>c) les nombres obtenus en écrivant trois fois de suite le même nombre à deux chiffres (717 171...)</li>
+</ul>
+</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>1. Les trois nombres de départ.</strong></p>
+<ul>
+<li>111 = 3 × 37</li>
+<li>111 111 = 111 × 1 001 = 3 × 37 × 1 001 → multiple de 37</li>
+<li>10 101 = 111 × 91 = 3 × 37 × 91 → multiple de 37</li>
+</ul>
+<p><strong>2. Les déductions</strong> (on écrit chaque nombre comme un produit avec l'un des trois précédents, et on utilise la proposition 1 de la partie 2 : si 37 divise <code>c</code>, il divise <code>b × c</code>).</p>
+<ul>
+<li><strong>a)</strong> Un nombre à trois chiffres identiques s'écrit <code>aaa = a × 111</code>. Comme 37 | 111, alors 37 | <code>a × 111</code>. Exemple : 777 = 7 × 111 = 7 × 3 × 37.</li>
+<li><strong>b)</strong> <code>aaaaaa = a × 111 111</code>. Comme 37 | 111 111, alors 37 divise ce nombre. Exemple : 888 888 = 8 × 111 111.</li>
+<li><strong>c)</strong> Un nombre <code>ababab</code> (où <code>ab</code> est un nombre à deux chiffres) s'écrit <code>ab × 10 101</code>. Exemple : 717 171 = 71 × 10 101. Comme 37 | 10 101, alors 37 divise ce nombre.</li>
+</ul>
+</div>
+<h2 id="exercice-8-un-diviseur-pour-toute-valeur-de-x">Exercice 8 : un diviseur « pour toute valeur de x »<a class="headerlink" href="#exercice-8-un-diviseur-pour-toute-valeur-de-x" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 2 (factoriser, diviseurs).</strong></p>
+<ol>
+<li>Développer <code>(x − 1)(x⁴ + x³ + x² + x + 1)</code>.</li>
+<li>Déterminer un diviseur de <code>x⁵ − 1</code> (pour toute valeur de <code>x</code>).</li>
+<li>Sans calculatrice, donner un diviseur de <code>2011⁵ − 1</code>.</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>1. Développement.</strong> On multiplie chaque terme de la première parenthèse par la seconde :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>(x − 1)(x⁴ + x³ + x² + x + 1)
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>  = x⁵ + x⁴ + x³ + x² + x  −  x⁴ − x³ − x² − x − 1
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>  = x⁵ − 1
+</code></pre></div>
+<p>Tous les termes du milieu s'annulent deux à deux.</p>
+<p><strong>2. Un diviseur.</strong> On vient de montrer que <code>x⁵ − 1 = (x − 1) × (x⁴ + x³ + x² + x + 1)</code>. C'est une factorisation : <strong><code>x − 1</code> est un diviseur de <code>x⁵ − 1</code></strong> (et <code>x⁴ + x³ + x² + x + 1</code> aussi).</p>
+<p><strong>3. Application.</strong> Avec <code>x = 2011</code> :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>2011⁵ − 1 = (2011 − 1) × (2011⁴ + 2011³ + 2011² + 2011 + 1) = 2010 × (...)
+</code></pre></div>
+<p><strong>2 010 est donc un diviseur de 2011⁵ − 1</strong>, sans avoir besoin de calculer ce nombre gigantesque.</p>
+</div>
+<h2 id="exercice-9-le-crible-jusqua-100">Exercice 9 : le crible jusqu'à 100<a class="headerlink" href="#exercice-9-le-crible-jusqua-100" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 3 (crible d'Ératosthène).</strong></p>
+<p>Avec le crible d'Ératosthène, déterminer les nombres premiers inférieurs à 100.</p>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>Étapes.</strong> On écrit les nombres de 1 à 100, puis :</p>
+<ol>
+<li>On barre <strong>1</strong>.</li>
+<li>On garde <strong>2</strong>, on barre ses multiples (4, 6, 8, ...).</li>
+<li>On garde <strong>3</strong>, on barre ses multiples (9, 15, 21, ...).</li>
+<li>On garde <strong>5</strong>, on barre ses multiples (25, 35, 55, ...).</li>
+<li>On garde <strong>7</strong>, on barre ses multiples (49, 77, 91, ...).</li>
+<li>On <strong>s'arrête</strong> : le prochain premier est 11 et 11² = 121 &gt; 100. Tout nombre composé inférieur à 100 a un diviseur premier ≤ √100 = 10, donc il a déjà été barré.</li>
+</ol>
+<p><strong>Nombres premiers inférieurs à 100 (il y en a 25) :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Dizaines</th>
+<th>Premiers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 à 9</td>
+<td>2, 3, 5, 7</td>
+</tr>
+<tr>
+<td>10 à 19</td>
+<td>11, 13, 17, 19</td>
+</tr>
+<tr>
+<td>20 à 29</td>
+<td>23, 29</td>
+</tr>
+<tr>
+<td>30 à 39</td>
+<td>31, 37</td>
+</tr>
+<tr>
+<td>40 à 49</td>
+<td>41, 43, 47</td>
+</tr>
+<tr>
+<td>50 à 59</td>
+<td>53, 59</td>
+</tr>
+<tr>
+<td>60 à 69</td>
+<td>61, 67</td>
+</tr>
+<tr>
+<td>70 à 79</td>
+<td>71, 73, 79</td>
+</tr>
+<tr>
+<td>80 à 89</td>
+<td>83, 89</td>
+</tr>
+<tr>
+<td>90 à 99</td>
+<td>97</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="exercice-10-ce-nombre-est-il-premier">Exercice 10 : ce nombre est-il premier ?<a class="headerlink" href="#exercice-10-ce-nombre-est-il-premier" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 3 (test avec √n).</strong></p>
+<p>Déterminer si les nombres suivants sont premiers : 1) 247  2) 337  3) 613  4) 893. (On calculera la racine carrée de chaque nombre et on regardera s'il a un diviseur inférieur à cette racine.)</p>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>1. 247.</strong> √247 ≈ 15,7. On teste 2, 3, 5, 7, 11, 13. 247 n'est pas pair, 2 + 4 + 7 = 13 (pas multiple de 3), il ne finit pas par 0 ou 5, 7 × 35 = 245 (reste 2), 11 × 22 = 242 (reste 5), et <strong>13 × 19 = 247</strong>. Donc <strong>247 n'est pas premier</strong>.</p>
+<p><strong>2. 337.</strong> √337 ≈ 18,4. On teste les premiers jusqu'à 17.</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Calcul</th>
+<th>Reste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>impair</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3+3+7 = 13, pas multiple de 3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>finit par 7</td>
+<td>2</td>
+</tr>
+<tr>
+<td>7</td>
+<td>7 × 48 = 336</td>
+<td>1</td>
+</tr>
+<tr>
+<td>11</td>
+<td>11 × 30 = 330</td>
+<td>7</td>
+</tr>
+<tr>
+<td>13</td>
+<td>13 × 25 = 325</td>
+<td>12</td>
+</tr>
+<tr>
+<td>17</td>
+<td>17 × 19 = 323</td>
+<td>14</td>
+</tr>
+</tbody>
+</table>
+<p>Aucun reste nul : <strong>337 est premier</strong>.</p>
+<p><strong>3. 613.</strong> √613 ≈ 24,8. On teste les premiers jusqu'à 23.</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Calcul</th>
+<th>Reste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>impair</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>6+1+3 = 10</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>finit par 3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>7</td>
+<td>7 × 87 = 609</td>
+<td>4</td>
+</tr>
+<tr>
+<td>11</td>
+<td>11 × 55 = 605</td>
+<td>8</td>
+</tr>
+<tr>
+<td>13</td>
+<td>13 × 47 = 611</td>
+<td>2</td>
+</tr>
+<tr>
+<td>17</td>
+<td>17 × 36 = 612</td>
+<td>1</td>
+</tr>
+<tr>
+<td>19</td>
+<td>19 × 32 = 608</td>
+<td>5</td>
+</tr>
+<tr>
+<td>23</td>
+<td>23 × 26 = 598</td>
+<td>15</td>
+</tr>
+</tbody>
+</table>
+<p>Aucun reste nul : <strong>613 est premier</strong>.</p>
+<p><strong>4. 893.</strong> √893 ≈ 29,9. On teste 2, 3, 5, 7, 11, 13, 17, puis 19 : <strong>19 × 47 = 893</strong>. Donc <strong>893 n'est pas premier</strong>.</p>
+</div>
+<h2 id="exercice-11-decomposer-et-compter-les-diviseurs">Exercice 11 : décomposer et compter les diviseurs<a class="headerlink" href="#exercice-11-decomposer-et-compter-les-diviseurs" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 4 (décomposition en facteurs premiers).</strong></p>
+<ol>
+<li>Décomposer en produit de facteurs premiers, puis donner le nombre de diviseurs de : a) 648  b) 51 450.</li>
+<li>Donner la liste des diviseurs de : a) 90  b) 294.</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>1. a) 648.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Divisé par</th>
+<th>Quotient</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>648</td>
+<td>2</td>
+<td>324</td>
+</tr>
+<tr>
+<td>324</td>
+<td>2</td>
+<td>162</td>
+</tr>
+<tr>
+<td>162</td>
+<td>2</td>
+<td>81</td>
+</tr>
+<tr>
+<td>81</td>
+<td>3</td>
+<td>27</td>
+</tr>
+<tr>
+<td>27</td>
+<td>3</td>
+<td>9</td>
+</tr>
+<tr>
+<td>9</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>648 = 2³ × 3⁴</strong>. Nombre de diviseurs : (3 + 1) × (4 + 1) = 4 × 5 = <strong>20 diviseurs</strong>.</p>
+<p><strong>1. b) 51 450.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Divisé par</th>
+<th>Quotient</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>51 450</td>
+<td>2</td>
+<td>25 725</td>
+</tr>
+<tr>
+<td>25 725</td>
+<td>3</td>
+<td>8 575</td>
+</tr>
+<tr>
+<td>8 575</td>
+<td>5</td>
+<td>1 715</td>
+</tr>
+<tr>
+<td>1 715</td>
+<td>5</td>
+<td>343</td>
+</tr>
+<tr>
+<td>343</td>
+<td>7</td>
+<td>49</td>
+</tr>
+<tr>
+<td>49</td>
+<td>7</td>
+<td>7</td>
+</tr>
+<tr>
+<td>7</td>
+<td>7</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>51 450 = 2 × 3 × 5² × 7³</strong>. Nombre de diviseurs : (1+1) × (1+1) × (2+1) × (3+1) = 2 × 2 × 3 × 4 = <strong>48 diviseurs</strong>.</p>
+<p>Vérification : 2 × 3 × 25 × 343 = 150 × 343 = 51 450 ✓.</p>
+<p><strong>2. a) 90 = 2 × 3² × 5.</strong> Nombre de diviseurs : 2 × 3 × 2 = 12. On combine : on prend 1, 2 pour les puissances de 2 ; 1, 3, 9 pour celles de 3 ; 1, 5 pour celles de 5.</p>
+<table>
+<thead>
+<tr>
+<th>2ᵃ × 3ᵇ</th>
+<th>× 1</th>
+<th>× 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>15</td>
+</tr>
+<tr>
+<td>9</td>
+<td>9</td>
+<td>45</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>10</td>
+</tr>
+<tr>
+<td>6</td>
+<td>6</td>
+<td>30</td>
+</tr>
+<tr>
+<td>18</td>
+<td>18</td>
+<td>90</td>
+</tr>
+</tbody>
+</table>
+<p>Diviseurs de 90 : <strong>1, 2, 3, 5, 6, 9, 10, 15, 18, 30, 45, 90</strong>.</p>
+<p><strong>2. b) 294 = 2 × 3 × 7².</strong> Nombre de diviseurs : 2 × 2 × 3 = 12.</p>
+<table>
+<thead>
+<tr>
+<th>2ᵃ × 3ᵇ</th>
+<th>× 1</th>
+<th>× 7</th>
+<th>× 49</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>7</td>
+<td>49</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>21</td>
+<td>147</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>14</td>
+<td>98</td>
+</tr>
+<tr>
+<td>6</td>
+<td>6</td>
+<td>42</td>
+<td>294</td>
+</tr>
+</tbody>
+</table>
+<p>Diviseurs de 294 : <strong>1, 2, 3, 6, 7, 14, 21, 42, 49, 98, 147, 294</strong>.</p>
+</div>
+<h2 id="exercice-12-lage-des-perroquets">Exercice 12 : l'âge des perroquets<a class="headerlink" href="#exercice-12-lage-des-perroquets" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 4 (diviseurs d'un nombre).</strong></p>
+<p>Sur un bateau de pirates, le flibustier possède trois perroquets. Un jeune mousse lui demande l'âge des oiseaux.</p>
+<ul>
+<li>« Le produit de leurs âges est 36, répond le flibustier. »</li>
+<li>« Ça ne me suffit pas, répond le mousse. »</li>
+<li>« La somme de leurs âges est ton âge. »</li>
+<li>« Ça ne me suffit pas. »</li>
+<li>« Ils ont tous au moins 2 ans. »</li>
+<li>« Alors j'ai trouvé ! »</li>
+</ul>
+<p>Quel est l'âge des perroquets ? Et l'âge du mousse ?</p>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>Étape 1 : tous les triplets d'âges dont le produit vaut 36.</strong> On cherche les diviseurs de 36 (= 2² × 3², 9 diviseurs : 1, 2, 3, 4, 6, 9, 12, 18, 36) et on les combine.</p>
+<table>
+<thead>
+<tr>
+<th>Triplet</th>
+<th>Somme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1, 1, 36</td>
+<td>38</td>
+</tr>
+<tr>
+<td>1, 2, 18</td>
+<td>21</td>
+</tr>
+<tr>
+<td>1, 3, 12</td>
+<td>16</td>
+</tr>
+<tr>
+<td>1, 4, 9</td>
+<td>14</td>
+</tr>
+<tr>
+<td>1, 6, 6</td>
+<td><strong>13</strong></td>
+</tr>
+<tr>
+<td>2, 2, 9</td>
+<td><strong>13</strong></td>
+</tr>
+<tr>
+<td>2, 3, 6</td>
+<td>11</td>
+</tr>
+<tr>
+<td>3, 3, 4</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Étape 2 : « Ça ne me suffit pas ».</strong> Le mousse connaît <strong>sa propre somme</strong> (son âge). S'il ne peut pas conclure, c'est qu'<strong>il existe plusieurs triplets avec cette même somme</strong>. Une seule somme apparaît deux fois : <strong>13</strong>, avec (1, 6, 6) ou (2, 2, 9). Le mousse a donc <strong>13 ans</strong>.</p>
+<p><strong>Étape 3 : « Ils ont tous au moins 2 ans ».</strong> Cet indice élimine (1, 6, 6), car un perroquet a 1 an.</p>
+<p><strong>Réponse : les perroquets ont 2 ans, 2 ans et 9 ans, et le mousse a 13 ans.</strong></p>
+</div>
+<h2 id="exercice-13-calculer-des-pgcd-de-deux-facons">Exercice 13 : calculer des PGCD de deux façons<a class="headerlink" href="#exercice-13-calculer-des-pgcd-de-deux-facons" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 5 (PGCD, méthodes 2 et 3).</strong></p>
+<p>Déterminer les PGCD des nombres suivants, de deux méthodes différentes : 1) 1 234 et 21  2) 516 et 156  3) 1 365 et 858  4) 4 095 et 98.</p>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p>On utilise l'<strong>algorithme d'Euclide</strong> (méthode 3) puis on vérifie avec la <strong>décomposition en facteurs premiers</strong> (méthode 2).</p>
+<p><strong>1. PGCD(1 234 ; 21)</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>1234 = 21 × 58 + 16
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>  21 = 16 × 1 + 5
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>  16 =  5 × 3 + 1
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>   5 =  1 × 5 + 0
+</code></pre></div>
+<p>Le dernier reste non nul est 1. Vérification : 21 = 3 × 7 et 1 234 = 2 × 617 n'a ni 3 (1+2+3+4 = 10) ni 7 comme facteur. <strong>PGCD = 1</strong> : les deux nombres sont <strong>premiers entre eux</strong>.</p>
+<p><strong>2. PGCD(516 ; 156)</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>516 = 156 × 3 + 48
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>156 =  48 × 3 + 12
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a> 48 =  12 × 4 + 0
+</code></pre></div>
+<p>Vérification : 516 = 2² × 3 × 43 et 156 = 2² × 3 × 13. Facteurs communs : 2² × 3 = 12. <strong>PGCD = 12</strong>.</p>
+<p><strong>3. PGCD(1 365 ; 858)</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>1365 = 858 × 1 + 507
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a> 858 = 507 × 1 + 351
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a> 507 = 351 × 1 + 156
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a> 351 = 156 × 2 + 39
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a> 156 =  39 × 4 + 0
+</code></pre></div>
+<p>Vérification : 1 365 = 3 × 5 × 7 × 13 et 858 = 2 × 3 × 11 × 13. Facteurs communs : 3 × 13 = 39. <strong>PGCD = 39</strong>.</p>
+<p><strong>4. PGCD(4 095 ; 98)</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>4095 = 98 × 41 + 77
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>  98 = 77 × 1 + 21
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>  77 = 21 × 3 + 14
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>  21 = 14 × 1 + 7
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>  14 =  7 × 2 + 0
+</code></pre></div>
+<p>Vérification : 4 095 = 3² × 5 × 7 × 13 et 98 = 2 × 7². Seul facteur commun : 7. <strong>PGCD = 7</strong>.</p>
+</div>
+<h2 id="exercice-14-decouper-sans-perte-carreler">Exercice 14 : découper sans perte, carreler<a class="headerlink" href="#exercice-14-decouper-sans-perte-carreler" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 5 (PGCD, usage concret).</strong></p>
+<ol>
+<li>Un boulanger fait des pizzas sur des plaques de 140 cm × 168 cm. Il désire découper sa pizza rectangulaire en morceaux carrés, les plus grands possibles, sans faire de perte. Quelles seront les dimensions de ces carrés ?</li>
+<li>On veut carreler une pièce de 12,6 m × 11,2 m avec des carreaux carrés. Quelles pourraient être les dimensions de ces carreaux ?</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>1.</strong> Le côté du carré doit <strong>diviser 140 et 168</strong> (pour tomber juste dans les deux sens). Comme on veut le plus grand carré possible, on cherche le <strong>PGCD</strong>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>168 = 140 × 1 + 28
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>140 =  28 × 5 + 0
+</code></pre></div>
+<p><strong>PGCD(140 ; 168) = 28.</strong> Les carrés mesurent <strong>28 cm × 28 cm</strong> : 5 carrés dans un sens (140 ÷ 28) et 6 dans l'autre (168 ÷ 28), soit 30 morceaux.</p>
+<p><strong>2.</strong> On passe en <strong>centimètres</strong> pour n'avoir que des entiers : 12,6 m = 1 260 cm et 11,2 m = 1 120 cm.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>1260 = 1120 × 1 + 140
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>1120 =  140 × 8 + 0
+</code></pre></div>
+<p>PGCD(1 260 ; 1 120) = <strong>140</strong>. Les dimensions possibles des carreaux sont <strong>tous les diviseurs communs</strong> de 1 260 et 1 120, c'est-à-dire tous les diviseurs de 140 : <strong>1, 2, 4, 5, 7, 10, 14, 20, 28, 35, 70 et 140 cm</strong>. Le plus grand carreau possible mesure 140 cm × 140 cm.</p>
+<div class="admonition tip">
+<p class="admonition-title">À retenir</p>
+<p>Les diviseurs <strong>communs</strong> à deux nombres sont exactement <strong>les diviseurs de leur PGCD</strong>.</p>
+</div>
+</div>
+<h2 id="exercice-15-calculer-des-ppcm">Exercice 15 : calculer des PPCM<a class="headerlink" href="#exercice-15-calculer-des-ppcm" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 6 (PPCM par décomposition).</strong></p>
+<p>Déterminer les PPCM des nombres de l'exercice 13 en repartant des décompositions en facteurs premiers.</p>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p>On prend <strong>tous</strong> les facteurs premiers, avec leur <strong>plus grand exposant</strong>. On vérifie ensuite avec <code>a × b = PGCD × PPCM</code>.</p>
+<p><strong>1. PPCM(1 234 ; 21)</strong> : 1 234 = 2 × 617 et 21 = 3 × 7. Aucun facteur commun : PPCM = 2 × 617 × 3 × 7 = <strong>25 914</strong>. Vérification : PGCD = 1, donc PPCM = 1 234 × 21 = 25 914 ✓.</p>
+<p><strong>2. PPCM(516 ; 156)</strong> : 516 = 2² × 3 × 43 et 156 = 2² × 3 × 13. PPCM = 2² × 3 × 13 × 43 = <strong>6 708</strong>. Vérification : 516 × 156 ÷ 12 = 6 708 ✓.</p>
+<p><strong>3. PPCM(1 365 ; 858)</strong> : 1 365 = 3 × 5 × 7 × 13 et 858 = 2 × 3 × 11 × 13. PPCM = 2 × 3 × 5 × 7 × 11 × 13 = <strong>30 030</strong>. Vérification : 1 365 × 858 ÷ 39 = 30 030 ✓.</p>
+<p><strong>4. PPCM(4 095 ; 98)</strong> : 4 095 = 3² × 5 × 7 × 13 et 98 = 2 × 7². PPCM = 2 × 3² × 5 × 7² × 13 = <strong>57 330</strong>. Vérification : 4 095 × 98 ÷ 7 = 57 330 ✓.</p>
+<div class="admonition note">
+<p class="admonition-title">Remarque</p>
+<p>Pour le 4, le facteur 7 apparaît dans les deux nombres avec les exposants 1 et 2 : le <strong>PGCD</strong> prend le plus petit (7¹), le <strong>PPCM</strong> prend le plus grand (7²).</p>
+</div>
+</div>
+<hr />
+<h1 id="aide-memoire">Aide-mémoire<a class="headerlink" href="#aide-memoire" title="Permanent link">&para;</a></h1>
+<h2 id="les-methodes-en-un-coup-dil">Les méthodes en un coup d'œil<a class="headerlink" href="#les-methodes-en-un-coup-dil" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Je veux...</th>
+<th>Méthode</th>
+<th>Partie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diviser avec un reste</td>
+<td><code>a = b × q + r</code> avec <code>0 ≤ r &lt; b</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>Savoir si <code>b</code> divise <code>a</code></td>
+<td>Le <strong>reste</strong> de la division vaut 0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Prouver qu'un nombre est multiple de <code>c</code></td>
+<td><strong>Factoriser par <code>c</code></strong></td>
+<td>2</td>
+</tr>
+<tr>
+<td>Savoir si <code>n</code> est premier</td>
+<td>Tester les premiers jusqu'à <strong>√n</strong></td>
+<td>3</td>
+</tr>
+<tr>
+<td>Décomposer en facteurs premiers</td>
+<td>Diviser par le plus petit premier possible, jusqu'à 1</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Compter les diviseurs</td>
+<td>Exposants <strong>+ 1</strong>, puis on <strong>multiplie</strong></td>
+<td>4</td>
+</tr>
+<tr>
+<td>Lister les diviseurs</td>
+<td>Combiner toutes les puissances de chaque facteur</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Le PGCD</td>
+<td>Facteurs <strong>communs</strong>, <strong>plus petit</strong> exposant, ou <strong>algorithme d'Euclide</strong></td>
+<td>5</td>
+</tr>
+<tr>
+<td>Le PPCM</td>
+<td><strong>Tous</strong> les facteurs, <strong>plus grand</strong> exposant (ou <code>a × b ÷ PGCD</code>)</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<h2 id="erreurs-frequentes">Erreurs fréquentes<a class="headerlink" href="#erreurs-frequentes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Un reste plus grand que le diviseur</strong> : dans la division euclidienne, <code>r &lt; b</code> toujours.</li>
+<li><strong>Croire que 1 est premier</strong> : il n'a qu'un seul diviseur, il n'est pas premier.</li>
+<li><strong>Oublier que 2 est premier</strong> (et que c'est le seul premier pair).</li>
+<li><strong>Oublier le « +1 »</strong> dans le nombre de diviseurs : 2³ donne <strong>4</strong> choix (0, 1, 2 ou 3), pas 3.</li>
+<li><strong>Oublier l'exposant 0</strong> quand on liste les diviseurs (le diviseur 1 doit apparaître).</li>
+<li><strong>Confondre PGCD et PPCM</strong> : le PGCD est plus petit que les nombres, le PPCM est plus grand.</li>
+<li><strong>Confondre « premier » et « premiers entre eux »</strong> (voir la partie 5).</li>
+<li><strong>Arrêter l'algorithme d'Euclide au reste nul</strong> au lieu de prendre <strong>le dernier reste non nul</strong>.</li>
+<li><strong>Compter les multiples entre deux nombres sans le « +1 »</strong> (exercice 6).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pied de page" >
+        
+          
+          <a href="../systemes-numeration/" class="md-footer__link md-footer__link--prev" aria-label="Précédent: Système Numération">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Précédent
+              </span>
+              <div class="md-ellipsis">
+                Système Numération
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../congruences/" class="md-footer__link md-footer__link--next" aria-label="Suivant: Congruences">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Suivant
+              </span>
+              <div class="md-ellipsis">
+                Congruences
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/pdf.js"></script>
+      
+    
+  </body>
+</html>

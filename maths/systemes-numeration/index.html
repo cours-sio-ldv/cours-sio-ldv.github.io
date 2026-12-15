@@ -1,0 +1,5269 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../../developpement/Java/java-procedures-fonctions/">
+      
+      
+        <link rel="next" href="../arithmetique/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Système Numération - cours-sio-ldv</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/pdf.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#les-systemes-de-numeration" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../.." title="cours-sio-ldv" class="md-header__button md-logo" aria-label="cours-sio-ldv" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            cours-sio-ldv
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Système Numération
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Passer en mode clair"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Passer en mode clair" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Passer en mode sombre"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Passer en mode sombre" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="cours-sio-ldv" class="md-nav__button md-logo" aria-label="cours-sio-ldv" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    cours-sio-ldv
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CEJM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CEJM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-imperfections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vue d'ensemble
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-concurrence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-marches/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Marchés
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-agents-economiques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents économiques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-vue-ensemble/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vue d'ensemble Th1 Q1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q2-clauses-du-contrat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clauses du contrat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q2-effets-et-inexecution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Effets et inexecution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q2-formation-du-contrat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formation du contrat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q2-validite-du-contrat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validite du contrat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-finalites-et-rse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finalites et RSE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-logiques-entrepreneuriale-manageriale/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logique entrepreneuriale manageriale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-methode-et-cas-decathlon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Méthode et cas décathlon
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-parties-prenantes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parties prenantes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-performance-indicateurs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance indicateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-schema-notionnel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Th1 Schéma notionnel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cybersécurité
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cybersécurité
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Humez
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Humez
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cybersecurite/humez/menaces-attaques-services-en-ligne/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Menace attaques services en ligne
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dassonville
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dassonville
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cybersecurite/dassonville/temp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Développement
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Développement
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Java
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-variables-saisie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variables & Saisie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-caracteres-chaines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caractères & Chaines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-conditions-booleens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conditions & Booléens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-boucles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boucles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-tableaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tableaux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-procedures-fonctions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Procédures fonctions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maths
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Maths
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Système Numération
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Système Numération
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#plan-du-cours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plan du cours
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-la-base-10-decimal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. La base 10 (décimal)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. La base 10 (décimal)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#chaque-position-a-un-poids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chaque position a un poids
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ecrire-la-base-en-indice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Écrire la base en indice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#il-existe-autant-de-bases-que-dentiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il existe autant de bases que d'entiers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pourquoi-la-base-2-en-informatique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi la base 2 en informatique ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-la-base-2-binaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. La base 2 (binaire)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. La base 2 (binaire)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#les-puissances-de-2-a-connaitre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les puissances de 2 à connaître
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#21-convertir-du-binaire-vers-le-decimal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Convertir du binaire vers le décimal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-convertir-du-decimal-vers-le-binaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Convertir du décimal vers le binaire
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2 Convertir du décimal vers le binaire">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#methode-a-les-divisions-successives-par-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Méthode A : les divisions successives par 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#methode-b-la-soustraction-des-puissances-de-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Méthode B : la soustraction des puissances de 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-la-base-16-hexadecimal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. La base 16 (hexadécimal)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. La base 16 (hexadécimal)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#les-puissances-de-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les puissances de 16
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#31-convertir-de-lhexadecimal-vers-le-decimal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Convertir de l'hexadécimal vers le décimal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-convertir-du-decimal-vers-lhexadecimal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Convertir du décimal vers l'hexadécimal
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-conversions-hexadecimal-binaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Conversions hexadécimal ↔ binaire
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Conversions hexadécimal ↔ binaire">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#la-table-a-connaitre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La table à connaître
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#41-de-binaire-vers-hexadecimal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 De binaire vers hexadécimal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-de-hexadecimal-vers-binaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 De hexadécimal vers binaire
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-calculs-en-base-2-et-en-base-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Calculs en base 2 (et en base 16)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Calculs en base 2 (et en base 16)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-laddition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 L'addition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-la-soustraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 La soustraction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-la-multiplication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 La multiplication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-multiplier-ou-diviser-par-une-puissance-de-2-le-decalage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Multiplier ou diviser par une puissance de 2 : le décalage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-laddition-en-hexadecimal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 L'addition en hexadécimal
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-les-entiers-negatifs-en-binaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Les entiers négatifs en binaire
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Les entiers négatifs en binaire">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-trouver-loppose-dun-nombre-complement-a-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Trouver l'opposé d'un nombre (complément à 2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-lire-un-nombre-negatif" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Lire un nombre négatif
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-pourquoi-ca-marche-limage-du-compteur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Pourquoi ça marche ? L'image du compteur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-les-valeurs-possibles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Les valeurs possibles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-linteret-soustraire-revient-a-additionner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 L'intérêt : soustraire revient à additionner
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-les-nombres-reels-en-binaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Les nombres réels en binaire
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Les nombres réels en binaire">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-du-binaire-vers-le-decimal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Du binaire vers le décimal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-du-decimal-vers-le-binaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Du décimal vers le binaire
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-le-codage-en-virgule-flottante-norme-ieee-754" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Le codage en virgule flottante (norme IEEE 754)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Le codage en virgule flottante (norme IEEE 754)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#les-trois-morceaux-du-codage-sur-32-bits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les trois morceaux du codage sur 32 bits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-deux-astuces-du-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les deux astuces du format
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#methode-pour-coder-un-nombre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Méthode pour coder un nombre
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemple-complet-coder-143515625" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple complet : coder 14,3515625
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#methode-pour-decoder-un-nombre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Méthode pour décoder un nombre
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arithmetique/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arithmetique
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../congruences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Congruences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../calcul-matriciel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calcul matriciel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maths Approfondies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Maths Approfondies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths-appro/statistiques-une-variable/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistiques une variable
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths-appro/statistiques-deux-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistiques deux variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths-appro/statistiques-ajustement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistiques ajustement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths-appro/probabilites-conditionnelles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Probabilités conditionnelles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths-appro/denombrement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dénombrement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Réseau
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Réseau
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/architecture-reseaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Réseau
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/adresse-ip-classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adresse IP classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/adresse-ip-cidr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adresse IP CIDR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/sous-reseaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sous-réseaux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/client-serveur-et-ports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client serveur et ports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/modeles-osi-tcp-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modèles OSI TCP IP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/tcp-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/protocole-ftp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocole FTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Système
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Système
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_1" id="__nav_8_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Humez
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Humez
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/humez/sql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cousien
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cousien
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/cousien/chemins-absolu-relatif/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chemins absolu et relatif
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/cousien/commandes-ms-dos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commandes MS-DOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/cousien/jokers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les jokers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/cousien/commandes-batch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commandes Batch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#plan-du-cours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plan du cours
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-la-base-10-decimal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. La base 10 (décimal)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. La base 10 (décimal)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#chaque-position-a-un-poids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chaque position a un poids
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ecrire-la-base-en-indice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Écrire la base en indice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#il-existe-autant-de-bases-que-dentiers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Il existe autant de bases que d'entiers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pourquoi-la-base-2-en-informatique" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi la base 2 en informatique ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-la-base-2-binaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. La base 2 (binaire)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. La base 2 (binaire)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#les-puissances-de-2-a-connaitre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les puissances de 2 à connaître
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#21-convertir-du-binaire-vers-le-decimal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Convertir du binaire vers le décimal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-convertir-du-decimal-vers-le-binaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Convertir du décimal vers le binaire
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2 Convertir du décimal vers le binaire">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#methode-a-les-divisions-successives-par-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Méthode A : les divisions successives par 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#methode-b-la-soustraction-des-puissances-de-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Méthode B : la soustraction des puissances de 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-la-base-16-hexadecimal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. La base 16 (hexadécimal)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. La base 16 (hexadécimal)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#les-puissances-de-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les puissances de 16
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#31-convertir-de-lhexadecimal-vers-le-decimal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Convertir de l'hexadécimal vers le décimal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-convertir-du-decimal-vers-lhexadecimal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Convertir du décimal vers l'hexadécimal
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-conversions-hexadecimal-binaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Conversions hexadécimal ↔ binaire
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Conversions hexadécimal ↔ binaire">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#la-table-a-connaitre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La table à connaître
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#41-de-binaire-vers-hexadecimal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 De binaire vers hexadécimal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-de-hexadecimal-vers-binaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 De hexadécimal vers binaire
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-calculs-en-base-2-et-en-base-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Calculs en base 2 (et en base 16)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Calculs en base 2 (et en base 16)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-laddition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 L'addition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-la-soustraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 La soustraction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-la-multiplication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 La multiplication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-multiplier-ou-diviser-par-une-puissance-de-2-le-decalage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Multiplier ou diviser par une puissance de 2 : le décalage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-laddition-en-hexadecimal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 L'addition en hexadécimal
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-les-entiers-negatifs-en-binaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Les entiers négatifs en binaire
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Les entiers négatifs en binaire">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-trouver-loppose-dun-nombre-complement-a-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Trouver l'opposé d'un nombre (complément à 2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-lire-un-nombre-negatif" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Lire un nombre négatif
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-pourquoi-ca-marche-limage-du-compteur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Pourquoi ça marche ? L'image du compteur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-les-valeurs-possibles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Les valeurs possibles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-linteret-soustraire-revient-a-additionner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 L'intérêt : soustraire revient à additionner
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-les-nombres-reels-en-binaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Les nombres réels en binaire
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Les nombres réels en binaire">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-du-binaire-vers-le-decimal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Du binaire vers le décimal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-du-decimal-vers-le-binaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Du décimal vers le binaire
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-le-codage-en-virgule-flottante-norme-ieee-754" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Le codage en virgule flottante (norme IEEE 754)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Le codage en virgule flottante (norme IEEE 754)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#les-trois-morceaux-du-codage-sur-32-bits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les trois morceaux du codage sur 32 bits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-deux-astuces-du-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les deux astuces du format
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#methode-pour-coder-un-nombre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Méthode pour coder un nombre
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemple-complet-coder-143515625" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple complet : coder 14,3515625
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#methode-pour-decoder-un-nombre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Méthode pour décoder un nombre
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Accueil
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="./" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Maths
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="les-systemes-de-numeration">Les systèmes de numération<a class="headerlink" href="#les-systemes-de-numeration" title="Permanent link">&para;</a></h1>
+<p>Un ordinateur ne connaît que deux états : <strong>le courant passe</strong> ou <strong>le courant ne passe pas</strong>. Toute information (nombre, texte, image, adresse IP...) doit donc être transformée en une suite de <strong>0</strong> et de <strong>1</strong>. Ce chapitre explique comment on écrit et on calcule avec des nombres dans différentes <strong>bases</strong>.</p>
+<div class="admonition tip">
+<p class="admonition-title">L'idée à retenir pour tout le chapitre</p>
+<p>Écrire un nombre dans une base, c'est <strong>décider combien vaut chaque position</strong>. En base 10, les positions valent 1, 10, 100, 1000... En base 2, elles valent 1, 2, 4, 8, 16... En base 16, elles valent 1, 16, 256, 4096... <strong>Toutes les conversions</strong> reposent sur cette idée.</p>
+</div>
+<h2 id="plan-du-cours">Plan du cours<a class="headerlink" href="#plan-du-cours" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Partie</th>
+<th>Contenu</th>
+<th>Exercices liés</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Numération en base 10 (décimal)</td>
+<td>Exercice 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Numération en base 2 (binaire)</td>
+<td>Exercices 2 et 3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Numération en base 16 (hexadécimal)</td>
+<td>Exercices 4 et 5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Conversions hexadécimal ↔ binaire</td>
+<td>Exercices 6 et 7</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Calculs en base 2 (et en base 16)</td>
+<td>Exercices 8 et 9</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Entiers négatifs en binaire</td>
+<td>Exercice 10</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Nombres réels en binaire</td>
+<td>Exercice 11</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Codage en virgule flottante (IEEE 754)</td>
+<td>Exercice 12</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-la-base-10-decimal">1. La base 10 (décimal)<a class="headerlink" href="#1-la-base-10-decimal" title="Permanent link">&para;</a></h2>
+<p>C'est le système de <strong>tous les jours</strong>. On compte en base 10 parce que nous avons dix doigts. Il utilise <strong>10 chiffres</strong> : 0, 1, 2, 3, 4, 5, 6, 7, 8, 9.</p>
+<h3 id="chaque-position-a-un-poids">Chaque position a un poids<a class="headerlink" href="#chaque-position-a-un-poids" title="Permanent link">&para;</a></h3>
+<p>Dans un nombre, la <strong>position</strong> d'un chiffre indique son poids : les unités, les dizaines, les centaines...</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>   4      3      8
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  ×100   ×10    ×1
+</code></pre></div>
+<p>On écrit donc :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>438 = 4×100 + 3×10 + 8×1
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    = 4×10² + 3×10¹ + 8×10⁰
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Les puissances</p>
+<p>Une <strong>puissance</strong> est une multiplication répétée : 10² = 10×10 = 100. Et par convention, tout nombre puissance 0 vaut 1 : 10⁰ = 1.</p>
+</div>
+<h3 id="ecrire-la-base-en-indice">Écrire la base en indice<a class="headerlink" href="#ecrire-la-base-en-indice" title="Permanent link">&para;</a></h3>
+<p>Quand on travaille avec plusieurs bases, il faut préciser dans quelle base est écrit un nombre. On met la base <strong>en indice</strong> :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>(438)₁₀   →  438 en base 10
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>(1101)₂   →  1101 en base 2
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>(A3C)₁₆   →  A3C en base 16
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Attention</p>
+<p><code>101</code> n'a pas la même valeur selon la base ! En base 10, c'est « cent un ». En base 2, <code>(101)₂</code> vaut 5.</p>
+</div>
+<h3 id="il-existe-autant-de-bases-que-dentiers">Il existe autant de bases que d'entiers<a class="headerlink" href="#il-existe-autant-de-bases-que-dentiers" title="Permanent link">&para;</a></h3>
+<p>Les Babyloniens comptaient en <strong>base 60</strong> (on le retrouve dans les heures et les minutes). Une base B utilise <strong>B chiffres</strong>, de 0 à B − 1. En base 60, il faudrait 60 chiffres différents : comme « 13 » ou « 32 » sont des nombres et non des symboles, c'est peu pratique.</p>
+<h3 id="pourquoi-la-base-2-en-informatique">Pourquoi la base 2 en informatique ?<a class="headerlink" href="#pourquoi-la-base-2-en-informatique" title="Permanent link">&para;</a></h3>
+<p>Un circuit électronique distingue facilement <strong>deux états</strong> : tension nulle (0) ou tension non nulle (1). La base « naturelle » de l'ordinateur est donc la base <strong>2</strong>. Les autres bases utilisées sont des <strong>puissances de 2</strong>, car elles se convertissent très facilement en binaire :</p>
+<table>
+<thead>
+<tr>
+<th>Base</th>
+<th>Nom</th>
+<th>Chiffres utilisés</th>
+<th>Pourquoi on l'utilise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>Décimal</td>
+<td>0 à 9</td>
+<td>La vie courante</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Binaire</strong></td>
+<td>0 et 1</td>
+<td>Le langage de l'ordinateur</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Octal</td>
+<td>0 à 7</td>
+<td>8 = 2³ : un chiffre = 3 bits</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>Hexadécimal</strong></td>
+<td>0 à 9 puis A à F</td>
+<td>16 = 2⁴ : un chiffre = 4 bits. Écrit le binaire de façon compacte</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Où as-tu déjà vu de l'hexadécimal ?</p>
+<p>Dans les <strong>adresses MAC</strong> (<code>74:46:a0:9c:54:1e</code>), dans les couleurs du web (<code>#FF8800</code>), dans les adresses IPv6...</p>
+</div>
+<p><strong>À toi de t'entraîner :</strong> exercice 1 (ci-dessous). Il rappelle les calculs à la main en base 10, dont les méthodes <strong>se retrouvent à l'identique en base 2</strong>.</p>
+<hr />
+<h2 id="2-la-base-2-binaire">2. La base 2 (binaire)<a class="headerlink" href="#2-la-base-2-binaire" title="Permanent link">&para;</a></h2>
+<p>En binaire, on n'utilise que <strong>deux chiffres</strong>, 0 et 1. On les appelle des <strong>bits</strong> (contraction de l'anglais <em>binary digit</em>). Un nombre binaire est une succession de 0 et de 1.</p>
+<div class="admonition tip">
+<p class="admonition-title">Vocabulaire</p>
+<ul>
+<li><strong>1 bit</strong> = un chiffre binaire (0 ou 1)</li>
+<li><strong>1 octet</strong> = <strong>8 bits</strong></li>
+<li>Avec <strong>n bits</strong>, on peut écrire <strong>2ⁿ</strong> valeurs différentes : un octet permet de coder 2⁸ = <strong>256</strong> valeurs (de 0 à 255).</li>
+</ul>
+</div>
+<h3 id="les-puissances-de-2-a-connaitre">Les puissances de 2 à connaître<a class="headerlink" href="#les-puissances-de-2-a-connaitre" title="Permanent link">&para;</a></h3>
+<p>C'est <strong>l'outil de base</strong> du binaire : il faut les connaître par cœur (ou savoir les retrouver en doublant).</p>
+<table>
+<thead>
+<tr>
+<th>n</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2ⁿ</td>
+<td>1</td>
+<td>2</td>
+<td>4</td>
+<td>8</td>
+<td>16</td>
+<td>32</td>
+<td>64</td>
+<td>128</td>
+<td>256</td>
+<td>512</td>
+<td>1024</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Astuce</p>
+<p>Pour retrouver la suite, on <strong>double</strong> à chaque fois : 1, 2, 4, 8, 16, 32, 64, 128, 256...</p>
+</div>
+<h3 id="21-convertir-du-binaire-vers-le-decimal">2.1 Convertir du binaire vers le décimal<a class="headerlink" href="#21-convertir-du-binaire-vers-le-decimal" title="Permanent link">&para;</a></h3>
+<p><strong>Méthode :</strong> chaque bit a un <strong>poids</strong> (une puissance de 2). On additionne les poids des bits qui valent <strong>1</strong>.</p>
+<p><strong>Exemple : (1101)₂</strong></p>
+<table>
+<thead>
+<tr>
+<th>Poids du bit</th>
+<th>2³ = 8</th>
+<th>2² = 4</th>
+<th>2¹ = 2</th>
+<th>2⁰ = 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Valeur du bit</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>(1101)₂ = 1×8 + 1×4 + 0×2 + 1×1 = 8 + 4 + 0 + 1 = 13
+</code></pre></div>
+<p><strong>Étapes :</strong></p>
+<ol>
+<li>Écrire les <strong>poids</strong> (1, 2, 4, 8...) sous les bits, en partant de la <strong>droite</strong>.</li>
+<li>Garder les poids où le bit vaut <strong>1</strong>.</li>
+<li><strong>Additionner</strong>.</li>
+</ol>
+<p><strong>Autre exemple : (1011 0010)₂</strong></p>
+<table>
+<thead>
+<tr>
+<th>Poids</th>
+<th>128</th>
+<th>64</th>
+<th>32</th>
+<th>16</th>
+<th>8</th>
+<th>4</th>
+<th>2</th>
+<th>1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bit</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>128 + 32 + 16 + 2 = 178
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Avec Python</p>
+<p>On convertit une chaîne en binaire vers un entier avec <code>int("1101", 2)</code>, qui donne <code>13</code>. Écrire <code>0b1101</code> dans le code donne aussi directement le nombre 13.</p>
+</div>
+<h3 id="22-convertir-du-decimal-vers-le-binaire">2.2 Convertir du décimal vers le binaire<a class="headerlink" href="#22-convertir-du-decimal-vers-le-binaire" title="Permanent link">&para;</a></h3>
+<p>Il y a <strong>deux méthodes</strong>. Choisis celle qui te paraît la plus simple.</p>
+<h4 id="methode-a-les-divisions-successives-par-2">Méthode A : les divisions successives par 2<a class="headerlink" href="#methode-a-les-divisions-successives-par-2" title="Permanent link">&para;</a></h4>
+<p>On divise le nombre par 2, puis le quotient par 2, et ainsi de suite <strong>jusqu'à obtenir un quotient de 0</strong>. On note les <strong>restes</strong> (qui valent 0 ou 1). Puis on lit les restes <strong>dans l'ordre inverse</strong> (du dernier au premier).</p>
+<p><strong>Exemple : (25)₁₀</strong></p>
+<table>
+<thead>
+<tr>
+<th>Division</th>
+<th>Quotient</th>
+<th>Reste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>25 ÷ 2</td>
+<td>12</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>12 ÷ 2</td>
+<td>6</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>6 ÷ 2</td>
+<td>3</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>3 ÷ 2</td>
+<td>1</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>1 ÷ 2</td>
+<td>0</td>
+<td><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<p>On lit les restes <strong>de bas en haut</strong> : <strong>11001</strong>. Donc <strong>(25)₁₀ = (11001)₂</strong>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Pourquoi ça marche ?</p>
+<p>Diviser par 2, c'est « retirer le dernier bit » du nombre en binaire. Le reste est exactement ce bit retiré. On trouve donc les bits <strong>un par un en partant de la droite</strong>, d'où la lecture à l'envers.</p>
+</div>
+<h4 id="methode-b-la-soustraction-des-puissances-de-2">Méthode B : la soustraction des puissances de 2<a class="headerlink" href="#methode-b-la-soustraction-des-puissances-de-2" title="Permanent link">&para;</a></h4>
+<p>On utilise le tableau des puissances de 2. En partant de la plus grande puissance <strong>qui rentre</strong> dans le nombre, on écrit <strong>1</strong> si elle rentre (et on la soustrait), <strong>0</strong> sinon.</p>
+<p><strong>Exemple : (45)₁₀</strong></p>
+<table>
+<thead>
+<tr>
+<th>Puissance</th>
+<th>32</th>
+<th>16</th>
+<th>8</th>
+<th>4</th>
+<th>2</th>
+<th>1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reste avant</td>
+<td>45</td>
+<td>13</td>
+<td>13</td>
+<td>5</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Ça rentre ?</td>
+<td>oui</td>
+<td><strong>non</strong></td>
+<td>oui</td>
+<td>oui</td>
+<td><strong>non</strong></td>
+<td>oui</td>
+</tr>
+<tr>
+<td>Bit</td>
+<td><strong>1</strong></td>
+<td><strong>0</strong></td>
+<td><strong>1</strong></td>
+<td><strong>1</strong></td>
+<td><strong>0</strong></td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>Reste après</td>
+<td>13</td>
+<td>13</td>
+<td>5</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Résultat : <strong>(45)₁₀ = (101101)₂</strong>. Vérification : 32 + 8 + 4 + 1 = 45 ✓</p>
+<div class="admonition note">
+<p class="admonition-title">Avec Python</p>
+<p><code>bin(13)</code> renvoie <code>'0b1101'</code> : le préfixe <code>0b</code> signifie « ce nombre est en binaire ».</p>
+</div>
+<p><strong>À toi de t'entraîner :</strong> exercices 2 et 3.</p>
+<hr />
+<h2 id="3-la-base-16-hexadecimal">3. La base 16 (hexadécimal)<a class="headerlink" href="#3-la-base-16-hexadecimal" title="Permanent link">&para;</a></h2>
+<p>L'hexadécimal utilise <strong>16 chiffres</strong>. Comme on n'a que 10 chiffres (0 à 9), on utilise les <strong>lettres A à F</strong> pour les valeurs de 10 à 15 :</p>
+<table>
+<thead>
+<tr>
+<th>Décimal</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+<th>13</th>
+<th>14</th>
+<th>15</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hexadécimal</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+<td>9</td>
+<td><strong>A</strong></td>
+<td><strong>B</strong></td>
+<td><strong>C</strong></td>
+<td><strong>D</strong></td>
+<td><strong>E</strong></td>
+<td><strong>F</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="les-puissances-de-16">Les puissances de 16<a class="headerlink" href="#les-puissances-de-16" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>n</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16ⁿ</td>
+<td>1</td>
+<td>16</td>
+<td>256</td>
+<td>4 096</td>
+<td>65 536</td>
+<td>1 048 576</td>
+</tr>
+</tbody>
+</table>
+<h3 id="31-convertir-de-lhexadecimal-vers-le-decimal">3.1 Convertir de l'hexadécimal vers le décimal<a class="headerlink" href="#31-convertir-de-lhexadecimal-vers-le-decimal" title="Permanent link">&para;</a></h3>
+<p><strong>Méthode :</strong> même principe qu'en binaire, mais avec les <strong>puissances de 16</strong>. On remplace d'abord chaque lettre par sa valeur, on multiplie par le poids, puis on additionne.</p>
+<p><strong>Exemple : (A3C)₁₆</strong></p>
+<table>
+<thead>
+<tr>
+<th>Chiffre</th>
+<th>A</th>
+<th>3</th>
+<th>C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Valeur</td>
+<td>10</td>
+<td>3</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Poids</td>
+<td>16² = 256</td>
+<td>16¹ = 16</td>
+<td>16⁰ = 1</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>(A3C)₁₆ = 10×256 + 3×16 + 12×1 = 2560 + 48 + 12 = 2620
+</code></pre></div>
+<h3 id="32-convertir-du-decimal-vers-lhexadecimal">3.2 Convertir du décimal vers l'hexadécimal<a class="headerlink" href="#32-convertir-du-decimal-vers-lhexadecimal" title="Permanent link">&para;</a></h3>
+<p><strong>Méthode :</strong> comme en binaire, on fait des <strong>divisions successives</strong>, mais <strong>par 16</strong>, jusqu'à obtenir un quotient de 0. On lit les restes <strong>dans l'ordre inverse</strong>, en convertissant les restes de 10 à 15 en lettres.</p>
+<p><strong>Exemple : (1257)₁₀</strong></p>
+<table>
+<thead>
+<tr>
+<th>Division</th>
+<th>Quotient</th>
+<th>Reste</th>
+<th>En hexadécimal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1257 ÷ 16</td>
+<td>78</td>
+<td>9</td>
+<td><strong>9</strong></td>
+</tr>
+<tr>
+<td>78 ÷ 16</td>
+<td>4</td>
+<td>14</td>
+<td><strong>E</strong></td>
+</tr>
+<tr>
+<td>4 ÷ 16</td>
+<td>0</td>
+<td>4</td>
+<td><strong>4</strong></td>
+</tr>
+</tbody>
+</table>
+<p>On lit de bas en haut : <strong>4E9</strong>. Donc <strong>(1257)₁₀ = (4E9)₁₆</strong>.</p>
+<p>Vérification : 4×256 + 14×16 + 9 = 1024 + 224 + 9 = 1257 ✓</p>
+<div class="admonition note">
+<p class="admonition-title">Avec Python</p>
+<p><code>hex(2620)</code> renvoie <code>'0xa3c'</code> et <code>int("A3C", 16)</code> renvoie <code>2620</code>.</p>
+</div>
+<p><strong>À toi de t'entraîner :</strong> exercices 4 et 5.</p>
+<hr />
+<h2 id="4-conversions-hexadecimal-binaire">4. Conversions hexadécimal ↔ binaire<a class="headerlink" href="#4-conversions-hexadecimal-binaire" title="Permanent link">&para;</a></h2>
+<p>C'est la conversion <strong>la plus simple</strong> du chapitre : pas de calcul, juste une table à connaître.</p>
+<div class="admonition tip">
+<p class="admonition-title">L'idée clé</p>
+<p>16 = 2⁴. Donc <strong>un chiffre hexadécimal = exactement 4 bits</strong>. On peut convertir « par paquets de 4 ».</p>
+</div>
+<h3 id="la-table-a-connaitre">La table à connaître<a class="headerlink" href="#la-table-a-connaitre" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Décimal</th>
+<th>Binaire</th>
+<th>Hexa</th>
+<th></th>
+<th>Décimal</th>
+<th>Binaire</th>
+<th>Hexa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0000</td>
+<td>0</td>
+<td></td>
+<td>8</td>
+<td>1000</td>
+<td>8</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0001</td>
+<td>1</td>
+<td></td>
+<td>9</td>
+<td>1001</td>
+<td>9</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0010</td>
+<td>2</td>
+<td></td>
+<td>10</td>
+<td>1010</td>
+<td>A</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0011</td>
+<td>3</td>
+<td></td>
+<td>11</td>
+<td>1011</td>
+<td>B</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0100</td>
+<td>4</td>
+<td></td>
+<td>12</td>
+<td>1100</td>
+<td>C</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0101</td>
+<td>5</td>
+<td></td>
+<td>13</td>
+<td>1101</td>
+<td>D</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0110</td>
+<td>6</td>
+<td></td>
+<td>14</td>
+<td>1110</td>
+<td>E</td>
+</tr>
+<tr>
+<td>7</td>
+<td>0111</td>
+<td>7</td>
+<td></td>
+<td>15</td>
+<td>1111</td>
+<td>F</td>
+</tr>
+</tbody>
+</table>
+<h3 id="41-de-binaire-vers-hexadecimal">4.1 De binaire vers hexadécimal<a class="headerlink" href="#41-de-binaire-vers-hexadecimal" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Découper le nombre binaire en <strong>paquets de 4 bits, en partant de la droite</strong>. Si le dernier paquet (à gauche) est incomplet, <strong>compléter avec des 0</strong> à gauche.</li>
+<li>Remplacer chaque paquet par son chiffre hexadécimal.</li>
+</ol>
+<p><strong>Exemple : 110110101001</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>1101  1010  1001
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>  D     A     9      →   (DA9)₁₆
+</code></pre></div>
+<p>Détail : (1101)₂ = 13 = D, (1010)₂ = 10 = A, (1001)₂ = 9.</p>
+<h3 id="42-de-hexadecimal-vers-binaire">4.2 De hexadécimal vers binaire<a class="headerlink" href="#42-de-hexadecimal-vers-binaire" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Remplacer chaque chiffre hexadécimal par ses <strong>4 bits</strong>.</li>
+<li>Mettre les résultats <strong>bout à bout</strong>.</li>
+</ol>
+<p><strong>Exemple : D36B</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>  D      3      6      B
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>1101   0011   0110   1011      →   (1101 0011 0110 1011)₂
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Attention</p>
+<p>Ne pas oublier les <strong>zéros à gauche de chaque paquet</strong> : <code>3</code> s'écrit <code>0011</code> (pas <code>11</code>), sinon on décale tout le reste du nombre.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Et l'octal ?</p>
+<p>Même principe avec la base 8, mais en <strong>paquets de 3 bits</strong> (8 = 2³).</p>
+</div>
+<p><strong>À toi de t'entraîner :</strong> exercices 6 et 7.</p>
+<hr />
+<h2 id="5-calculs-en-base-2-et-en-base-16">5. Calculs en base 2 (et en base 16)<a class="headerlink" href="#5-calculs-en-base-2-et-en-base-16" title="Permanent link">&para;</a></h2>
+<p>Les méthodes de calcul sont <strong>identiques à celles de la base 10</strong> : on pose l'opération en colonnes, avec des retenues. Il suffit de connaître les petites tables de la base.</p>
+<h3 id="51-laddition">5.1 L'addition<a class="headerlink" href="#51-laddition" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Opération</th>
+<th>Résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 + 0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0 + 1 ou 1 + 0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1 + 1</td>
+<td><strong>0, avec une retenue de 1</strong> (car 1 + 1 = 2 = « 10 » en binaire)</td>
+</tr>
+<tr>
+<td>1 + 1 + retenue 1</td>
+<td><strong>1, avec une retenue de 1</strong> (car 3 = « 11 »)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exemple : 110111 + 111010</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>    1 1 0 1 1 1
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>  + 1 1 1 0 1 0
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>  --------------
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>  1 1 1 0 0 0 1
+</code></pre></div>
+<p>Vérification en décimal : 55 + 58 = 113 = (1110001)₂ ✓</p>
+<div class="admonition tip">
+<p class="admonition-title">Comparaison avec la base 10</p>
+<p>En base 10, quand une colonne dépasse <strong>9</strong>, on met un 0 et on retient 1. En base 2, quand une colonne dépasse <strong>1</strong>, on met un 0 et on retient 1. C'est exactement la même chose.</p>
+</div>
+<h3 id="52-la-soustraction">5.2 La soustraction<a class="headerlink" href="#52-la-soustraction" title="Permanent link">&para;</a></h3>
+<p>Si on soustrait B à A, il faut (pour l'instant, avec des nombres positifs) que <strong>A soit supérieur à B</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Opération</th>
+<th>Résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 − 0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1 − 0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1 − 1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0 − 1</td>
+<td><strong>1, avec un report de 1</strong> (on « emprunte » à la colonne de gauche)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exemple : 1010 − 1001</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>    1 0 1 0
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>  - 1 0 0 1
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>  ---------
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    0 0 0 1
+</code></pre></div>
+<p>Vérification : 10 − 9 = 1 ✓</p>
+<h3 id="53-la-multiplication">5.3 La multiplication<a class="headerlink" href="#53-la-multiplication" title="Permanent link">&para;</a></h3>
+<p>On procède comme en base 10 : on multiplie par chaque bit du second nombre (<strong>0 ou 1</strong>, ce qui est très simple), en <strong>décalant d'une colonne</strong> à chaque fois, puis on additionne.</p>
+<p><strong>Exemple : 1101 × 101</strong> (13 × 5)</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>        1 1 0 1
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    ×     1 0 1
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    -----------
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>        1 1 0 1      (× 1)
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>      0 0 0 0        (× 0, décalé d'un rang)
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>    1 1 0 1          (× 1, décalé de deux rangs)
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>    -----------
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>  1 0 0 0 0 0 1
+</code></pre></div>
+<p>Résultat : (1000001)₂ = 65 = 13 × 5 ✓</p>
+<h3 id="54-multiplier-ou-diviser-par-une-puissance-de-2-le-decalage">5.4 Multiplier ou diviser par une puissance de 2 : le décalage<a class="headerlink" href="#54-multiplier-ou-diviser-par-une-puissance-de-2-le-decalage" title="Permanent link">&para;</a></h3>
+<p>En base 10, multiplier par 10, 100, 1000 revient à <strong>ajouter des zéros</strong> à droite. En base 2, <strong>multiplier par 2, 4, 8...</strong> revient à ajouter des zéros :</p>
+<table>
+<thead>
+<tr>
+<th>Opération</th>
+<th>En binaire</th>
+<th>Explication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>× 2 (= 2¹)</td>
+<td>ajouter <strong>1 zéro</strong></td>
+<td>1 0110 × 10 = 10 1100</td>
+</tr>
+<tr>
+<td>× 4 (= 2²)</td>
+<td>ajouter <strong>2 zéros</strong></td>
+<td>101 0101 × 100 = 1 0101 0100</td>
+</tr>
+<tr>
+<td>× 8 (= 2³)</td>
+<td>ajouter <strong>3 zéros</strong></td>
+<td>1011 1101 × 1000 = 1011 1101 000</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Règle générale</p>
+<ul>
+<li><strong>Multiplier par 2ⁿ</strong> se traduit en binaire par <strong>ajouter n zéros</strong> à droite.</li>
+<li><strong>Diviser par 2ⁿ</strong> (quotient entier) se traduit par <strong>retirer n zéros</strong> (ou n bits) à droite.</li>
+</ul>
+</div>
+<h3 id="55-laddition-en-hexadecimal">5.5 L'addition en hexadécimal<a class="headerlink" href="#55-laddition-en-hexadecimal" title="Permanent link">&para;</a></h3>
+<p>Même principe, avec la base <strong>16</strong> : une colonne qui <strong>dépasse 15</strong> donne une retenue.</p>
+<p><strong>Exemple : 1A + C7</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>    1 A
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>  + C 7
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>  -----
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    E 1
+</code></pre></div>
+<p>Détail, de droite à gauche :</p>
+<ul>
+<li><strong>A + 7</strong> = 10 + 7 = 17. Or 17 = 1×16 + 1 : on écrit <strong>1</strong> et on retient <strong>1</strong>.</li>
+<li><strong>1 + C + retenue 1</strong> = 1 + 12 + 1 = 14 = <strong>E</strong>.</li>
+</ul>
+<p>Résultat : <strong>(E1)₁₆</strong>. Vérification : 26 + 199 = 225 = 14×16 + 1 ✓</p>
+<p><strong>À toi de t'entraîner :</strong> exercices 8 et 9.</p>
+<hr />
+<h2 id="6-les-entiers-negatifs-en-binaire">6. Les entiers négatifs en binaire<a class="headerlink" href="#6-les-entiers-negatifs-en-binaire" title="Permanent link">&para;</a></h2>
+<p>Comment écrire −7 avec uniquement des 0 et des 1, sans le signe « − » ? Il existe plusieurs représentations, mais <strong>la plus utilisée</strong> dans les ordinateurs est celle du <strong>complément à 2</strong>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Les règles de base</p>
+<ul>
+<li>On fixe d'abord un <strong>format</strong> : un nombre de bits (par exemple 8 bits = 1 octet).</li>
+<li>Un nombre <strong>positif</strong> commence par <strong>0</strong>.</li>
+<li>Un nombre <strong>négatif</strong> commence par <strong>1</strong>.</li>
+</ul>
+</div>
+<h3 id="61-trouver-loppose-dun-nombre-complement-a-2">6.1 Trouver l'opposé d'un nombre (complément à 2)<a class="headerlink" href="#61-trouver-loppose-dun-nombre-complement-a-2" title="Permanent link">&para;</a></h3>
+<p>Pour obtenir l'écriture de <strong>−n</strong> à partir de celle de <strong>n</strong> :</p>
+<ol>
+<li>Écrire <strong>n</strong> en binaire, sur le nombre de bits du format.</li>
+<li><strong>Inverser tous les bits</strong> (les 0 deviennent des 1, et les 1 deviennent des 0).</li>
+<li><strong>Ajouter 1</strong> (en ignorant tout dépassement de la taille du format).</li>
+</ol>
+<p><strong>Exemple : −7 sur 8 bits</strong></p>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 7 en binaire sur 8 bits</td>
+<td><code>0000 0111</code></td>
+</tr>
+<tr>
+<td>2. On inverse tous les bits</td>
+<td><code>1111 1000</code></td>
+</tr>
+<tr>
+<td>3. On ajoute 1</td>
+<td><code>1111 1001</code></td>
+</tr>
+</tbody>
+</table>
+<p>Donc <strong>(−7)₁₀ = (1111 1001)₂</strong>. Il commence bien par 1 : c'est un nombre négatif.</p>
+<h3 id="62-lire-un-nombre-negatif">6.2 Lire un nombre négatif<a class="headerlink" href="#62-lire-un-nombre-negatif" title="Permanent link">&para;</a></h3>
+<p>Pour connaître la <strong>valeur absolue</strong> d'un nombre qui commence par 1, on refait la <strong>même opération</strong> (inverser, puis ajouter 1).</p>
+<p><strong>Exemple :</strong> <code>1111 1001</code> → on inverse : <code>0000 0110</code> → on ajoute 1 : <code>0000 0111</code> = 7. Donc le nombre vaut <strong>−7</strong>.</p>
+<h3 id="63-pourquoi-ca-marche-limage-du-compteur">6.3 Pourquoi ça marche ? L'image du compteur<a class="headerlink" href="#63-pourquoi-ca-marche-limage-du-compteur" title="Permanent link">&para;</a></h3>
+<p>Imagine un <strong>compteur kilométrique à 4 chiffres binaires</strong> qui tourne : <code>0000</code>, <code>0001</code>, <code>0010</code>... Si on <strong>recule</strong> de 1 depuis <code>0000</code>, on arrive à <code>1111</code>. Donc <code>1111</code> représente <strong>−1</strong>. En reculant encore : <code>1110</code> = −2, <code>1101</code> = −3, etc.</p>
+<h3 id="64-les-valeurs-possibles">6.4 Les valeurs possibles<a class="headerlink" href="#64-les-valeurs-possibles" title="Permanent link">&para;</a></h3>
+<p>Avec <strong>n bits</strong> en complément à 2, on peut représenter les entiers de <strong>−2ⁿ⁻¹</strong> à <strong>2ⁿ⁻¹ − 1</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Nombre de bits</th>
+<th>Plus petite valeur</th>
+<th>Plus grande valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 bits</td>
+<td>−8</td>
+<td>7</td>
+</tr>
+<tr>
+<td>8 bits</td>
+<td>−128</td>
+<td>127</td>
+</tr>
+<tr>
+<td>16 bits</td>
+<td>−32 768</td>
+<td>32 767</td>
+</tr>
+<tr>
+<td>32 bits</td>
+<td>−2 147 483 648</td>
+<td>2 147 483 647</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Lien avec Java</p>
+<p>Un <code>int</code> en Java est codé sur <strong>32 bits</strong> en complément à 2 : c'est pour cela qu'il va de −2 147 483 648 à 2 147 483 647.</p>
+</div>
+<h3 id="65-linteret-soustraire-revient-a-additionner">6.5 L'intérêt : soustraire revient à additionner<a class="headerlink" href="#65-linteret-soustraire-revient-a-additionner" title="Permanent link">&para;</a></h3>
+<p>Avec cette notation, <strong>soustraire revient à additionner un nombre négatif</strong>. Le processeur n'a besoin que d'un circuit d'addition.</p>
+<p><strong>Exemple : 3 + (−4) sur 4 bits</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>  (3)₁₀  = 0011
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>  (−4)₁₀ = 1100      (4 = 0100 → inversé 1011 → +1 = 1100)
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    0011
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>  + 1100
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>  ------
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>    1111
+</code></pre></div>
+<p>Le résultat <code>1111</code> commence par 1 : il est négatif. On cherche sa valeur : inversé <code>0000</code>, plus 1 : <code>0001</code> = 1. Donc le résultat vaut <strong>−1</strong> ✓ (3 − 4 = −1).</p>
+<p><strong>Exemple : 5 − 3 sur 3 bits</strong></p>
+<p>On calcule 5 + (−3). −3 : 3 = <code>011</code> → inversé <code>100</code> → +1 = <code>101</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>    101    (5)
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>  + 101    (−3)
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>  -----
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>   1010
+</code></pre></div>
+<p>Le résultat fait 4 bits, mais le format est de <strong>3 bits</strong> : on ignore la retenue qui dépasse, et on garde <code>010</code> = <strong>2</strong> ✓ (5 − 3 = 2).</p>
+<div class="admonition warning">
+<p class="admonition-title">Le dépassement</p>
+<p>La retenue qui sort du format est simplement <strong>ignorée</strong>. C'est normal et voulu pour que l'addition fonctionne avec les nombres négatifs.</p>
+</div>
+<p><strong>À toi de t'entraîner :</strong> exercice 10.</p>
+<hr />
+<h2 id="7-les-nombres-reels-en-binaire">7. Les nombres réels en binaire<a class="headerlink" href="#7-les-nombres-reels-en-binaire" title="Permanent link">&para;</a></h2>
+<p>Pour les nombres à virgule, on <strong>reprend la même idée</strong> : chaque position a un poids. Après la virgule, les poids sont des <strong>puissances négatives</strong> de 2 : 2⁻¹ = 1/2, 2⁻² = 1/4...</p>
+<table>
+<thead>
+<tr>
+<th>Position</th>
+<th>2²</th>
+<th>2¹</th>
+<th>2⁰</th>
+<th><strong>,</strong></th>
+<th>2⁻¹</th>
+<th>2⁻²</th>
+<th>2⁻³</th>
+<th>2⁻⁴</th>
+<th>2⁻⁵</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Poids</td>
+<td>4</td>
+<td>2</td>
+<td>1</td>
+<td></td>
+<td>0,5</td>
+<td>0,25</td>
+<td>0,125</td>
+<td>0,0625</td>
+<td>0,03125</td>
+</tr>
+</tbody>
+</table>
+<h3 id="71-du-binaire-vers-le-decimal">7.1 Du binaire vers le décimal<a class="headerlink" href="#71-du-binaire-vers-le-decimal" title="Permanent link">&para;</a></h3>
+<p>On additionne les poids des bits à 1, pour la partie entière <strong>et</strong> pour la partie décimale.</p>
+<p><strong>Exemple : (101,101)₂</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Partie entière  : 1×4 + 0×2 + 1×1       = 5
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>Partie décimale : 1×0,5 + 0×0,25 + 1×0,125 = 0,625
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>(101,101)₂ = 5 + 0,625 = 5,625
+</code></pre></div>
+<h3 id="72-du-decimal-vers-le-binaire">7.2 Du décimal vers le binaire<a class="headerlink" href="#72-du-decimal-vers-le-binaire" title="Permanent link">&para;</a></h3>
+<p>Il faut traiter <strong>séparément</strong> les deux parties :</p>
+<ul>
+<li><strong>Partie entière :</strong> divisions successives par 2 (voir partie 2.2).</li>
+<li><strong>Partie décimale :</strong> on <strong>multiplie par 2</strong> la partie décimale. La <strong>partie entière du résultat</strong> (0 ou 1) est le bit suivant. On recommence avec la nouvelle partie décimale, jusqu'à obtenir 0.</li>
+</ul>
+<p><strong>Exemple : 7,375</strong></p>
+<table>
+<thead>
+<tr>
+<th>Partie</th>
+<th>Calcul</th>
+<th>Bit obtenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entière</td>
+<td>7 = (111)₂</td>
+<td><code>111</code></td>
+</tr>
+<tr>
+<td>Décimale</td>
+<td>0,375 × 2 = <strong>0</strong>,75</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>0,75 × 2 = <strong>1</strong>,5</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>0,5 × 2 = <strong>1</strong>,0</td>
+<td><strong>1</strong> (on s'arrête : plus de partie décimale)</td>
+</tr>
+</tbody>
+</table>
+<p>On lit les bits <strong>dans l'ordre</strong> (de haut en bas, contrairement aux divisions) : <strong>(7,375)₁₀ = (111,011)₂</strong>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Certains nombres ne tombent pas juste</p>
+<p>Le nombre 0,1 en décimal a une écriture binaire <strong>infinie</strong> (0,0001100110011...). L'ordinateur est donc obligé de l'<strong>arrondir</strong>. C'est pour ça qu'en programmation <code>0.1 + 0.2</code> ne donne pas exactement <code>0.3</code>.</p>
+</div>
+<p><strong>À toi de t'entraîner :</strong> exercice 11.</p>
+<hr />
+<h2 id="8-le-codage-en-virgule-flottante-norme-ieee-754">8. Le codage en virgule flottante (norme IEEE 754)<a class="headerlink" href="#8-le-codage-en-virgule-flottante-norme-ieee-754" title="Permanent link">&para;</a></h2>
+<p>En réalité, un ordinateur ne stocke pas un réel avec une virgule « fixe ». Il utilise la <strong>virgule flottante</strong> : on <strong>décale la virgule</strong> pour obtenir un nombre de la forme <code>1,xxxx × 2ⁿ</code>. C'est comme la <strong>notation scientifique</strong> en base 10 :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>345,753   = 3,45753 × 10²
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>0,00235   = 2,35    × 10⁻³
+</code></pre></div>
+<p>En binaire, on fait pareil, mais avec des puissances de <strong>2</strong>.</p>
+<h3 id="les-trois-morceaux-du-codage-sur-32-bits">Les trois morceaux du codage sur 32 bits<a class="headerlink" href="#les-trois-morceaux-du-codage-sur-32-bits" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Taille</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Signe</strong></td>
+<td>1 bit</td>
+<td><code>0</code> si le nombre est positif, <code>1</code> s'il est négatif</td>
+</tr>
+<tr>
+<td><strong>Exposant</strong></td>
+<td>8 bits</td>
+<td>De combien on a décalé la virgule (avec un décalage de 127)</td>
+</tr>
+<tr>
+<td><strong>Mantisse</strong></td>
+<td>23 bits</td>
+<td>Les chiffres du nombre, <strong>après</strong> le « 1, » de tête</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>  signe | exposant (8 bits) | mantisse (23 bits)
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>    0   |     10000010      | 11001011010000000000000
+</code></pre></div>
+<h3 id="les-deux-astuces-du-format">Les deux astuces du format<a class="headerlink" href="#les-deux-astuces-du-format" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Le 1 de tête n'est pas stocké.</strong> Comme on écrit toujours <code>1,xxxx</code>, le « 1 » avant la virgule est sous-entendu : on ne garde que les chiffres <strong>après</strong> la virgule (c'est la mantisse), complétés avec des <strong>zéros à droite</strong> pour faire 23 bits.</li>
+<li><strong>On ajoute 127 à l'exposant.</strong> Pour pouvoir coder des exposants négatifs sans signe, on stocke <strong>exposant + 127</strong> sur 8 bits.</li>
+</ul>
+<h3 id="methode-pour-coder-un-nombre">Méthode pour coder un nombre<a class="headerlink" href="#methode-pour-coder-un-nombre" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Déterminer le <strong>signe</strong> (0 ou 1).</li>
+<li>Convertir le nombre en <strong>binaire</strong> (partie entière et partie décimale, voir partie 7).</li>
+<li><strong>Décaler la virgule</strong> pour obtenir <code>1,xxxx × 2ⁿ</code>. L'exposant est <strong>n</strong>.</li>
+<li>Calculer <strong>n + 127</strong>, puis l'écrire en binaire sur <strong>8 bits</strong>.</li>
+<li>Mantisse : les chiffres après la virgule, complétés par des zéros jusqu'à <strong>23 bits</strong>.</li>
+</ol>
+<h3 id="exemple-complet-coder-143515625">Exemple complet : coder 14,3515625<a class="headerlink" href="#exemple-complet-coder-143515625" title="Permanent link">&para;</a></h3>
+<p><strong>Étape 2 :</strong> en binaire, 14 = (1110)₂ et 0,3515625 donne (0101101)₂, donc :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>14,3515625 = (1110,0101101)₂
+</code></pre></div>
+<p><strong>Étape 3 :</strong> on décale la virgule de <strong>3 rangs</strong> vers la gauche :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>1110,0101101 = 1,1100101101 × 2³
+</code></pre></div>
+<p>L'exposant vaut <strong>3</strong>. (Le « 3 » de la puissance est écrit en décimal : c'est bien la valeur 3 qu'on retient.)</p>
+<p><strong>Étape 4 :</strong> 3 + 127 = <strong>130</strong> = (1000 0010)₂.</p>
+<p><strong>Étape 5 :</strong> mantisse : <code>1100101101</code>, complétée avec des zéros : <code>11001011010000000000000</code> (23 bits).</p>
+<p><strong>Résultat :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Signe</th>
+<th>Exposant</th>
+<th>Mantisse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td><code>10000010</code></td>
+<td><code>11001011010000000000000</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>0 10000010 11001011010000000000000   →   0100 0001 0110 0101 1010 0000 0000 0000
+</code></pre></div>
+<p>Soit <strong>0x4165A000</strong> en hexadécimal.</p>
+<div class="admonition note">
+<p class="admonition-title">Remarque sur la feuille de cours</p>
+<p>Dans ton cours, le nombre est écrit « 14,351565 » à un endroit : c'est une coquille, le nombre est bien <strong>14,3515625</strong>. Le cours écrit aussi la partie décimale avec un 0 de plus à la fin (<code>01011010</code>) : c'est sans importance, un zéro en fin de partie décimale ne change pas la valeur.</p>
+</div>
+<h3 id="methode-pour-decoder-un-nombre">Méthode pour décoder un nombre<a class="headerlink" href="#methode-pour-decoder-un-nombre" title="Permanent link">&para;</a></h3>
+<p>On fait le chemin inverse :</p>
+<ol>
+<li><strong>Signe</strong> : <code>0</code> → positif, <code>1</code> → négatif.</li>
+<li><strong>Exposant</strong> : le convertir en décimal, puis <strong>retirer 127</strong>.</li>
+<li><strong>Mantisse</strong> : remettre le « <strong>1,</strong> » devant.</li>
+<li><strong>Décaler la virgule</strong> de l'exposant (vers la droite si positif), puis convertir en décimal.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Et en 64 bits ?</p>
+<p>Le type <code>double</code> de Java est codé sur <strong>64 bits</strong> : 1 bit de signe, <strong>11</strong> bits d'exposant (décalage de 1023) et <strong>52</strong> bits de mantisse. Le principe est le même, avec plus de précision.</p>
+</div>
+<p><strong>À toi de t'entraîner :</strong> exercice 12.</p>
+<hr />
+<h1 id="exercices-corriges">Exercices corrigés<a class="headerlink" href="#exercices-corriges" title="Permanent link">&para;</a></h1>
+<p>Pour chaque exercice : l'énoncé, le lien avec le cours, puis le corrigé détaillé.</p>
+<hr />
+<h2 id="exercice-1-calculs-en-base-10">Exercice 1 : calculs en base 10<a class="headerlink" href="#exercice-1-calculs-en-base-10" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 1 (base 10).</strong></p>
+<p>Effectuer à la main les opérations suivantes (faire des divisions euclidiennes pour les divisions) :</p>
+<ol>
+<li>385 + 451</li>
+<li>451 − 385</li>
+<li>19 × 16</li>
+<li>451 × 385</li>
+<li>314 ÷ 7</li>
+<li>67 ÷ 12</li>
+<li>1520 ÷ 63</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<ol>
+<li>385 + 451 = <strong>836</strong></li>
+<li>451 − 385 = <strong>66</strong></li>
+<li>19 × 16 = 190 + 114 = <strong>304</strong></li>
+<li>451 × 385 : 451×5 = 2 255, 451×80 = 36 080, 451×300 = 135 300. Total : <strong>173 635</strong></li>
+<li>314 = 7 × 44 + 6, donc quotient <strong>44</strong>, reste <strong>6</strong></li>
+<li>67 = 12 × 5 + 7, donc quotient <strong>5</strong>, reste <strong>7</strong></li>
+<li>1520 = 63 × 24 + 8 (car 63 × 24 = 1512), donc quotient <strong>24</strong>, reste <strong>8</strong></li>
+</ol>
+<p><em>Pourquoi cet exercice ?</em> La <strong>division euclidienne</strong> (dividende = diviseur × quotient + reste) est exactement ce qu'on utilise dans les conversions par divisions successives (parties 2.2 et 3.2).</p>
+</div>
+<hr />
+<h2 id="exercice-2-conversion-binaire-decimal">Exercice 2 : conversion binaire → décimal<a class="headerlink" href="#exercice-2-conversion-binaire-decimal" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 2.1 (binaire vers décimal).</strong></p>
+<p>Convertir en nombres décimaux :</p>
+<ol>
+<li>(10 1011)₂</li>
+<li>(1110 0011)₂</li>
+<li>(1000 1001)₂</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p>On écrit les poids sous les bits (à partir de la droite) et on additionne ceux des bits à 1.</p>
+<p><strong>1. (10 1011)₂</strong></p>
+<table>
+<thead>
+<tr>
+<th>Poids</th>
+<th>32</th>
+<th>16</th>
+<th>8</th>
+<th>4</th>
+<th>2</th>
+<th>1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bit</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>32 + 8 + 2 + 1 = <strong>43</strong></p>
+<p><strong>2. (1110 0011)₂</strong></p>
+<table>
+<thead>
+<tr>
+<th>Poids</th>
+<th>128</th>
+<th>64</th>
+<th>32</th>
+<th>16</th>
+<th>8</th>
+<th>4</th>
+<th>2</th>
+<th>1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bit</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>128 + 64 + 32 + 2 + 1 = <strong>227</strong></p>
+<p><strong>3. (1000 1001)₂</strong></p>
+<table>
+<thead>
+<tr>
+<th>Poids</th>
+<th>128</th>
+<th>64</th>
+<th>32</th>
+<th>16</th>
+<th>8</th>
+<th>4</th>
+<th>2</th>
+<th>1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bit</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>128 + 8 + 1 = <strong>137</strong></p>
+</div>
+<hr />
+<h2 id="exercice-3-conversion-decimal-binaire">Exercice 3 : conversion décimal → binaire<a class="headerlink" href="#exercice-3-conversion-decimal-binaire" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 2.2 (décimal vers binaire).</strong></p>
+<p>Convertir en nombres binaires :</p>
+<ol>
+<li>(45)₁₀</li>
+<li>(258)₁₀</li>
+<li>(123)₁₀</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>1. (45)₁₀ : divisions successives par 2</strong></p>
+<table>
+<thead>
+<tr>
+<th>Division</th>
+<th>Quotient</th>
+<th>Reste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>45 ÷ 2</td>
+<td>22</td>
+<td>1</td>
+</tr>
+<tr>
+<td>22 ÷ 2</td>
+<td>11</td>
+<td>0</td>
+</tr>
+<tr>
+<td>11 ÷ 2</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5 ÷ 2</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2 ÷ 2</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1 ÷ 2</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>On lit les restes de bas en haut : <strong>(101101)₂</strong>. Vérification : 32 + 8 + 4 + 1 = 45 ✓</p>
+<p><strong>2. (258)₁₀ : méthode des puissances de 2</strong></p>
+<p>258 = 256 + 2. Il n'y a que deux puissances de 2 : 2⁸ et 2¹. On met 1 à ces positions et 0 ailleurs :</p>
+<table>
+<thead>
+<tr>
+<th>Puissance</th>
+<th>2⁸</th>
+<th>2⁷</th>
+<th>2⁶</th>
+<th>2⁵</th>
+<th>2⁴</th>
+<th>2³</th>
+<th>2²</th>
+<th>2¹</th>
+<th>2⁰</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bit</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>(1 0000 0010)₂</strong></p>
+<p><em>(Avec les divisions successives, on trouve le même résultat : les restes sont 0, 1, 0, 0, 0, 0, 0, 0, 1, lus à l'envers.)</em></p>
+<p><strong>3. (123)₁₀ : divisions successives par 2</strong></p>
+<table>
+<thead>
+<tr>
+<th>Division</th>
+<th>Quotient</th>
+<th>Reste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>123 ÷ 2</td>
+<td>61</td>
+<td>1</td>
+</tr>
+<tr>
+<td>61 ÷ 2</td>
+<td>30</td>
+<td>1</td>
+</tr>
+<tr>
+<td>30 ÷ 2</td>
+<td>15</td>
+<td>0</td>
+</tr>
+<tr>
+<td>15 ÷ 2</td>
+<td>7</td>
+<td>1</td>
+</tr>
+<tr>
+<td>7 ÷ 2</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3 ÷ 2</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1 ÷ 2</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>De bas en haut : <strong>(111 1011)₂</strong>. Vérification : 64 + 32 + 16 + 8 + 2 + 1 = 123 ✓</p>
+</div>
+<hr />
+<h2 id="exercice-4-conversion-hexadecimal-decimal">Exercice 4 : conversion hexadécimal → décimal<a class="headerlink" href="#exercice-4-conversion-hexadecimal-decimal" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 3.1 (hexadécimal vers décimal).</strong></p>
+<p>Convertir en nombres décimaux :</p>
+<ol>
+<li>(247)₁₆</li>
+<li>(2AC83)₁₆</li>
+<li>(A23F)₁₆</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p>On multiplie chaque chiffre (A = 10, C = 12, F = 15...) par la puissance de 16 correspondante.</p>
+<p><strong>1. (247)₁₆</strong></p>
+<p>2×16² + 4×16 + 7 = 2×256 + 64 + 7 = 512 + 64 + 7 = <strong>583</strong></p>
+<p><strong>2. (2AC83)₁₆</strong></p>
+<p>2×16⁴ + A×16³ + C×16² + 8×16 + 3
+= 2×65 536 + 10×4 096 + 12×256 + 8×16 + 3
+= 131 072 + 40 960 + 3 072 + 128 + 3 = <strong>175 235</strong></p>
+<p><strong>3. (A23F)₁₆</strong></p>
+<p>A×16³ + 2×16² + 3×16 + F
+= 10×4 096 + 2×256 + 3×16 + 15
+= 40 960 + 512 + 48 + 15 = <strong>41 535</strong></p>
+</div>
+<hr />
+<h2 id="exercice-5-conversion-decimal-hexadecimal">Exercice 5 : conversion décimal → hexadécimal<a class="headerlink" href="#exercice-5-conversion-decimal-hexadecimal" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 3.2 (décimal vers hexadécimal).</strong></p>
+<p>Convertir en nombres hexadécimaux :</p>
+<ol>
+<li>(55)₁₀</li>
+<li>(31 243)₁₀</li>
+<li>(89 654)₁₀</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p>On divise par 16 jusqu'à obtenir un quotient de 0, puis on lit les restes de bas en haut (10 = A, 11 = B, 12 = C, 13 = D, 14 = E, 15 = F).</p>
+<p><strong>1. (55)₁₀</strong></p>
+<table>
+<thead>
+<tr>
+<th>Division</th>
+<th>Quotient</th>
+<th>Reste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>55 ÷ 16</td>
+<td>3</td>
+<td>7</td>
+</tr>
+<tr>
+<td>3 ÷ 16</td>
+<td>0</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>Résultat : <strong>(37)₁₆</strong>. Vérification : 3×16 + 7 = 55 ✓</p>
+<p><strong>2. (31 243)₁₀</strong></p>
+<table>
+<thead>
+<tr>
+<th>Division</th>
+<th>Quotient</th>
+<th>Reste</th>
+<th>Hexa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>31 243 ÷ 16</td>
+<td>1 952</td>
+<td>11</td>
+<td>B</td>
+</tr>
+<tr>
+<td>1 952 ÷ 16</td>
+<td>122</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>122 ÷ 16</td>
+<td>7</td>
+<td>10</td>
+<td>A</td>
+</tr>
+<tr>
+<td>7 ÷ 16</td>
+<td>0</td>
+<td>7</td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<p>Résultat : <strong>(7A0B)₁₆</strong>. Vérification : 7×4096 + 10×256 + 0 + 11 = 28 672 + 2 560 + 11 = 31 243 ✓</p>
+<p><strong>3. (89 654)₁₀</strong></p>
+<table>
+<thead>
+<tr>
+<th>Division</th>
+<th>Quotient</th>
+<th>Reste</th>
+<th>Hexa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>89 654 ÷ 16</td>
+<td>5 603</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr>
+<td>5 603 ÷ 16</td>
+<td>350</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>350 ÷ 16</td>
+<td>21</td>
+<td>14</td>
+<td>E</td>
+</tr>
+<tr>
+<td>21 ÷ 16</td>
+<td>1</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>1 ÷ 16</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Résultat : <strong>(15E36)₁₆</strong>. Vérification : 65 536 + 5×4 096 + 14×256 + 3×16 + 6 = 65 536 + 20 480 + 3 584 + 48 + 6 = 89 654 ✓</p>
+</div>
+<hr />
+<h2 id="exercice-6-conversion-binaire-hexadecimal">Exercice 6 : conversion binaire → hexadécimal<a class="headerlink" href="#exercice-6-conversion-binaire-hexadecimal" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 4.1 (binaire vers hexadécimal).</strong></p>
+<p>Convertir en nombres hexadécimaux :</p>
+<ol>
+<li>(1011 1010)₂</li>
+<li>(1 0011 0111)₂</li>
+<li>(10 1110 1001)₂</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p>On découpe en paquets de 4 bits <strong>à partir de la droite</strong>, en complétant le premier paquet avec des zéros à gauche.</p>
+<p><strong>1.</strong> <code>1011 | 1010</code> → B | A → <strong>(BA)₁₆</strong></p>
+<p><strong>2.</strong> <code>1 0011 0111</code> se découpe en <code>0001 | 0011 | 0111</code> → 1 | 3 | 7 → <strong>(137)₁₆</strong></p>
+<p><strong>3.</strong> <code>10 1110 1001</code> se découpe en <code>0010 | 1110 | 1001</code> → 2 | E | 9 → <strong>(2E9)₁₆</strong></p>
+</div>
+<hr />
+<h2 id="exercice-7-conversion-hexadecimal-binaire">Exercice 7 : conversion hexadécimal → binaire<a class="headerlink" href="#exercice-7-conversion-hexadecimal-binaire" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 4.2 (hexadécimal vers binaire).</strong></p>
+<p>Convertir en nombres binaires :</p>
+<ol>
+<li>(347)₁₆</li>
+<li>(1BD83)₁₆</li>
+<li>(B2E4)₁₆</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p>On remplace chaque chiffre par ses 4 bits, grâce à la table de la partie 4.</p>
+<p><strong>1. (347)₁₆</strong></p>
+<p>3 = <code>0011</code>, 4 = <code>0100</code>, 7 = <code>0111</code></p>
+<p><strong>(0011 0100 0111)₂</strong>, soit (11 0100 0111)₂ sans le zéro de tête.</p>
+<p><strong>2. (1BD83)₁₆</strong></p>
+<p>1 = <code>0001</code>, B = <code>1011</code>, D = <code>1101</code>, 8 = <code>1000</code>, 3 = <code>0011</code></p>
+<p><strong>(0001 1011 1101 1000 0011)₂</strong>, soit (1 1011 1101 1000 0011)₂.</p>
+<p><strong>3. (B2E4)₁₆</strong></p>
+<p>B = <code>1011</code>, 2 = <code>0010</code>, E = <code>1110</code>, 4 = <code>0100</code></p>
+<p><strong>(1011 0010 1110 0100)₂</strong></p>
+</div>
+<hr />
+<h2 id="exercice-8-calculs-en-base-2">Exercice 8 : calculs en base 2<a class="headerlink" href="#exercice-8-calculs-en-base-2" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : parties 5.1 (addition), 5.2 (soustraction), 5.3 (multiplication) et 5.4 (décalage).</strong></p>
+<ol>
+<li>Soient A = 110 1011 et B = 101. Calculer sans calculatrice A + B, A − B et A × B.</li>
+<li>Même question avec A = 100 0101 et B = 1101.</li>
+<li>Sans faire la multiplication, donner le résultat de : 1011 1101 × 1000 et 1111 × 1 0000.</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>Question 1 : A = (1101011)₂ = 107 et B = (101)₂ = 5</strong></p>
+<p><strong>A + B :</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>  1 1 0 1 0 1 1
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>+ 0 0 0 0 1 0 1
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>----------------
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>  1 1 1 0 0 0 0
+</code></pre></div>
+<p><strong>A + B = (1110000)₂</strong> (vérification : 107 + 5 = 112 = 64 + 32 + 16 ✓)</p>
+<p><strong>A − B :</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>  1 1 0 1 0 1 1
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>- 0 0 0 0 1 0 1
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>----------------
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>  1 1 0 0 1 1 0
+</code></pre></div>
+<p><strong>A − B = (1100110)₂</strong> (vérification : 107 − 5 = 102 = 64 + 32 + 4 + 2 ✓)</p>
+<p><strong>A × B :</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>          1 1 0 1 0 1 1
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>      ×           1 0 1
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>      -----------------
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>          1 1 0 1 0 1 1     (× 1)
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>        0 0 0 0 0 0 0       (× 0, décalé d'un rang)
+<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>    1 1 0 1 0 1 1           (× 1, décalé de deux rangs)
+<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>    -----------------
+<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a>    1 0 0 0 0 1 0 1 1 1
+</code></pre></div>
+<p><strong>A × B = (10 0001 0111)₂</strong> (vérification : 107 × 5 = 535 = 512 + 16 + 4 + 2 + 1 ✓)</p>
+<p><strong>Question 2 : A = (1000101)₂ = 69 et B = (1101)₂ = 13</strong></p>
+<ul>
+<li><strong>A + B</strong> = <strong>(1010010)₂</strong> (vérification : 69 + 13 = 82 = 64 + 16 + 2 ✓)</li>
+<li><strong>A − B</strong> = <strong>(111000)₂</strong> (vérification : 69 − 13 = 56 = 32 + 16 + 8 ✓)</li>
+<li><strong>A × B</strong> : on additionne A décalé selon les bits à 1 de B (B = 1101, donc décalages de 0, 2 et 3 rangs) :
+  1000101 + 100010100 + 1000101000 = <strong>(11 1000 0001)₂</strong>
+  (vérification : 69 × 13 = 897 = 512 + 256 + 128 + 1 ✓)</li>
+</ul>
+<p><strong>Question 3 : multiplier par une puissance de 2 = ajouter des zéros (partie 5.4)</strong></p>
+<ul>
+<li>1011 1101 × 1000 : 1000 = 2³, donc on ajoute <strong>3 zéros</strong> → <strong>(1011 1101 000)₂</strong></li>
+<li>1111 × 1 0000 : 1 0000 = 2⁴, donc on ajoute <strong>4 zéros</strong> → <strong>(1111 0000)₂</strong></li>
+</ul>
+</div>
+<hr />
+<h2 id="exercice-9-addition-en-base-16">Exercice 9 : addition en base 16<a class="headerlink" href="#exercice-9-addition-en-base-16" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 5.5 (addition en hexadécimal).</strong></p>
+<p>Effectuer les calculs hexadécimaux suivants :</p>
+<ol>
+<li>A = 125 + 77</li>
+<li>B = 12A + 97</li>
+<li>C = ABC + DE</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p>On additionne colonne par colonne. Quand le total <strong>dépasse 15</strong>, on retient 1 et on garde le reste (total − 16). Valeurs utiles : A = 10, B = 11, C = 12, D = 13, E = 14.</p>
+<p><strong>1. 125 + 77</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>    1 2 5
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>  +   7 7
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>  -------
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>    1 9 C
+</code></pre></div>
+<ul>
+<li>5 + 7 = 12 = <strong>C</strong></li>
+<li>2 + 7 = 9</li>
+<li>1</li>
+</ul>
+<p><strong>A = (19C)₁₆</strong> (vérification : 293 + 119 = 412 = 256 + 144 + 12 ✓)</p>
+<p><strong>2. 12A + 97</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>    1 2 A
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>  +   9 7
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>  -------
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>    1 C 1
+</code></pre></div>
+<ul>
+<li>A + 7 = 10 + 7 = 17 = 16 + 1 : on écrit <strong>1</strong> et on retient <strong>1</strong></li>
+<li>2 + 9 + 1 (retenue) = 12 = <strong>C</strong></li>
+<li>1</li>
+</ul>
+<p><strong>B = (1C1)₁₆</strong> (vérification : 298 + 151 = 449 = 256 + 192 + 1 ✓)</p>
+<p><strong>3. ABC + DE</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>    A B C
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>  +   D E
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>  -------
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>    B 9 A
+</code></pre></div>
+<ul>
+<li>C + E = 12 + 14 = 26 = 16 + 10 : on écrit <strong>A</strong> et on retient <strong>1</strong></li>
+<li>B + D + 1 = 11 + 13 + 1 = 25 = 16 + 9 : on écrit <strong>9</strong> et on retient <strong>1</strong></li>
+<li>A + 1 = 11 = <strong>B</strong></li>
+</ul>
+<p><strong>C = (B9A)₁₆</strong> (vérification : 2 748 + 222 = 2 970 = 11×256 + 9×16 + 10 ✓)</p>
+</div>
+<hr />
+<h2 id="exercice-10-calculs-avec-des-entiers-negatifs">Exercice 10 : calculs avec des entiers négatifs<a class="headerlink" href="#exercice-10-calculs-avec-des-entiers-negatifs" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 6 (complément à 2).</strong></p>
+<p>On travaille sur un <strong>octet</strong> (8 bits).</p>
+<ol>
+<li>Convertir (12)₁₀ et (23)₁₀ en binaire.</li>
+<li>Par la méthode du complément à 2, convertir (−12)₁₀ et (−23)₁₀ en binaire.</li>
+<li>En binaire, effectuer les opérations (23)₁₀ + (−12)₁₀ et (12)₁₀ + (−23)₁₀.</li>
+<li>Vérifier les résultats en les convertissant en décimal.</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>1. Conversion des positifs sur 8 bits</strong></p>
+<ul>
+<li>12 = 8 + 4 → <strong>0000 1100</strong></li>
+<li>23 = 16 + 4 + 2 + 1 → <strong>0001 0111</strong></li>
+</ul>
+<p><strong>2. Complément à 2 (inverser, puis ajouter 1)</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>12</th>
+<th>23</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Binaire</td>
+<td>0000 1100</td>
+<td>0001 0111</td>
+</tr>
+<tr>
+<td>On inverse</td>
+<td>1111 0011</td>
+<td>1110 1000</td>
+</tr>
+<tr>
+<td>On ajoute 1</td>
+<td><strong>1111 0100</strong> (−12)</td>
+<td><strong>1110 1001</strong> (−23)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>3. Les additions</strong></p>
+<p><strong>23 + (−12) :</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>    0001 0111    (23)
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>  + 1111 0100    (−12)
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>  -----------
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>  1 0000 1011
+</code></pre></div>
+<p>Le résultat dépasse 8 bits : on <strong>ignore la retenue</strong> de gauche. Résultat : <strong>0000 1011</strong>.</p>
+<p><strong>12 + (−23) :</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>    0000 1100    (12)
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>  + 1110 1001    (−23)
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>  -----------
+<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>    1111 0101
+</code></pre></div>
+<p><strong>4. Vérification</strong></p>
+<ul>
+<li><code>0000 1011</code> : commence par 0, donc positif : 8 + 2 + 1 = <strong>11</strong> ✓ (23 − 12 = 11)</li>
+<li><code>1111 0101</code> : commence par 1, donc négatif. On inverse : <code>0000 1010</code>, on ajoute 1 : <code>0000 1011</code> = 11. Le résultat est donc <strong>−11</strong> ✓ (12 − 23 = −11)</li>
+</ul>
+</div>
+<hr />
+<h2 id="exercice-11-nombres-reels-en-base-2">Exercice 11 : nombres réels en base 2<a class="headerlink" href="#exercice-11-nombres-reels-en-base-2" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 7 (nombres réels en binaire).</strong></p>
+<ol>
+<li>Convertir en base 10 : (101,0101)₂ et (1001,011)₂</li>
+<li>Convertir en binaire : (18,25)₁₀ et (25,65625)₁₀</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>1. Binaire → décimal</strong> (poids positifs avant la virgule, puissances négatives après)</p>
+<p><strong>(101,0101)₂ :</strong></p>
+<ul>
+<li>Partie entière : 1×4 + 0×2 + 1×1 = 5</li>
+<li>Partie décimale : 0×0,5 + 1×0,25 + 0×0,125 + 1×0,0625 = 0,3125</li>
+<li>Total : <strong>5,3125</strong></li>
+</ul>
+<p><strong>(1001,011)₂ :</strong></p>
+<ul>
+<li>Partie entière : 1×8 + 0×4 + 0×2 + 1×1 = 9</li>
+<li>Partie décimale : 0×0,5 + 1×0,25 + 1×0,125 = 0,375</li>
+<li>Total : <strong>9,375</strong></li>
+</ul>
+<p><strong>2. Décimal → binaire</strong> (on traite les deux parties séparément)</p>
+<p><strong>(18,25)₁₀ :</strong></p>
+<ul>
+<li>Partie entière : 18 = 16 + 2 = (10010)₂</li>
+<li>Partie décimale :</li>
+<li>0,25 × 2 = <strong>0</strong>,5 → bit 0</li>
+<li>0,5 × 2 = <strong>1</strong>,0 → bit 1</li>
+<li>Résultat : <strong>(10010,01)₂</strong></li>
+</ul>
+<p><strong>(25,65625)₁₀ :</strong></p>
+<ul>
+<li>Partie entière : 25 = 16 + 8 + 1 = (11001)₂</li>
+<li>Partie décimale :</li>
+<li>0,65625 × 2 = <strong>1</strong>,3125 → bit 1</li>
+<li>0,3125 × 2 = <strong>0</strong>,625 → bit 0</li>
+<li>0,625 × 2 = <strong>1</strong>,25 → bit 1</li>
+<li>0,25 × 2 = <strong>0</strong>,5 → bit 0</li>
+<li>0,5 × 2 = <strong>1</strong>,0 → bit 1</li>
+<li>Résultat : <strong>(11001,10101)₂</strong></li>
+</ul>
+<p>Vérification : 0,5 + 0,125 + 0,03125 = 0,65625 ✓</p>
+</div>
+<hr />
+<h2 id="exercice-12-decoder-un-nombre-ieee-754">Exercice 12 : décoder un nombre IEEE 754<a class="headerlink" href="#exercice-12-decoder-un-nombre-ieee-754" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 8 (norme IEEE 754), méthode « pour décoder un nombre ».</strong></p>
+<p>On code sur 32 bits des nombres réels. Convertir en base 10 les nombres suivants :</p>
+<ol>
+<li>A = <code>0 10000010 10011000000000000000000</code></li>
+<li>B = <code>1 10011001 10110001000000000000000</code></li>
+</ol>
+<p>(signe | exposant | mantisse)</p>
+<div class="admonition warning">
+<p class="admonition-title">À propos de l'énoncé</p>
+<p>La photo de la feuille ne permet pas de lire avec une certitude absolue chaque bit. J'ai lu : pour A, une mantisse commençant par <code>10011</code> suivie de zéros ; pour B, une mantisse commençant par <code>10110001</code> suivie de zéros. <strong>Si ton énoncé est légèrement différent, applique exactement les mêmes étapes</strong> : seule la mantisse change.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>1. Nombre A</strong></p>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Calcul</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Signe</td>
+<td><code>0</code> → nombre <strong>positif</strong></td>
+</tr>
+<tr>
+<td>Exposant</td>
+<td>(10000010)₂ = 128 + 2 = 130, donc exposant réel = 130 − 127 = <strong>3</strong></td>
+</tr>
+<tr>
+<td>Mantisse</td>
+<td><code>10011000...</code> → on remet le 1 devant : <strong>1,10011</strong></td>
+</tr>
+<tr>
+<td>Valeur</td>
+<td>1,10011 × 2³ : on décale la virgule de 3 rangs vers la droite → <strong>1100,11</strong></td>
+</tr>
+</tbody>
+</table>
+<p>(1100,11)₂ = 8 + 4 + 0,5 + 0,25 = <strong>12,75</strong></p>
+<p><strong>2. Nombre B</strong></p>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Calcul</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Signe</td>
+<td><code>1</code> → nombre <strong>négatif</strong></td>
+</tr>
+<tr>
+<td>Exposant</td>
+<td>(10011001)₂ = 128 + 16 + 8 + 1 = 153, donc exposant réel = 153 − 127 = <strong>26</strong></td>
+</tr>
+<tr>
+<td>Mantisse</td>
+<td><code>10110001000...</code> → on remet le 1 devant : <strong>1,10110001</strong></td>
+</tr>
+<tr>
+<td>Valeur</td>
+<td>−1,10110001 × 2²⁶</td>
+</tr>
+</tbody>
+</table>
+<p>On décale la virgule de 26 rangs. La mantisse a 8 chiffres après la virgule : on utilise donc ces 8 rangs, puis il reste 26 − 8 = 18 zéros à ajouter :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>1,10110001 × 2²⁶ = (110110001)₂ × 2¹⁸
+</code></pre></div>
+<ul>
+<li>(110110001)₂ = 256 + 128 + 32 + 16 + 1 = 433</li>
+<li>2¹⁸ = 262 144</li>
+<li>433 × 262 144 = 113 508 352</li>
+</ul>
+<p><strong>B = −113 508 352</strong> (environ −1,135 × 10⁸)</p>
+</div>
+<hr />
+<h1 id="aide-memoire">Aide-mémoire<a class="headerlink" href="#aide-memoire" title="Permanent link">&para;</a></h1>
+<h2 id="les-methodes-de-conversion-en-un-coup-dil">Les méthodes de conversion en un coup d'œil<a class="headerlink" href="#les-methodes-de-conversion-en-un-coup-dil" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Je veux convertir...</th>
+<th>Méthode</th>
+<th>Partie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Binaire → décimal</td>
+<td>Additionner les <strong>poids</strong> (puissances de 2) des bits à 1</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td>Décimal → binaire</td>
+<td><strong>Divisions par 2</strong>, restes lus <strong>de bas en haut</strong> (ou soustraction des puissances de 2)</td>
+<td>2.2</td>
+</tr>
+<tr>
+<td>Hexadécimal → décimal</td>
+<td>Chiffres × <strong>puissances de 16</strong>, puis additionner</td>
+<td>3.1</td>
+</tr>
+<tr>
+<td>Décimal → hexadécimal</td>
+<td><strong>Divisions par 16</strong>, restes lus <strong>de bas en haut</strong></td>
+<td>3.2</td>
+</tr>
+<tr>
+<td>Binaire ↔ hexadécimal</td>
+<td><strong>Paquets de 4 bits</strong> (table de 16 lignes)</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Opposé d'un entier</td>
+<td><strong>Inverser</strong> tous les bits, puis <strong>ajouter 1</strong></td>
+<td>6</td>
+</tr>
+<tr>
+<td>Partie décimale → binaire</td>
+<td><strong>Multiplier par 2</strong>, bits lus <strong>de haut en bas</strong></td>
+<td>7.2</td>
+</tr>
+<tr>
+<td>Réel → IEEE 754</td>
+<td>Signe, exposant + 127 sur 8 bits, mantisse sans le 1 sur 23 bits</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<h2 id="erreurs-frequentes">Erreurs fréquentes<a class="headerlink" href="#erreurs-frequentes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Lire les restes dans le mauvais sens</strong> : pour les divisions successives, on lit <strong>de bas en haut</strong>. Pour les multiplications par 2 de la partie décimale, on lit <strong>de haut en bas</strong>.</li>
+<li><strong>Oublier de préciser la base</strong> : <code>101</code> peut valoir 5 ou 101 selon la base.</li>
+<li><strong>Oublier les zéros d'un paquet de 4 bits</strong> dans une conversion hexadécimal → binaire (<code>3</code> s'écrit <code>0011</code>).</li>
+<li><strong>Confondre <code>A</code> et <code>10</code></strong> : en hexadécimal, <code>A</code> est <strong>un seul chiffre</strong> qui vaut dix.</li>
+<li><strong>Oublier le dépassement</strong> dans une addition en complément à 2 : la retenue qui sort du format est ignorée.</li>
+<li><strong>Oublier d'ajouter 127</strong> à l'exposant en IEEE 754 (ou de le retirer en décodant).</li>
+<li><strong>Oublier de retirer le 1 de tête</strong> pour la mantisse (ou de le remettre en décodant).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pied de page" >
+        
+          
+          <a href="../../developpement/Java/java-procedures-fonctions/" class="md-footer__link md-footer__link--prev" aria-label="Précédent: Procédures fonctions">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Précédent
+              </span>
+              <div class="md-ellipsis">
+                Procédures fonctions
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../arithmetique/" class="md-footer__link md-footer__link--next" aria-label="Suivant: Arithmetique">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Suivant
+              </span>
+              <div class="md-ellipsis">
+                Arithmetique
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/pdf.js"></script>
+      
+    
+  </body>
+</html>

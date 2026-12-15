@@ -1,0 +1,4887 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../arithmetique/">
+      
+      
+        <link rel="next" href="../calcul-matriciel/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Congruences - cours-sio-ldv</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/pdf.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#les-congruences" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../.." title="cours-sio-ldv" class="md-header__button md-logo" aria-label="cours-sio-ldv" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            cours-sio-ldv
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Congruences
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Passer en mode clair"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Passer en mode clair" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Passer en mode sombre"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Passer en mode sombre" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="cours-sio-ldv" class="md-nav__button md-logo" aria-label="cours-sio-ldv" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    cours-sio-ldv
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CEJM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CEJM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-imperfections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vue d'ensemble
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-concurrence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-marches/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Marchés
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-agents-economiques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents économiques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-vue-ensemble/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vue d'ensemble Th1 Q1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q2-clauses-du-contrat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clauses du contrat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q2-effets-et-inexecution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Effets et inexecution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q2-formation-du-contrat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formation du contrat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q2-validite-du-contrat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validite du contrat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-finalites-et-rse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finalites et RSE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-logiques-entrepreneuriale-manageriale/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logique entrepreneuriale manageriale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-methode-et-cas-decathlon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Méthode et cas décathlon
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-parties-prenantes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parties prenantes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-performance-indicateurs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance indicateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-schema-notionnel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Th1 Schéma notionnel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cybersécurité
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cybersécurité
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Humez
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Humez
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cybersecurite/humez/menaces-attaques-services-en-ligne/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Menace attaques services en ligne
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dassonville
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dassonville
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cybersecurite/dassonville/temp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Développement
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Développement
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Java
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-variables-saisie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variables & Saisie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-caracteres-chaines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caractères & Chaines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-conditions-booleens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conditions & Booléens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-boucles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boucles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-tableaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tableaux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-procedures-fonctions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Procédures fonctions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maths
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Maths
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../systemes-numeration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Système Numération
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arithmetique/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arithmetique
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Congruences
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Congruences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#plan-du-cours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plan du cours
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-definition-avoir-le-meme-reste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Définition : avoir le même reste
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-trouver-le-plus-petit-representant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Trouver le plus petit représentant
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Trouver le plus petit représentant">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#chaque-nombre-a-un-representant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chaque nombre a un « représentant »
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-classes-modulo-n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les « classes » modulo n
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-nombres-negatifs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les nombres négatifs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-deuxieme-definition-la-difference-est-un-multiple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Deuxième définition : la différence est un multiple
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Deuxième définition : la différence est un multiple">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#le-cas-particulier-congru-a-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le cas particulier : congru à 0
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemples-importants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemples importants
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-les-proprietes-additionner-et-multiplier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Les propriétés : additionner et multiplier
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Les propriétés : additionner et multiplier">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#le-theoreme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le théorème
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemple-1-le-dernier-chiffre-dun-produit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple 1 : le dernier chiffre d'un produit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemple-2-une-somme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple 2 : une somme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemple-3-une-puissance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple 3 : une puissance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-pieges-a-eviter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les pièges à éviter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-le-tableau-de-congruence-pour-demontrer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Le tableau de congruence pour démontrer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Le tableau de congruence pour démontrer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#le-probleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le problème
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-methode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La méthode
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-calculer-le-reste-dune-grande-puissance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Calculer le reste d'une grande puissance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Calculer le reste d&#39;une grande puissance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#outil-1-remplacer-la-base-par-son-reste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outil 1 : remplacer la base par son reste
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#outil-2-utiliser-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outil 2 : utiliser « −1 »
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#outil-3-le-cycle-des-puissances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outil 3 : le cycle des puissances
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-resoudre-une-equation-avec-congruences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Résoudre une équation avec congruences
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Résoudre une équation avec congruences">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#le-probleme_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le problème
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-methode-du-tableau" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La méthode du tableau
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#une-equation-peut-avoir-plusieurs-solutions-ou-aucune" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Une équation peut avoir plusieurs solutions, ou aucune
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pourquoi-une-seule-solution-parfois-plusieurs-ou-aucune" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi une seule solution parfois, plusieurs ou aucune ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#raccourci-multiplier-par-linverse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Raccourci : multiplier par l'inverse
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-les-congruences-en-programmation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Les congruences en programmation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../calcul-matriciel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calcul matriciel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maths Approfondies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Maths Approfondies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths-appro/statistiques-une-variable/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistiques une variable
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths-appro/statistiques-deux-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistiques deux variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths-appro/statistiques-ajustement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistiques ajustement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths-appro/probabilites-conditionnelles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Probabilités conditionnelles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths-appro/denombrement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dénombrement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Réseau
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Réseau
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/architecture-reseaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Réseau
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/adresse-ip-classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adresse IP classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/adresse-ip-cidr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adresse IP CIDR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/sous-reseaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sous-réseaux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/client-serveur-et-ports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client serveur et ports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/modeles-osi-tcp-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modèles OSI TCP IP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/tcp-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/protocole-ftp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocole FTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Système
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Système
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_1" id="__nav_8_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Humez
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Humez
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/humez/sql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cousien
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cousien
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/cousien/chemins-absolu-relatif/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chemins absolu et relatif
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/cousien/commandes-ms-dos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commandes MS-DOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/cousien/jokers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les jokers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/cousien/commandes-batch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commandes Batch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#plan-du-cours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plan du cours
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-definition-avoir-le-meme-reste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Définition : avoir le même reste
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-trouver-le-plus-petit-representant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Trouver le plus petit représentant
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Trouver le plus petit représentant">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#chaque-nombre-a-un-representant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chaque nombre a un « représentant »
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-classes-modulo-n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les « classes » modulo n
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-nombres-negatifs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les nombres négatifs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-deuxieme-definition-la-difference-est-un-multiple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Deuxième définition : la différence est un multiple
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Deuxième définition : la différence est un multiple">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#le-cas-particulier-congru-a-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le cas particulier : congru à 0
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemples-importants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemples importants
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-les-proprietes-additionner-et-multiplier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Les propriétés : additionner et multiplier
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Les propriétés : additionner et multiplier">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#le-theoreme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le théorème
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemple-1-le-dernier-chiffre-dun-produit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple 1 : le dernier chiffre d'un produit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemple-2-une-somme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple 2 : une somme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemple-3-une-puissance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple 3 : une puissance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-pieges-a-eviter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les pièges à éviter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-le-tableau-de-congruence-pour-demontrer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Le tableau de congruence pour démontrer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Le tableau de congruence pour démontrer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#le-probleme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le problème
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-methode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La méthode
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-calculer-le-reste-dune-grande-puissance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Calculer le reste d'une grande puissance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Calculer le reste d&#39;une grande puissance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#outil-1-remplacer-la-base-par-son-reste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outil 1 : remplacer la base par son reste
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#outil-2-utiliser-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outil 2 : utiliser « −1 »
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#outil-3-le-cycle-des-puissances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Outil 3 : le cycle des puissances
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-resoudre-une-equation-avec-congruences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Résoudre une équation avec congruences
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Résoudre une équation avec congruences">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#le-probleme_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le problème
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-methode-du-tableau" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La méthode du tableau
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#une-equation-peut-avoir-plusieurs-solutions-ou-aucune" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Une équation peut avoir plusieurs solutions, ou aucune
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pourquoi-une-seule-solution-parfois-plusieurs-ou-aucune" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pourquoi une seule solution parfois, plusieurs ou aucune ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#raccourci-multiplier-par-linverse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Raccourci : multiplier par l'inverse
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-les-congruences-en-programmation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Les congruences en programmation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Accueil
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../systemes-numeration/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Maths
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="les-congruences">Les congruences<a class="headerlink" href="#les-congruences" title="Permanent link">&para;</a></h1>
+<p>Les congruences sont une façon de <strong>ne s'intéresser qu'au reste</strong> d'une division. Elles permettent de répondre à des questions qui paraissent impossibles à la main : « Quel est le reste de 50¹⁰⁰ divisé par 7 ? », « Ce nombre énorme est-il divisible par 8 ? », sans jamais calculer le nombre en entier.</p>
+<div class="admonition tip">
+<p class="admonition-title">L'idée à retenir pour tout le chapitre</p>
+<p>Pense à une <strong>horloge</strong>. Sur une horloge de 12 heures, 15 h et 3 h sont à la même position : on dit que 15 et 3 sont <strong>congrus modulo 12</strong>. Dès qu'on tourne en rond, seul le <strong>reste</strong> compte. Et bonne nouvelle : on peut <strong>remplacer</strong> un nombre par un nombre plus petit qui a le même reste, <strong>pour additionner, soustraire, multiplier et mettre à la puissance</strong>, sans changer le résultat final (mais <strong>pas pour diviser</strong>).</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Ce qu'il faut avoir lu avant</p>
+<p>Ce chapitre s'appuie sur la <strong>division euclidienne</strong> et les <strong>multiples</strong> vus dans le <a href="../arithmetique/">cours d'arithmétique</a> (parties 1 et 2).</p>
+</div>
+<h2 id="plan-du-cours">Plan du cours<a class="headerlink" href="#plan-du-cours" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Partie</th>
+<th>Contenu</th>
+<th>Exercices liés</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Définition : « avoir le même reste »</td>
+<td>Exercice 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Trouver le plus petit représentant d'un nombre</td>
+<td>Exercices 1 et 2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Deuxième définition : la différence est un multiple</td>
+<td>Exercice 3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Les propriétés : additionner et multiplier</td>
+<td>Exercices 4, 5 et 15</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Le tableau de congruence pour démontrer</td>
+<td>Exercices 6, 7, 8 et 14</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Calculer le reste d'une grande puissance</td>
+<td>Exercices 9, 10, 11 et 14</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Résoudre une équation avec congruences</td>
+<td>Exercices 12 et 13</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Les congruences en programmation</td>
+<td>(dans le cours)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-definition-avoir-le-meme-reste">1. Définition : avoir le même reste<a class="headerlink" href="#1-definition-avoir-le-meme-reste" title="Permanent link">&para;</a></h2>
+<p>Soit un entier <code>n</code> (supérieur ou égal à 2) et deux entiers <code>a</code> et <code>b</code>. On dit que <code>a</code> et <code>b</code> sont <strong>congrus modulo <code>n</code></strong> s'ils ont <strong>le même reste</strong> dans la division euclidienne par <code>n</code>.</p>
+<p>On le note :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>a ≡ b [n]
+</code></pre></div>
+<p>Cela se lit « <code>a</code> est congru à <code>b</code> modulo <code>n</code> ».</p>
+<p><strong>Exemple 1 :</strong> <code>21 ≡ 16 [5]</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>21 = 4 × 5 + 1
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>16 = 3 × 5 + 1
+</code></pre></div>
+<p>Les deux divisions par 5 donnent le <strong>même reste, 1</strong>. Donc 21 et 16 sont congrus modulo 5.</p>
+<p><strong>Exemple 2 :</strong> les heures. 15 h et 3 h sont à la même place sur le cadran : 15 ≡ 3 [12], car 15 = 1 × 12 + 3.</p>
+<div class="admonition warning">
+<p class="admonition-title">Attention à ne pas confondre <code>≡</code> et <code>=</code></p>
+<p>21 ≡ 16 [5] <strong>ne veut pas dire</strong> que 21 est égal à 16 ! Cela veut dire qu'ils ont le même reste quand on les divise par 5. Le <code>[5]</code> est <strong>indispensable</strong> : sans lui, l'écriture n'a pas de sens.</p>
+</div>
+<hr />
+<h2 id="2-trouver-le-plus-petit-representant">2. Trouver le plus petit représentant<a class="headerlink" href="#2-trouver-le-plus-petit-representant" title="Permanent link">&para;</a></h2>
+<h3 id="chaque-nombre-a-un-representant">Chaque nombre a un « représentant »<a class="headerlink" href="#chaque-nombre-a-un-representant" title="Permanent link">&para;</a></h3>
+<p>Dans la division par <code>n</code>, les restes possibles sont <strong>0, 1, 2, ..., n − 1</strong>. Tout entier est donc congru à <strong>un seul</strong> de ces nombres : son <strong>reste</strong>. C'est ce qu'on appelle son <strong>représentant</strong>, ou « le plus petit entier positif » congru à lui.</p>
+<p><strong>Méthode :</strong> pour trouver le représentant de <code>a</code> modulo <code>n</code>, on <strong>effectue la division euclidienne</strong> de <code>a</code> par <code>n</code> et on garde <strong>le reste</strong>.</p>
+<p><strong>Exemple 1 : 183 modulo 6</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>183 = 30 × 6 + 3
+</code></pre></div>
+<p>Donc <strong>183 ≡ 3 [6]</strong>.</p>
+<p><strong>Exemple 2 : 85 modulo 7</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>85 = 12 × 7 + 1       donc      85 ≡ 1 [7]
+</code></pre></div>
+<p><strong>Exemple 3 : 28 modulo 7</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>28 = 4 × 7 + 0        donc      28 ≡ 0 [7]
+</code></pre></div>
+<h3 id="les-classes-modulo-n">Les « classes » modulo n<a class="headerlink" href="#les-classes-modulo-n" title="Permanent link">&para;</a></h3>
+<p>Modulo 5, il n'y a que <strong>5 possibilités</strong> : tous les entiers sont rangés dans 5 familles.</p>
+<table>
+<thead>
+<tr>
+<th>Famille</th>
+<th>Les nombres de cette famille</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>≡ 0 [5]</td>
+<td>..., −5, 0, 5, 10, 15, 20, ...</td>
+</tr>
+<tr>
+<td>≡ 1 [5]</td>
+<td>..., −4, 1, 6, 11, 16, 21, ...</td>
+</tr>
+<tr>
+<td>≡ 2 [5]</td>
+<td>..., −3, 2, 7, 12, 17, 22, ...</td>
+</tr>
+<tr>
+<td>≡ 3 [5]</td>
+<td>..., −2, 3, 8, 13, 18, 23, ...</td>
+</tr>
+<tr>
+<td>≡ 4 [5]</td>
+<td>..., −1, 4, 9, 14, 19, 24, ...</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Pourquoi c'est puissant</p>
+<p>Au lieu de raisonner sur <strong>une infinité</strong> de nombres, on ne raisonne que sur <strong>5 cas</strong> (modulo 5). C'est le principe du tableau de la partie 5.</p>
+</div>
+<h3 id="les-nombres-negatifs">Les nombres négatifs<a class="headerlink" href="#les-nombres-negatifs" title="Permanent link">&para;</a></h3>
+<p>Pour trouver le représentant d'un nombre négatif, on <strong>ajoute <code>n</code></strong> autant de fois que nécessaire, jusqu'à tomber entre 0 et <code>n − 1</code>.</p>
+<p><strong>Exemple :</strong> −3 modulo 5. On ajoute 5 : −3 + 5 = 2. Donc <strong>−3 ≡ 2 [5]</strong>. (Une horloge qui recule de 3 heures à partir de 0 arrive sur la 2ᵉ position avant le tour complet de 5.)</p>
+<p><strong>À toi de t'entraîner :</strong> exercices 1 et 2.</p>
+<hr />
+<h2 id="3-deuxieme-definition-la-difference-est-un-multiple">3. Deuxième définition : la différence est un multiple<a class="headerlink" href="#3-deuxieme-definition-la-difference-est-un-multiple" title="Permanent link">&para;</a></h2>
+<p>Il existe une <strong>autre façon</strong>, souvent bien plus pratique, de vérifier que deux nombres sont congrus.</p>
+<div class="admonition tip">
+<p class="admonition-title">Définition équivalente</p>
+<p><code>a ≡ b [n]</code> si et seulement si <strong><code>b − a</code> est divisible par <code>n</code></strong> (c'est un multiple de <code>n</code>).</p>
+</div>
+<p><strong>Exemple :</strong> 21 ≡ 16 [5] car 21 − 16 = 5, qui est bien un multiple de 5.</p>
+<p><strong>Exemple plus utile :</strong> est-ce que 58 ≡ 34 [8] ? On calcule 58 − 34 = 24 = 8 × 3. C'est un multiple de 8, donc <strong>oui</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">Pourquoi les deux définitions disent la même chose</p>
+<p>Si <code>a = n×q + r</code> et <code>b = n×q' + r</code> (même reste <code>r</code>), alors <code>b − a = n×q' − n×q = n × (q' − q)</code>. Les restes s'annulent, il ne reste qu'un multiple de <code>n</code>. Et inversement.</p>
+</div>
+<h3 id="le-cas-particulier-congru-a-0">Le cas particulier : congru à 0<a class="headerlink" href="#le-cas-particulier-congru-a-0" title="Permanent link">&para;</a></h3>
+<p>Dire que <strong><code>N ≡ 0 [n]</code></strong> revient à dire que <code>N − 0 = N</code> est un multiple de <code>n</code>. On a donc :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>N ≡ 0 [n]    ⟺    N est un multiple de n    ⟺    n divise N
+</code></pre></div>
+<p>C'est exactement le lien avec le cours d'arithmétique : <strong>« divisible par <code>n</code> » se dit « congru à 0 modulo <code>n</code> »</strong>. (En effet, <code>N = n × k + 0</code>.)</p>
+<h3 id="exemples-importants">Exemples importants<a class="headerlink" href="#exemples-importants" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Pour tout entier <code>a</code> : <strong><code>a ≡ 0 [2]</code> si et seulement si <code>a</code> est pair</strong>, et <code>a ≡ 1 [2]</code> si <code>a</code> est impair.</li>
+<li><strong>10 ≡ 1 [3]</strong>, car 10 = 3 × 3 + 1 (et 10 − 1 = 9 est un multiple de 3).</li>
+<li><strong>10 ≡ 1 [9]</strong> aussi, et c'est ce qui explique le critère de divisibilité par 9 (la somme des chiffres).</li>
+</ul>
+<p><strong>À toi de t'entraîner :</strong> exercice 3.</p>
+<hr />
+<h2 id="4-les-proprietes-additionner-et-multiplier">4. Les propriétés : additionner et multiplier<a class="headerlink" href="#4-les-proprietes-additionner-et-multiplier" title="Permanent link">&para;</a></h2>
+<h3 id="le-theoreme">Le théorème<a class="headerlink" href="#le-theoreme" title="Permanent link">&para;</a></h3>
+<div class="admonition tip">
+<p class="admonition-title">Propriétés</p>
+<p>Si <code>a ≡ a' [n]</code> et <code>b ≡ b' [n]</code>, alors :</p>
+<ul>
+<li><strong>somme</strong> : <code>a + b ≡ a' + b' [n]</code></li>
+<li><strong>produit</strong> : <code>a × b ≡ a' × b' [n]</code></li>
+<li><strong>puissance</strong> : <code>aᵏ ≡ a'ᵏ [n]</code> (pour tout entier <code>k</code>)</li>
+</ul>
+<p>(La différence marche aussi : <code>a − b ≡ a' − b' [n]</code>.)</p>
+</div>
+<p><strong>En gros :</strong> les congruences <strong>s'ajoutent, se soustraient et se multiplient sans problème</strong>. On peut <strong>remplacer chaque nombre par un nombre plus petit de même reste</strong>, calculer, puis reprendre le reste à la fin.</p>
+<h3 id="exemple-1-le-dernier-chiffre-dun-produit">Exemple 1 : le dernier chiffre d'un produit<a class="headerlink" href="#exemple-1-le-dernier-chiffre-dun-produit" title="Permanent link">&para;</a></h3>
+<p>Quel est le dernier chiffre de 123 × 457 ? Le dernier chiffre d'un nombre, c'est son reste modulo 10.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>123 ≡ 3 [10]    et    457 ≡ 7 [10]
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>donc  123 × 457 ≡ 3 × 7 = 21 ≡ 1 [10]
+</code></pre></div>
+<p>Le dernier chiffre est <strong>1</strong> (vérification : 123 × 457 = 56 211 ✓).</p>
+<h3 id="exemple-2-une-somme">Exemple 2 : une somme<a class="headerlink" href="#exemple-2-une-somme" title="Permanent link">&para;</a></h3>
+<p>Quel est le reste de 1 000 + 25 dans la division par 7 ?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>1000 = 142 × 7 + 6  →  1000 ≡ 6 [7]
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>  25 =   3 × 7 + 4  →    25 ≡ 4 [7]
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>1000 + 25 ≡ 6 + 4 = 10 ≡ 3 [7]
+</code></pre></div>
+<h3 id="exemple-3-une-puissance">Exemple 3 : une puissance<a class="headerlink" href="#exemple-3-une-puissance" title="Permanent link">&para;</a></h3>
+<p>Quel est le reste de 50¹⁰⁰ dans la division par 7 ?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>50 = 7 × 7 + 1  →  50 ≡ 1 [7]
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>donc  50¹⁰⁰ ≡ 1¹⁰⁰ = 1 [7]
+</code></pre></div>
+<p>Le reste est <strong>1</strong>, sans avoir calculé 50¹⁰⁰ (un nombre de 170 chiffres).</p>
+<h3 id="les-pieges-a-eviter">Les pièges à éviter<a class="headerlink" href="#les-pieges-a-eviter" title="Permanent link">&para;</a></h3>
+<div class="admonition warning">
+<p class="admonition-title">Piège 1 : on ne peut pas diviser</p>
+<p>Si <code>2a ≡ 2b [6]</code>, on ne peut <strong>pas</strong> en conclure que <code>a ≡ b [6]</code>. Exemple : 2 × 1 = 2 et 2 × 4 = 8, et 2 ≡ 8 [6], pourtant 1 et 4 ne sont pas congrus modulo 6. Pour « défaire » une multiplication, il faut utiliser un <strong>tableau</strong> (partie 7).</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Piège 2 : on ne réduit pas l'exposant modulo <code>n</code></p>
+<p>On peut remplacer la <strong>base</strong> par son reste, mais <strong>pas l'exposant</strong>. Par exemple, 2¹⁰ mod 7 ne vaut pas 2³ mod 7 (même si 10 ≡ 3 [7]). Pour les exposants, on utilise les <strong>cycles</strong> (partie 6).</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Piège 3 : une différence de puissances n'est pas la puissance de la différence</p>
+<p><strong>58²⁰⁰ − 34²⁰⁰ n'est pas égal à (58 − 34)²⁰⁰.</strong> C'est une erreur très courante. Pour traiter 58²⁰⁰ − 34²⁰⁰, on applique la propriété <strong>à chaque puissance séparément</strong> (voir l'exercice 5).</p>
+</div>
+<p><strong>À toi de t'entraîner :</strong> exercices 4 et 5.</p>
+<hr />
+<h2 id="5-le-tableau-de-congruence-pour-demontrer">5. Le tableau de congruence pour démontrer<a class="headerlink" href="#5-le-tableau-de-congruence-pour-demontrer" title="Permanent link">&para;</a></h2>
+<h3 id="le-probleme">Le problème<a class="headerlink" href="#le-probleme" title="Permanent link">&para;</a></h3>
+<p>On veut démontrer qu'une expression est <strong>vraie pour tout entier <code>n</code></strong>, par exemple « <code>n(n² + 5)</code> est divisible par 6 pour tout entier naturel <code>n</code> ». On ne peut pas tester tous les entiers... mais <strong>modulo 6, il n'y a que 6 cas</strong> : <code>n ≡ 0, 1, 2, 3, 4 ou 5 [6]</code>. Il suffit de tous les vérifier.</p>
+<h3 id="la-methode">La méthode<a class="headerlink" href="#la-methode" title="Permanent link">&para;</a></h3>
+<ol>
+<li>On choisit le modulo <code>m</code> demandé (ici 6) et on liste tous les restes possibles de <code>n</code> : de 0 à <code>m − 1</code>.</li>
+<li>On remplit le tableau <strong>ligne par ligne</strong> : à chaque ligne, on calcule la valeur modulo <code>m</code>, en réutilisant la ligne précédente (les propriétés de la partie 4).</li>
+<li>Si la <strong>dernière ligne</strong> vaut 0 <strong>dans toutes les colonnes</strong>, c'est démontré.</li>
+</ol>
+<p><strong>Exemple : montrer que <code>n(n² + 5)</code> est divisible par 6 pour tout <code>n</code></strong></p>
+<table>
+<thead>
+<tr>
+<th><code>n ≡ ... [6]</code></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n² ≡ ... [6]</code></td>
+<td>0</td>
+<td>1</td>
+<td>4</td>
+<td>3</td>
+<td>4</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>n² + 5 ≡ ... [6]</code></td>
+<td>5</td>
+<td>0</td>
+<td>3</td>
+<td>2</td>
+<td>3</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>n(n² + 5) ≡ ... [6]</code></td>
+<td><strong>0</strong></td>
+<td><strong>0</strong></td>
+<td><strong>0</strong></td>
+<td><strong>0</strong></td>
+<td><strong>0</strong></td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Détail de quelques calculs :</strong></p>
+<ul>
+<li><code>n = 3</code> : <code>n² = 9 ≡ 3</code>, puis <code>n² + 5 ≡ 3 + 5 = 8 ≡ 2</code>, puis <code>n(n² + 5) ≡ 3 × 2 = 6 ≡ 0</code>.</li>
+<li><code>n = 4</code> : <code>n² = 16 ≡ 4</code> (car 16 = 2 × 6 + 4), puis <code>4 + 5 = 9 ≡ 3</code>, puis <code>4 × 3 = 12 ≡ 0</code>.</li>
+<li><code>n = 5</code> : <code>n² = 25 ≡ 1</code>, puis <code>1 + 5 = 6 ≡ 0</code>, puis <code>5 × 0 = 0</code>.</li>
+</ul>
+<p>La dernière ligne ne contient que des 0 : <strong><code>n(n² + 5)</code> est toujours un multiple de 6</strong>. ∎</p>
+<div class="admonition tip">
+<p class="admonition-title">Pourquoi ça prouve quelque chose pour TOUS les entiers ?</p>
+<p>Parce que tout entier <code>n</code> est congru à l'un des restes 0, 1, 2, 3, 4 ou 5. Un entier comme 1 000 007 est congru à 1 (modulo 6), donc il se comporte <strong>exactement comme 1</strong> dans les calculs. Vérifier les 6 cas, c'est donc vérifier <strong>tous</strong> les cas.</p>
+</div>
+<p><strong>À toi de t'entraîner :</strong> exercices 6, 7 et 8.</p>
+<hr />
+<h2 id="6-calculer-le-reste-dune-grande-puissance">6. Calculer le reste d'une grande puissance<a class="headerlink" href="#6-calculer-le-reste-dune-grande-puissance" title="Permanent link">&para;</a></h2>
+<p>On veut le reste de <code>aᵏ</code> dans la division par <code>n</code>, avec un exposant <code>k</code> énorme. Voici les outils, <strong>du plus simple au plus puissant</strong>.</p>
+<h3 id="outil-1-remplacer-la-base-par-son-reste">Outil 1 : remplacer la base par son reste<a class="headerlink" href="#outil-1-remplacer-la-base-par-son-reste" title="Permanent link">&para;</a></h3>
+<p>On réduit d'abord <code>a</code> modulo <code>n</code>, puis on regarde si le résultat est simple.</p>
+<p><strong>Exemple : le reste de 12¹⁵ dans la division par 11</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>12 ≡ 1 [11]   donc   12¹⁵ ≡ 1¹⁵ = 1 [11]
+</code></pre></div>
+<h3 id="outil-2-utiliser-1">Outil 2 : utiliser « −1 »<a class="headerlink" href="#outil-2-utiliser-1" title="Permanent link">&para;</a></h3>
+<p>Un nombre congru à <strong>−1</strong> est très pratique : (−1)ᵏ vaut 1 si <code>k</code> est pair, −1 si <code>k</code> est impair.</p>
+<p><strong>Exemple : le reste de 10⁷ dans la division par 11</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>10 ≡ −1 [11]   donc   10⁷ ≡ (−1)⁷ = −1 ≡ 10 [11]
+</code></pre></div>
+<p>(On ramène −1 à un reste positif : −1 + 11 = 10.)</p>
+<h3 id="outil-3-le-cycle-des-puissances">Outil 3 : le cycle des puissances<a class="headerlink" href="#outil-3-le-cycle-des-puissances" title="Permanent link">&para;</a></h3>
+<p>Quand le simple remplacement ne suffit pas, on <strong>calcule les premières puissances</strong> modulo <code>n</code> : on s'aperçoit que les restes <strong>se répètent en boucle</strong> (on parle de <strong>cycle</strong> ou de <strong>période</strong>).</p>
+<p><strong>Exemple : les puissances de 2 modulo 7</strong></p>
+<table>
+<thead>
+<tr>
+<th><code>k</code></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2ᵏ</code></td>
+<td>1</td>
+<td>2</td>
+<td>4</td>
+<td>8</td>
+<td>16</td>
+<td>32</td>
+<td>64</td>
+<td>128</td>
+</tr>
+<tr>
+<td><code>2ᵏ mod 7</code></td>
+<td>1</td>
+<td>2</td>
+<td>4</td>
+<td><strong>1</strong></td>
+<td>2</td>
+<td>4</td>
+<td><strong>1</strong></td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>À partir de <code>k = 3</code>, le reste <strong>vaut 1</strong> et le cycle <strong>recommence</strong> : 1, 2, 4, 1, 2, 4, ... La période est <strong>3</strong>.</p>
+<p>On en déduit une formule générale en divisant l'exposant par 3 :</p>
+<table>
+<thead>
+<tr>
+<th>Exposant</th>
+<th>Écriture</th>
+<th>Reste de <code>2ᵏ</code> modulo 7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>3k</code></td>
+<td><code>2³ᵏ = (2³)ᵏ = 8ᵏ ≡ 1ᵏ</code></td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td><code>3k + 1</code></td>
+<td><code>2³ᵏ⁺¹ = 2³ᵏ × 2</code></td>
+<td><strong>2</strong></td>
+</tr>
+<tr>
+<td><code>3k + 2</code></td>
+<td><code>2³ᵏ⁺² = 2³ᵏ × 4</code></td>
+<td><strong>4</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Application : le reste de 2⁵⁵ dans la division par 7.</strong> On divise l'exposant par la période : 55 = 3 × 18 + 1. Donc 2⁵⁵ = 2³ˣ¹⁸⁺¹ ≡ <strong>2</strong> [7].</p>
+<div class="admonition tip">
+<p class="admonition-title">La recette du cycle</p>
+<ol>
+<li>Réduire la <strong>base</strong> modulo <code>n</code>.</li>
+<li>Calculer les puissances successives jusqu'à retomber sur <strong>1</strong> : la période <code>p</code> est le nombre d'étapes.</li>
+<li>Diviser l'<strong>exposant</strong> par <code>p</code> : seul le <strong>reste de cette division</strong> compte.</li>
+<li>Lire la réponse dans le tableau du cycle.</li>
+</ol>
+</div>
+<p><strong>Exemple complet : le reste de 91 234²⁰⁰² dans la division par 7</strong></p>
+<ul>
+<li><strong>Étape 1.</strong> 91 234 = 7 × 13 033 + 3, donc 91 234 ≡ 3 [7].</li>
+<li><strong>Étape 2.</strong> Puissances de 3 modulo 7 : 3, 9 ≡ 2, 6, 18 ≡ 4, 12 ≡ 5, 15 ≡ 1. Le cycle est <strong>3, 2, 6, 4, 5, 1</strong>, de période 6.</li>
+<li><strong>Étape 3.</strong> 2 002 = 6 × 333 + 4.</li>
+<li><strong>Étape 4.</strong> 3⁴ ≡ <strong>4</strong> [7].</li>
+</ul>
+<p>Le reste est <strong>4</strong>.</p>
+<p><strong>À toi de t'entraîner :</strong> exercices 9, 10 et 11.</p>
+<hr />
+<h2 id="7-resoudre-une-equation-avec-congruences">7. Résoudre une équation avec congruences<a class="headerlink" href="#7-resoudre-une-equation-avec-congruences" title="Permanent link">&para;</a></h2>
+<h3 id="le-probleme_1">Le problème<a class="headerlink" href="#le-probleme_1" title="Permanent link">&para;</a></h3>
+<p>On cherche les entiers <code>x</code> qui vérifient une équation comme <code>2x + 3 ≡ 4 [5]</code>. Comme on <strong>ne peut pas diviser</strong> (piège 1), on utilise un <strong>tableau</strong>.</p>
+<h3 id="la-methode-du-tableau">La méthode du tableau<a class="headerlink" href="#la-methode-du-tableau" title="Permanent link">&para;</a></h3>
+<ol>
+<li>On liste les restes possibles de <code>x</code> modulo <code>n</code> (de 0 à <code>n − 1</code>).</li>
+<li>On calcule, case par case, la valeur du membre de gauche modulo <code>n</code>.</li>
+<li>On repère la ou les colonnes qui donnent le <strong>résultat voulu</strong>.</li>
+<li>On <strong>écrit toutes les solutions</strong> sous la forme <code>x = n × k + (reste trouvé)</code> avec <code>k</code> entier.</li>
+</ol>
+<p><strong>Exemple : résoudre 2x + 3 ≡ 4 [5]</strong></p>
+<table>
+<thead>
+<tr>
+<th><code>x ≡ ... [5]</code></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2x ≡ ... [5]</code></td>
+<td>0</td>
+<td>2</td>
+<td>4</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>2x + 3 ≡ ... [5]</code></td>
+<td>3</td>
+<td>0</td>
+<td>2</td>
+<td><strong>4</strong></td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>La valeur 4 apparaît dans la colonne <code>x ≡ 3</code>. Donc <code>x ≡ 3 [5]</code> : <strong>les solutions sont les nombres de la forme <code>x = 5k + 3</code></strong> (3, 8, 13, 18, ...).</p>
+<div class="admonition warning">
+<p class="admonition-title">Donner une valeur ne suffit pas : il faut TOUTES les solutions</p>
+<p>Trouver <code>x = 3</code> seulement, c'est donner <strong>un exemple</strong>, pas <strong>résoudre</strong> l'équation. Il faut écrire la forme générale <code>x = 5k + 3</code>, avec <code>k</code> entier. Vérification : x = 13 → 2 × 13 + 3 = 29 = 5 × 5 + 4 ≡ 4 ✓.</p>
+</div>
+<h3 id="une-equation-peut-avoir-plusieurs-solutions-ou-aucune">Une équation peut avoir plusieurs solutions, ou aucune<a class="headerlink" href="#une-equation-peut-avoir-plusieurs-solutions-ou-aucune" title="Permanent link">&para;</a></h3>
+<p><strong>Exemple avec plusieurs solutions : 4t ≡ 2 [6]</strong></p>
+<table>
+<thead>
+<tr>
+<th><code>t ≡ ... [6]</code></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>4t ≡ ... [6]</code></td>
+<td>0</td>
+<td>4</td>
+<td>2</td>
+<td>0</td>
+<td>4</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Le résultat 2 apparaît <strong>deux fois</strong> : pour <code>t ≡ 2</code> et <code>t ≡ 5</code>. Les solutions sont <code>t = 6k + 2</code> ou <code>t = 6k + 5</code>.</p>
+<p><strong>Exemple sans solution : 3x ≡ 7 [9]</strong></p>
+<table>
+<thead>
+<tr>
+<th><code>x ≡ ... [9]</code></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>3x ≡ ... [9]</code></td>
+<td>0</td>
+<td>3</td>
+<td>6</td>
+<td>0</td>
+<td>3</td>
+<td>6</td>
+<td>0</td>
+<td>3</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<p>Seuls 0, 3 et 6 apparaissent : <strong>7 n'apparaît jamais, il n'y a aucune solution.</strong></p>
+<h3 id="pourquoi-une-seule-solution-parfois-plusieurs-ou-aucune">Pourquoi une seule solution parfois, plusieurs ou aucune ?<a class="headerlink" href="#pourquoi-une-seule-solution-parfois-plusieurs-ou-aucune" title="Permanent link">&para;</a></h3>
+<p>Cela dépend du <strong>PGCD du nombre devant <code>x</code> et du modulo</strong> (voir la partie 5 du <a href="../arithmetique/">cours d'arithmétique</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Équation</th>
+<th>PGCD(coefficient ; modulo)</th>
+<th>Nombre de cas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2x ≡ ... [5]</code></td>
+<td>PGCD(2 ; 5) = 1 : <strong>premiers entre eux</strong></td>
+<td>une solution modulo 5</td>
+</tr>
+<tr>
+<td><code>4t ≡ 2 [6]</code></td>
+<td>PGCD(4 ; 6) = 2</td>
+<td>deux solutions modulo 6</td>
+</tr>
+<tr>
+<td><code>3x ≡ 7 [9]</code></td>
+<td>PGCD(3 ; 9) = 3, et 3 ne divise pas 7</td>
+<td><strong>aucune</strong> solution</td>
+</tr>
+</tbody>
+</table>
+<h3 id="raccourci-multiplier-par-linverse">Raccourci : multiplier par l'inverse<a class="headerlink" href="#raccourci-multiplier-par-linverse" title="Permanent link">&para;</a></h3>
+<p>Quand le coefficient de <code>x</code> et le modulo sont <strong>premiers entre eux</strong> (PGCD = 1), il existe un <strong>inverse</strong> : un nombre <code>u</code> tel que <code>coefficient × u ≡ 1 [n]</code>. On multiplie alors <strong>les deux côtés</strong> par <code>u</code> pour isoler <code>x</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Modulo 5</th>
+<th>inverse de 1</th>
+<th>de 2</th>
+<th>de 3</th>
+<th>de 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inverse</td>
+<td>1</td>
+<td><strong>3</strong> (2×3 = 6 ≡ 1)</td>
+<td><strong>2</strong> (3×2 = 6 ≡ 1)</td>
+<td><strong>4</strong> (4×4 = 16 ≡ 1)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Modulo 7</th>
+<th>inverse de 1</th>
+<th>de 2</th>
+<th>de 3</th>
+<th>de 4</th>
+<th>de 5</th>
+<th>de 6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inverse</td>
+<td>1</td>
+<td><strong>4</strong></td>
+<td><strong>5</strong></td>
+<td><strong>2</strong></td>
+<td><strong>3</strong></td>
+<td><strong>6</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exemple : 3x ≡ 4 [5].</strong> L'inverse de 3 modulo 5 est 2. On multiplie par 2 : <code>x ≡ 8 ≡ 3 [5]</code>.</p>
+<p>On cherche ensuite à se ramener à la forme « <code>coefficient × x ≡ nombre</code> » en passant les constantes de l'autre côté (on peut ajouter ou soustraire ce qu'on veut des deux côtés).</p>
+<p><strong>À toi de t'entraîner :</strong> exercices 12 et 13.</p>
+<hr />
+<h2 id="8-les-congruences-en-programmation">8. Les congruences en programmation<a class="headerlink" href="#8-les-congruences-en-programmation" title="Permanent link">&para;</a></h2>
+<p>L'opérateur <strong>reste</strong> de tous les langages est une congruence : <code>a % n</code> donne le <strong>représentant de <code>a</code> modulo <code>n</code></strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Je veux...</th>
+<th>Python</th>
+<th>Batch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Le reste de <code>a</code> modulo <code>n</code></td>
+<td><code>a % n</code></td>
+<td><code>set /a r = %a% %% %n%</code></td>
+</tr>
+<tr>
+<td>Tester si <code>a ≡ 0 [n]</code> (divisible)</td>
+<td><code>a % n == 0</code></td>
+<td><code>if %r% equ 0 ...</code></td>
+</tr>
+<tr>
+<td>Tester si <code>a ≡ b [n]</code></td>
+<td><code>a % n == b % n</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Un nombre aléatoire de 0 à 100</td>
+<td><code>random.randint(0, 100)</code></td>
+<td><code>set /a r = %random% %% 101</code></td>
+</tr>
+<tr>
+<td>Le reste d'une grosse puissance</td>
+<td><code>pow(a, k, n)</code></td>
+<td>(pas adapté)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Le lien avec le cours de Batch</p>
+<p>Dans le cours de Batch, <code>%random% %% 101</code> donne un nombre entre 0 et 100 : on prend un nombre aléatoire, et on garde son <strong>reste modulo 101</strong>. C'est exactement l'idée des congruences : tout se ramène à l'un des 101 restes possibles.</p>
+</div>
+<p><strong>Exemple Python : une grande puissance sans la calculer en entier</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nb">print</span><span class="p">(</span><span class="nb">pow</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>     <span class="c1"># 1    (50^100 mod 7, calculé efficacement)</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="nb">print</span><span class="p">(</span><span class="nb">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>       <span class="c1"># 2    (on retrouve le résultat de la partie 6)</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="nb">print</span><span class="p">(</span><span class="nb">pow</span><span class="p">(</span><span class="mi">91234</span><span class="p">,</span> <span class="mi">2002</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span> <span class="c1"># 4</span>
+</code></pre></div>
+<p><strong>Autres usages en informatique :</strong></p>
+<ul>
+<li><strong>Savoir si un nombre est pair ou impair</strong> : <code>n % 2</code>.</li>
+<li><strong>Tourner en rond</strong> : l'indice d'un tableau circulaire, les jours de la semaine (modulo 7), les heures (modulo 12 ou 24).</li>
+<li><strong>Répartir des données</strong> (tables de hachage) : on range une donnée dans la case <code>valeur % taille_du_tableau</code>.</li>
+<li><strong>La cryptographie RSA</strong> utilise des puissances très grandes <strong>modulo</strong> un très grand nombre, avec un calcul de reste comme <code>pow(a, k, n)</code>.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Nombres négatifs</p>
+<p><code>-3 % 5</code> donne <code>2</code> en Python (le représentant positif, comme en maths), mais <strong><code>-3</code></strong> en Batch (<code>set /a r = -3 %% 5</code>). Selon le langage, le reste d'un nombre négatif n'est pas toujours positif : on teste avant de s'y fier.</p>
+</div>
+<hr />
+<h1 id="exercices">Exercices<a class="headerlink" href="#exercices" title="Permanent link">&para;</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Comment utiliser les exercices</p>
+<p>Chaque exercice indique le <strong>cours associé</strong>. Relis la partie correspondante <strong>avant</strong> de regarder le corrigé, et essaie d'abord seul sur une feuille.</p>
+</div>
+<h2 id="exercice-1-trouver-le-plus-petit-representant">Exercice 1 : trouver le plus petit représentant<a class="headerlink" href="#exercice-1-trouver-le-plus-petit-representant" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : parties 1 et 2 (reste d'une division).</strong></p>
+<p>Compléter par le plus petit entier positif :</p>
+<ol>
+<li>13 ≡ ... [5]    85 ≡ ... [7]    204 ≡ ... [8]</li>
+<li>43 ≡ ... [3]    17 ≡ ... [6]    28 ≡ ... [7]</li>
+<li>15 ≡ ... [2]    20 ≡ ... [2]    147 ≡ ... [2]    25 642 ≡ ... [2]</li>
+<li>8 ≡ ... [10]    122 ≡ ... [10]    1 453 ≡ ... [10]    1 400 ≡ ... [10]</li>
+<li>17 ≡ ... [7]    155 ≡ ... [7]    852 ≡ ... [7]</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p>On effectue à chaque fois la division euclidienne et on garde le <strong>reste</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Congruence</th>
+<th>Calcul</th>
+<th>Réponse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>13 [5]</td>
+<td>13 = 2 × 5 + 3</td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td>85 [7]</td>
+<td>85 = 12 × 7 + 1</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>204 [8]</td>
+<td>204 = 25 × 8 + 4</td>
+<td><strong>4</strong></td>
+</tr>
+<tr>
+<td>43 [3]</td>
+<td>43 = 14 × 3 + 1</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>17 [6]</td>
+<td>17 = 2 × 6 + 5</td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td>28 [7]</td>
+<td>28 = 4 × 7 + 0</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>15 [2]</td>
+<td>impair</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>20 [2]</td>
+<td>pair</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>147 [2]</td>
+<td>impair</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>25 642 [2]</td>
+<td>pair</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>8 [10]</td>
+<td>8 &lt; 10</td>
+<td><strong>8</strong></td>
+</tr>
+<tr>
+<td>122 [10]</td>
+<td>dernier chiffre</td>
+<td><strong>2</strong></td>
+</tr>
+<tr>
+<td>1 453 [10]</td>
+<td>dernier chiffre</td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td>1 400 [10]</td>
+<td>dernier chiffre</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>17 [7]</td>
+<td>17 = 2 × 7 + 3</td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td>155 [7]</td>
+<td>155 = 22 × 7 + 1</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>852 [7]</td>
+<td>852 = 121 × 7 + 5</td>
+<td><strong>5</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Deux raccourcis</p>
+<p>Modulo 2, on regarde si le nombre est <strong>pair ou impair</strong>. Modulo 10, le reste est le <strong>dernier chiffre</strong>.</p>
+</div>
+</div>
+<h2 id="exercice-2-completer-des-tables-de-congruence">Exercice 2 : compléter des tables de congruence<a class="headerlink" href="#exercice-2-completer-des-tables-de-congruence" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : parties 2 et 4 (calculer de proche en proche).</strong></p>
+<ol>
+<li>Compléter la table modulo 5 : <code>N</code> de 0 à 4, et <code>2N²</code>.</li>
+<li>Compléter la table modulo 7 : <code>N</code> de 0 à 6, et <code>3N − 5</code>.</li>
+<li>Compléter la table modulo 4 : <code>N</code> de 0 à 3, et <code>N² − 2N + 3</code>.</li>
+<li>Compléter la table modulo 4 : <code>a</code> de 0 à 3, <code>3a</code> et <code>9a²</code>.</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>1. Modulo 5.</strong> On calcule <code>N²</code> d'abord (<code>3² = 9 ≡ 4</code>, <code>4² = 16 ≡ 1</code>), puis on multiplie par 2.</p>
+<table>
+<thead>
+<tr>
+<th><code>N</code></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>N²</code></td>
+<td>0</td>
+<td>1</td>
+<td>4</td>
+<td>4</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>2N²</code></td>
+<td><strong>0</strong></td>
+<td><strong>2</strong></td>
+<td><strong>3</strong> (8 ≡ 3)</td>
+<td><strong>3</strong> (8 ≡ 3)</td>
+<td><strong>2</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>2. Modulo 7.</strong> On calcule <code>3N</code>, puis on retire 5 (en ajoutant 7 si le résultat est négatif).</p>
+<table>
+<thead>
+<tr>
+<th><code>N</code></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>3N − 5</code></td>
+<td>−5</td>
+<td>−2</td>
+<td>1</td>
+<td>4</td>
+<td>7</td>
+<td>10</td>
+<td>13</td>
+</tr>
+<tr>
+<td>modulo 7</td>
+<td><strong>2</strong></td>
+<td><strong>5</strong></td>
+<td><strong>1</strong></td>
+<td><strong>4</strong></td>
+<td><strong>0</strong></td>
+<td><strong>3</strong></td>
+<td><strong>6</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>3. Modulo 4.</strong></p>
+<table>
+<thead>
+<tr>
+<th><code>N</code></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>N²</code></td>
+<td>0</td>
+<td>1</td>
+<td>4 ≡ 0</td>
+<td>9 ≡ 1</td>
+</tr>
+<tr>
+<td><code>−2N</code></td>
+<td>0</td>
+<td>−2</td>
+<td>−4</td>
+<td>−6</td>
+</tr>
+<tr>
+<td><code>N² − 2N + 3</code></td>
+<td>3</td>
+<td>1 − 2 + 3 = 2</td>
+<td>0 − 4 + 3 = −1</td>
+<td>1 − 6 + 3 = −2</td>
+</tr>
+<tr>
+<td>modulo 4</td>
+<td><strong>3</strong></td>
+<td><strong>2</strong></td>
+<td><strong>3</strong></td>
+<td><strong>2</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>4. Modulo 4.</strong></p>
+<table>
+<thead>
+<tr>
+<th><code>a ≡ ... [4]</code></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>3a ≡ ... [4]</code></td>
+<td><strong>0</strong></td>
+<td><strong>3</strong></td>
+<td><strong>2</strong> (6 ≡ 2)</td>
+<td><strong>1</strong> (9 ≡ 1)</td>
+</tr>
+<tr>
+<td><code>9a² ≡ ... [4]</code></td>
+<td><strong>0</strong></td>
+<td><strong>1</strong> (9 ≡ 1)</td>
+<td><strong>0</strong> (36 ≡ 0)</td>
+<td><strong>1</strong> (81 ≡ 1)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Remarque</p>
+<p>Pour <code>9a²</code>, on peut aussi simplifier avant : 9 ≡ 1 [4], donc <code>9a² ≡ a²</code>. On retrouve 0, 1, 0, 1.</p>
+</div>
+</div>
+<h2 id="exercice-3-les-deux-definitions">Exercice 3 : les deux définitions<a class="headerlink" href="#exercice-3-les-deux-definitions" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 3 (la différence est un multiple).</strong></p>
+<ol>
+<li>Déterminer les congruences suivantes : modulo 5 de 12, 45, 87, 104 ; modulo 8 de 12, 204, 36, 48.</li>
+<li>À quelle condition a-t-on <code>N ≡ 0 [2]</code> ? Et <code>N ≡ 0 [n]</code> si <code>N</code> et <code>n</code> sont deux entiers ?</li>
+<li>Montrer que 58 ≡ 34 [8] sans faire de division.</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>1. Les restes.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Modulo 5</th>
+<th>12</th>
+<th>45</th>
+<th>87</th>
+<th>104</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reste</td>
+<td>2 (12 = 2×5 + 2)</td>
+<td>0</td>
+<td>2 (87 = 17×5 + 2)</td>
+<td>4 (104 = 20×5 + 4)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Modulo 8</th>
+<th>12</th>
+<th>204</th>
+<th>36</th>
+<th>48</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reste</td>
+<td>4 (12 = 8 + 4)</td>
+<td>4 (204 = 25×8 + 4)</td>
+<td>4 (36 = 4×8 + 4)</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>2. Les conditions.</strong></p>
+<ul>
+<li><code>N ≡ 0 [2]</code> si et seulement si <strong><code>N</code> est pair</strong>.</li>
+<li><code>N ≡ 0 [n]</code> si et seulement si <strong><code>N</code> est un multiple de <code>n</code></strong> (ou : <code>n</code> divise <code>N</code>).</li>
+</ul>
+<p><strong>3. Avec la différence.</strong> 58 − 34 = 24 = 8 × 3, qui est un multiple de 8. Donc <strong>58 ≡ 34 [8]</strong>. (Et en effet les deux ont pour reste 2 : 58 = 7 × 8 + 2, et 34 = 4 × 8 + 2.)</p>
+</div>
+<h2 id="exercice-4-la-forme-des-nombres">Exercice 4 : la forme des nombres<a class="headerlink" href="#exercice-4-la-forme-des-nombres" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : parties 2 et 4.</strong></p>
+<p>Si <code>n ≡ 3 [5]</code> :</p>
+<ol>
+<li>Donner la forme des nombres <code>n</code> possibles.</li>
+<li>À quoi sont congrus <code>2n + 4</code>, <code>n − 4</code> et <code>n² + 4</code> ? (On donnera des résultats entre 0 et 4.)</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>1.</strong> <code>n ≡ 3 [5]</code> signifie que <code>n</code> a pour reste 3 dans la division par 5 : <strong><code>n = 5k + 3</code></strong> avec <code>k</code> entier (3, 8, 13, 18, ...).</p>
+<p><strong>2.</strong> On <strong>remplace <code>n</code> par 3</strong> dans chaque expression (c'est permis grâce aux propriétés de la partie 4), puis on réduit modulo 5.</p>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Calcul avec <code>n ≡ 3</code></th>
+<th>Réponse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2n + 4</code></td>
+<td>2 × 3 + 4 = 10 ≡ 0</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td><code>n − 4</code></td>
+<td>3 − 4 = −1 ≡ 4</td>
+<td><strong>4</strong></td>
+</tr>
+<tr>
+<td><code>n² + 4</code></td>
+<td>3² + 4 = 13 ≡ 3</td>
+<td><strong>3</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Vérification avec <code>n = 8</code> : 2×8 + 4 = 20 ≡ 0 ✓ ; 8 − 4 = 4 ✓ ; 64 + 4 = 68 = 13×5 + 3 ≡ 3 ✓.</p>
+</div>
+<h2 id="exercice-5-une-difference-de-puissances">Exercice 5 : une différence de puissances<a class="headerlink" href="#exercice-5-une-difference-de-puissances" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 4 (propriétés), piège 3.</strong></p>
+<p>Montrer que 58²⁰⁰ − 34²⁰⁰ est un multiple de 8.</p>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>Idée :</strong> on montre que 58²⁰⁰ et 34²⁰⁰ sont <strong>congrus</strong> modulo 8 ; leur différence sera alors congrue à 0.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>58 = 7 × 8 + 2   donc  58 ≡ 2 [8]
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>34 = 4 × 8 + 2   donc  34 ≡ 2 [8]
+</code></pre></div>
+<p>58 et 34 sont congrus à <strong>2</strong> modulo 8. Par la propriété des puissances :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>58²⁰⁰ ≡ 2²⁰⁰ [8]     et     34²⁰⁰ ≡ 2²⁰⁰ [8]
+</code></pre></div>
+<p>Donc <code>58²⁰⁰ ≡ 34²⁰⁰ [8]</code>, c'est-à-dire :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>58²⁰⁰ − 34²⁰⁰ ≡ 0 [8]
+</code></pre></div>
+<p><strong>58²⁰⁰ − 34²⁰⁰ est un multiple de 8.</strong> ∎</p>
+<div class="admonition warning">
+<p class="admonition-title">L'erreur à ne pas faire</p>
+<p>Écrire <code>58²⁰⁰ − 34²⁰⁰ = (58 − 34)²⁰⁰ = 24²⁰⁰</code> est <strong>faux</strong>. Calculer seulement <code>58 − 34 = 24 ≡ 0 [8]</code> montre que <strong>58 ≡ 34 [8]</strong>, mais ce n'est pas encore la démonstration : il faut <strong>ensuite</strong> passer à la puissance 200 avec la propriété <code>a ≡ b ⟹ aᵏ ≡ bᵏ</code>.</p>
+</div>
+</div>
+<h2 id="exercice-6-un-produit-de-la-forme-nn2-5">Exercice 6 : un produit de la forme n(n² + 5)<a class="headerlink" href="#exercice-6-un-produit-de-la-forme-nn2-5" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 5 (tableau de congruence).</strong></p>
+<p>À l'aide d'un tableau, montrer que pour tout entier naturel <code>n</code>, <code>n(n² + 5)</code> est divisible par 6.</p>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p>On reprend la méthode de la partie 5 : tout entier <code>n</code> est congru à 0, 1, 2, 3, 4 ou 5 modulo 6.</p>
+<table>
+<thead>
+<tr>
+<th><code>n ≡ ... [6]</code></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n² ≡ ... [6]</code></td>
+<td>0</td>
+<td>1</td>
+<td>4</td>
+<td>3</td>
+<td>4</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>n² + 5 ≡ ... [6]</code></td>
+<td>5</td>
+<td>0</td>
+<td>3</td>
+<td>2</td>
+<td>3</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>n(n² + 5) ≡ ... [6]</code></td>
+<td><strong>0</strong></td>
+<td><strong>0</strong></td>
+<td><strong>0</strong></td>
+<td><strong>0</strong></td>
+<td><strong>0</strong></td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>La dernière ligne est entièrement nulle : <strong><code>n(n² + 5)</code> est divisible par 6 pour tout entier <code>n</code></strong>. ∎</p>
+</div>
+<h2 id="exercice-7-5n3-n-est-divisible-par-6">Exercice 7 : 5n³ + n est divisible par 6<a class="headerlink" href="#exercice-7-5n3-n-est-divisible-par-6" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 5 (tableau de congruence).</strong></p>
+<p>Montrer que pour tout entier naturel <code>n</code>, <code>5n³ + n</code> est divisible par 6.</p>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p>On fait un tableau modulo 6.</p>
+<table>
+<thead>
+<tr>
+<th><code>n ≡ ... [6]</code></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n³</code> (brut)</td>
+<td>0</td>
+<td>1</td>
+<td>8</td>
+<td>27</td>
+<td>64</td>
+<td>125</td>
+</tr>
+<tr>
+<td><code>n³ ≡ ... [6]</code></td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>5n³ ≡ ... [6]</code></td>
+<td>0</td>
+<td>5</td>
+<td>10 ≡ 4</td>
+<td>15 ≡ 3</td>
+<td>20 ≡ 2</td>
+<td>25 ≡ 1</td>
+</tr>
+<tr>
+<td><code>5n³ + n ≡ ... [6]</code></td>
+<td><strong>0</strong></td>
+<td><strong>6 ≡ 0</strong></td>
+<td><strong>4 + 2 = 6 ≡ 0</strong></td>
+<td><strong>3 + 3 = 6 ≡ 0</strong></td>
+<td><strong>2 + 4 = 6 ≡ 0</strong></td>
+<td><strong>1 + 5 = 6 ≡ 0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Dans chaque cas, le résultat est congru à 0 modulo 6. <strong><code>5n³ + n</code> est un multiple de 6.</strong> ∎</p>
+<div class="admonition tip">
+<p class="admonition-title">Remarque</p>
+<p>Le tableau montre que <code>n³ ≡ n [6]</code> pour tout <code>n</code>. On a donc <code>5n³ + n ≡ 5n + n = 6n ≡ 0 [6]</code>.</p>
+</div>
+</div>
+<h2 id="exercice-8-n6-1-et-le-modulo-7">Exercice 8 : n⁶ − 1 et le modulo 7<a class="headerlink" href="#exercice-8-n6-1-et-le-modulo-7" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : parties 4 et 5.</strong></p>
+<p>Montrer que si <code>n</code> n'est pas un multiple de 7, alors <code>n⁶ − 1</code> est un multiple de 7.</p>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p>Si <code>n</code> n'est pas un multiple de 7, alors <code>n ≡ 1, 2, 3, 4, 5 ou 6 [7]</code>. On calcule <code>n⁶</code> pour chacun, <strong>sans calculer de grosses puissances</strong>.</p>
+<table>
+<thead>
+<tr>
+<th><code>n ≡ ... [7]</code></th>
+<th>Calcul de <code>n⁶</code></th>
+<th><code>n⁶ ≡ ... [7]</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1⁶ = 1</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>2⁶ = 64 = 9 × 7 + 1</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>3² = 9 ≡ 2, donc 3⁶ = (3²)³ ≡ 2³ = 8 ≡ 1</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>4 = 2², donc 4⁶ = (2⁶)² ≡ 1² = 1</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>5 ≡ −2, donc 5⁶ ≡ (−2)⁶ = 64 ≡ 1</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>6 ≡ −1, donc 6⁶ ≡ (−1)⁶ = 1</td>
+<td><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Dans tous les cas, <code>n⁶ ≡ 1 [7]</code>, donc <code>n⁶ − 1 ≡ 0 [7]</code> : <strong><code>n⁶ − 1</code> est un multiple de 7</strong>. ∎</p>
+<div class="admonition note">
+<p class="admonition-title">Pour aller plus loin</p>
+<p>Ce résultat est un cas particulier du <strong>petit théorème de Fermat</strong> : si <code>p</code> est premier et ne divise pas <code>n</code>, alors <code>nᵖ⁻¹ ≡ 1 [p]</code>. Ici <code>p = 7</code>, donc <code>p − 1 = 6</code>. C'est une des bases du chiffrement RSA.</p>
+</div>
+</div>
+<h2 id="exercice-9-les-restes-de-grandes-puissances">Exercice 9 : les restes de grandes puissances<a class="headerlink" href="#exercice-9-les-restes-de-grandes-puissances" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 6 (réduire la base, utiliser −1, cycle).</strong></p>
+<ol>
+<li>Déterminer le reste de la division euclidienne par 11 de : 12¹⁵, 10⁷, 78¹⁵, 13¹².</li>
+<li>Quel est le reste de la division euclidienne de 57 383¹¹⁴ par 19 ?</li>
+<li>Quel est le reste de la division euclidienne de 91 234²⁰⁰² par 7 ?</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>1. Modulo 11.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Réduction de la base</th>
+<th>Calcul</th>
+<th>Reste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12¹⁵</td>
+<td>12 ≡ 1</td>
+<td>1¹⁵ = 1</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>10⁷</td>
+<td>10 ≡ −1</td>
+<td>(−1)⁷ = −1 ≡ 10</td>
+<td><strong>10</strong></td>
+</tr>
+<tr>
+<td>78¹⁵</td>
+<td>78 = 7 × 11 + 1, donc 78 ≡ 1</td>
+<td>1¹⁵ = 1</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>13¹²</td>
+<td>13 ≡ 2</td>
+<td>2¹² : on a 2¹⁰ = 1 024 = 93 × 11 + 1 ≡ 1, donc 2¹² ≡ 2² = 4</td>
+<td><strong>4</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>2. 57 383¹¹⁴ modulo 19.</strong> D'abord 57 383 = 19 × 3 020 + 3, donc 57 383 ≡ 3 [19]. Puis on cherche le cycle des puissances de 3 modulo 19 :</p>
+<table>
+<thead>
+<tr>
+<th><code>k</code></th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>3ᵏ mod 19</code></td>
+<td>3</td>
+<td>9</td>
+<td>8</td>
+<td>5</td>
+<td>15</td>
+<td>7</td>
+<td>2</td>
+<td>6</td>
+<td>18 ≡ −1</td>
+</tr>
+</tbody>
+</table>
+<p>On a 3⁹ ≡ −1 [19], donc 3¹⁸ ≡ 1 : le cycle a pour période 18. On décompose l'exposant : 114 = 18 × 6 + 6, donc 3¹¹⁴ = (3¹⁸)⁶ × 3⁶ ≡ 1 × 7 = <strong>7</strong>.</p>
+<p><strong>3. 91 234²⁰⁰² modulo 7.</strong> C'est l'exemple complet de la partie 6 : 91 234 ≡ 3 [7], le cycle de 3 modulo 7 est (3, 2, 6, 4, 5, 1) de période 6, et 2 002 = 6 × 333 + 4, donc le reste est celui de 3⁴, soit <strong>4</strong>.</p>
+</div>
+<h2 id="exercice-10-une-somme-avec-deux-puissances">Exercice 10 : une somme avec deux puissances<a class="headerlink" href="#exercice-10-une-somme-avec-deux-puissances" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 4 (propriétés) et partie 6 (puissances).</strong></p>
+<p>Montrer que pour tout entier naturel <code>n</code>, 3²ⁿ⁺¹ + 2ⁿ⁺² est divisible par 7. Montrer aussi que 4ⁿ − 1 est un multiple de 3 pour tout <code>n ≥ 1</code>.</p>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>1. 3²ⁿ⁺¹ + 2ⁿ⁺² modulo 7.</strong> On réécrit chaque terme avec des puissances de <code>n</code> :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>3²ⁿ⁺¹ = 3 × 3²ⁿ = 3 × 9ⁿ
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>2ⁿ⁺² = 4 × 2ⁿ
+</code></pre></div>
+<p>Or 9 ≡ 2 [7], donc 9ⁿ ≡ 2ⁿ [7]. On a alors :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>3 × 9ⁿ + 4 × 2ⁿ ≡ 3 × 2ⁿ + 4 × 2ⁿ = 7 × 2ⁿ ≡ 0 [7]
+</code></pre></div>
+<p><strong>3²ⁿ⁺¹ + 2ⁿ⁺² est divisible par 7.</strong> ∎</p>
+<p><strong>2. 4ⁿ − 1 modulo 3.</strong> On a 4 = 3 + 1, donc 4 ≡ 1 [3]. Donc 4ⁿ ≡ 1ⁿ = 1 [3], et <strong>4ⁿ − 1 ≡ 0 [3]</strong> : c'est un multiple de 3. ∎</p>
+</div>
+<h2 id="exercice-11-le-cycle-des-puissances-de-2-modulo-7-et-de-5-modulo-12">Exercice 11 : le cycle des puissances de 2 modulo 7 et de 5 modulo 12<a class="headerlink" href="#exercice-11-le-cycle-des-puissances-de-2-modulo-7-et-de-5-modulo-12" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 6 (cycle des puissances).</strong></p>
+<ol>
+<li>Déterminer le reste de 2, 2², 2³, 2⁴, 2⁵, 2⁶ dans la division euclidienne par 7.</li>
+<li>En déduire une formule générale donnant le reste de 2³ᵏ, 2³ᵏ⁺¹, 2³ᵏ⁺² dans la division par 7 (on aura donné le reste de 2ⁿ).</li>
+<li>En déduire le reste de 2⁵⁵ dans la division par 7.</li>
+<li>En s'inspirant de ce qui précède, donner le reste de 5ⁿ dans la division euclidienne par 12.</li>
+<li>En déduire le reste de 5⁷⁸⁹ dans la division euclidienne par 12.</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>1.</strong> 2 ≡ 2 ; 2² = 4 ≡ 4 ; 2³ = 8 ≡ 1 ; 2⁴ = 16 ≡ 2 ; 2⁵ = 32 ≡ 4 ; 2⁶ = 64 ≡ 1. Les restes sont : <strong>2, 4, 1, 2, 4, 1</strong>.</p>
+<p><strong>2.</strong> Le cycle est de longueur 3 : 2³ ≡ 1, donc 2³ᵏ = (2³)ᵏ ≡ 1ᵏ = 1 [7].</p>
+<table>
+<thead>
+<tr>
+<th>Exposant</th>
+<th>Reste dans la division par 7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>3k</code></td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td><code>3k + 1</code></td>
+<td>2³ᵏ × 2 ≡ 1 × 2 = <strong>2</strong></td>
+</tr>
+<tr>
+<td><code>3k + 2</code></td>
+<td>2³ᵏ × 2² ≡ 1 × 4 = <strong>4</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>3.</strong> 55 = 3 × 18 + 1, donc 2⁵⁵ = 2³ˣ¹⁸⁺¹. Le reste est <strong>2</strong>.</p>
+<p><strong>4. Puissances de 5 modulo 12.</strong> 5¹ = 5 ; 5² = 25 = 2 × 12 + 1 ≡ 1 ; 5³ ≡ 5² × 5 ≡ 5 ; 5⁴ ≡ 1 ; ...</p>
+<p>Le cycle est (5, 1), de période 2 :</p>
+<ul>
+<li>si <code>n</code> est <strong>impair</strong>, <code>5ⁿ ≡ 5 [12]</code></li>
+<li>si <code>n</code> est <strong>pair</strong>, <code>5ⁿ ≡ 1 [12]</code></li>
+</ul>
+<p><strong>5.</strong> 789 est <strong>impair</strong>, donc le reste de 5⁷⁸⁹ dans la division par 12 est <strong>5</strong>.</p>
+</div>
+<h2 id="exercice-12-resoudre-des-equations-avec-un-tableau">Exercice 12 : résoudre des équations avec un tableau<a class="headerlink" href="#exercice-12-resoudre-des-equations-avec-un-tableau" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 7 (résoudre avec un tableau).</strong></p>
+<p>Résoudre les équations suivantes :</p>
+<ol>
+<li>2x + 4 ≡ 6 [7]</li>
+<li>4t ≡ 2 [6]</li>
+<li>3x ≡ 7 [9]</li>
+<li>2y ≡ 6 [8]</li>
+<li>4t ≡ 2 [5]</li>
+<li>3x + 1 ≡ 4 [5]</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>1. 2x + 4 ≡ 6 [7]</strong></p>
+<table>
+<thead>
+<tr>
+<th><code>x ≡ ... [7]</code></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2x + 4 ≡ ... [7]</code></td>
+<td>4</td>
+<td><strong>6</strong></td>
+<td>1</td>
+<td>3</td>
+<td>5</td>
+<td>0</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Solutions : <strong><code>x = 7k + 1</code></strong>, avec <code>k</code> entier.</p>
+<p><strong>2. 4t ≡ 2 [6]</strong></p>
+<table>
+<thead>
+<tr>
+<th><code>t ≡ ... [6]</code></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>4t ≡ ... [6]</code></td>
+<td>0</td>
+<td>4</td>
+<td><strong>2</strong></td>
+<td>0</td>
+<td>4</td>
+<td><strong>2</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Solutions : <strong><code>t = 6k + 2</code></strong> ou <strong><code>t = 6k + 5</code></strong> (deux familles). On peut aussi écrire <code>t = 3k + 2</code>, car les deux familles se regroupent.</p>
+<p><strong>3. 3x ≡ 7 [9]</strong></p>
+<p>Voir la partie 7 : <code>3x</code> ne peut valoir que 0, 3 ou 6 modulo 9. <strong>Aucune solution</strong>.</p>
+<p><strong>4. 2y ≡ 6 [8]</strong></p>
+<table>
+<thead>
+<tr>
+<th><code>y ≡ ... [8]</code></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2y ≡ ... [8]</code></td>
+<td>0</td>
+<td>2</td>
+<td>4</td>
+<td><strong>6</strong></td>
+<td>0</td>
+<td>2</td>
+<td>4</td>
+<td><strong>6</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Solutions : <code>y = 8k + 3</code> ou <code>y = 8k + 7</code>, c'est-à-dire <strong><code>y = 4k + 3</code></strong>.</p>
+<p><strong>5. 4t ≡ 2 [5]</strong></p>
+<p>| <code>t ≡ ... [5]</code> | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| <code>4t ≡ ... [5]</code> | 0 | 4 | 3 | <strong>2</strong> | 1 |</p>
+<p>Solutions : <strong><code>t = 5k + 3</code></strong>. (Ici, 4 et 5 sont premiers entre eux : une seule solution modulo 5.)</p>
+<p><strong>6. 3x + 1 ≡ 4 [5]</strong></p>
+<p>| <code>x ≡ ... [5]</code> | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| <code>3x ≡ ... [5]</code> | 0 | 3 | 1 | 4 | 2 |
+| <code>3x + 1 ≡ ... [5]</code> | 1 | <strong>4</strong> | 2 | 0 | 3 |</p>
+<p>Solutions : <strong><code>x = 5k + 1</code></strong>. (Donner seulement <code>x = 1</code> serait un exemple, pas la résolution complète.)</p>
+<div class="admonition tip">
+<p class="admonition-title">Le lien avec le PGCD</p>
+<p>Dans les équations 1, 5 et 6, le coefficient de <code>x</code> et le modulo sont premiers entre eux : <strong>une seule solution</strong> modulo <code>n</code>. Dans 2 et 4, le PGCD vaut 2 : <strong>deux solutions</strong>. Dans 3, le PGCD vaut 3 et 3 ne divise pas 7 : <strong>aucune</strong> solution.</p>
+</div>
+</div>
+<h2 id="exercice-13-les-restes-de-50-et-100-et-lequation-avec-linverse">Exercice 13 : les restes de 50 et 100, et l'équation avec l'inverse<a class="headerlink" href="#exercice-13-les-restes-de-50-et-100-et-lequation-avec-linverse" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : parties 4 et 7.</strong></p>
+<ol>
+<li>Donner les restes de la division euclidienne par 7 de : 50, 50¹⁰⁰, 100, 100², et 50¹⁰⁰ + 100 + 100².</li>
+<li>
+<p>À l'aide du tableau ci-dessous, trouver le nombre <code>a</code> tel que <code>3a ≡ 1 [5]</code>.</p>
+<table>
+<thead>
+<tr>
+<th><code>a</code></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>3a ≡ ... [5]</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>En déduire la résolution de l'équation <code>3x − 2 ≡ 2 [5]</code>. De la même façon, résoudre l'équation <code>5x + 3 ≡ 4 [7]</code>.</p>
+</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>1. Modulo 7.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Réduction</th>
+<th>Reste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50</td>
+<td>50 = 7 × 7 + 1</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>50¹⁰⁰</td>
+<td>50 ≡ 1, donc 1¹⁰⁰ = 1</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>100</td>
+<td>100 = 14 × 7 + 2</td>
+<td><strong>2</strong></td>
+</tr>
+<tr>
+<td>100²</td>
+<td>2² = 4</td>
+<td><strong>4</strong></td>
+</tr>
+<tr>
+<td>50¹⁰⁰ + 100 + 100²</td>
+<td>1 + 2 + 4 = 7 ≡ 0</td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>La dernière somme est donc divisible par 7.</p>
+<p><strong>2. Le tableau.</strong></p>
+<table>
+<thead>
+<tr>
+<th><code>a</code></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>3a ≡ ... [5]</code></td>
+<td>0</td>
+<td>3</td>
+<td><strong>1</strong> (6 ≡ 1)</td>
+<td>4 (9 ≡ 4)</td>
+<td>2 (12 ≡ 2)</td>
+</tr>
+</tbody>
+</table>
+<p>Le nombre cherché est <strong>a = 2</strong> : 3 × 2 = 6 ≡ 1 [5]. C'est l'<strong>inverse de 3 modulo 5</strong>.</p>
+<p><strong>3. <code>3x − 2 ≡ 2 [5]</code>.</strong> On isole d'abord le terme en <code>x</code> en ajoutant 2 des deux côtés : <code>3x ≡ 4 [5]</code>. On multiplie ensuite par l'inverse 2 :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>2 × 3x ≡ 2 × 4 [5]
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>6x ≡ 8 [5]
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>x ≡ 3 [5]          (car 6 ≡ 1 et 8 ≡ 3)
+</code></pre></div>
+<p>Solutions : <strong><code>x = 5k + 3</code></strong>. Vérification avec <code>x = 3</code> : 3 × 3 − 2 = 7 ≡ 2 [5] ✓.</p>
+<p><strong><code>5x + 3 ≡ 4 [7]</code>.</strong> On retire 3 des deux côtés : <code>5x ≡ 1 [7]</code>. L'inverse de 5 modulo 7 est 3 (5 × 3 = 15 = 2 × 7 + 1 ≡ 1). On multiplie par 3 :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>3 × 5x ≡ 3 × 1 [7]
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>15x ≡ 3 [7]
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>x ≡ 3 [7]          (car 15 ≡ 1)
+</code></pre></div>
+<p>Solutions : <strong><code>x = 7k + 3</code></strong>. Vérification avec <code>x = 3</code> : 5 × 3 + 3 = 18 = 2 × 7 + 4 ≡ 4 ✓.</p>
+</div>
+<h2 id="exercice-14-conjecturer-puis-demontrer">Exercice 14 : conjecturer puis démontrer<a class="headerlink" href="#exercice-14-conjecturer-puis-demontrer" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : parties 5 et 6.</strong></p>
+<ol>
+<li>
+<p>À l'aide du tableau, examiner les valeurs de 2ⁿ modulo 7 pour <code>n</code> de 0 à 7 :</p>
+<table>
+<thead>
+<tr>
+<th><code>n</code></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2ⁿ</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>2ⁿ ≡ ... [7]</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>2ⁿ − 1 ≡ ... [7]</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>À quelle condition sur <code>n</code>, 2ⁿ − 1 est-il un multiple de 7 ? On fera une conjecture, puis on démontrera le résultat.</p>
+</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>1. Le tableau.</strong></p>
+<table>
+<thead>
+<tr>
+<th><code>n</code></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2ⁿ</code></td>
+<td>1</td>
+<td>2</td>
+<td>4</td>
+<td>8</td>
+<td>16</td>
+<td>32</td>
+<td>64</td>
+<td>128</td>
+</tr>
+<tr>
+<td><code>2ⁿ ≡ ... [7]</code></td>
+<td>1</td>
+<td>2</td>
+<td>4</td>
+<td>1</td>
+<td>2</td>
+<td>4</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>2ⁿ − 1 ≡ ... [7]</code></td>
+<td><strong>0</strong></td>
+<td>1</td>
+<td>3</td>
+<td><strong>0</strong></td>
+<td>1</td>
+<td>3</td>
+<td><strong>0</strong></td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>2. Conjecture.</strong> <code>2ⁿ − 1</code> est un multiple de 7 quand <code>n = 0, 3, 6, ...</code>, c'est-à-dire quand <strong><code>n</code> est un multiple de 3</strong>.</p>
+<p><strong>Démonstration.</strong> On distingue les trois cas possibles pour <code>n</code>, d'après la division par 3 (partie 6, exercice 11) :</p>
+<ul>
+<li>si <code>n = 3k</code> : <code>2ⁿ = 8ᵏ ≡ 1 [7]</code>, donc <code>2ⁿ − 1 ≡ 0</code> ✓</li>
+<li>si <code>n = 3k + 1</code> : <code>2ⁿ ≡ 2</code>, donc <code>2ⁿ − 1 ≡ 1</code>, pas multiple de 7</li>
+<li>si <code>n = 3k + 2</code> : <code>2ⁿ ≡ 4</code>, donc <code>2ⁿ − 1 ≡ 3</code>, pas multiple de 7</li>
+</ul>
+<p><strong><code>2ⁿ − 1</code> est un multiple de 7 si et seulement si <code>n</code> est un multiple de 3.</strong> ∎</p>
+</div>
+<h2 id="exercice-15-multiple-de-12-et-de-7-sans-calculatrice">Exercice 15 : multiple de 12 et de 7 sans calculatrice<a class="headerlink" href="#exercice-15-multiple-de-12-et-de-7-sans-calculatrice" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 4 (propriétés des congruences).</strong></p>
+<ol>
+<li>Sans utiliser la calculatrice, montrer que 15⁵ − 3⁵ est un multiple de 12.</li>
+<li>De même, montrer que 9⁹ − 2⁹ est un multiple de 7.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">À propos de l'énoncé</p>
+<p>Sur la photo, le second nombre est difficile à lire. J'ai pris 9⁹ − 2⁹, qui est bien un multiple de 7 (avec 9⁹ − 5⁹, ce serait <strong>faux</strong>). La méthode reste identique : on cherche deux nombres de même reste.</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>1.</strong> 15 − 3 = 12, donc <strong>15 ≡ 3 [12]</strong>. Par la propriété des puissances :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>15⁵ ≡ 3⁵ [12]      donc      15⁵ − 3⁵ ≡ 0 [12]
+</code></pre></div>
+<p><strong>15⁵ − 3⁵ est un multiple de 12.</strong> ∎</p>
+<p><strong>2.</strong> 9 − 2 = 7, donc <strong>9 ≡ 2 [7]</strong>. Alors :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>9⁹ ≡ 2⁹ [7]      donc      9⁹ − 2⁹ ≡ 0 [7]
+</code></pre></div>
+<p><strong>9⁹ − 2⁹ est un multiple de 7.</strong> ∎</p>
+<div class="admonition tip">
+<p class="admonition-title">Le réflexe</p>
+<p>Pour montrer que <code>aᵏ − bᵏ</code> est un multiple de <code>n</code>, on regarde d'abord si <strong><code>a − b</code> est un multiple de <code>n</code></strong> : alors <code>a ≡ b [n]</code>, donc <code>aᵏ ≡ bᵏ [n]</code>.</p>
+</div>
+</div>
+<hr />
+<h1 id="aide-memoire">Aide-mémoire<a class="headerlink" href="#aide-memoire" title="Permanent link">&para;</a></h1>
+<h2 id="les-methodes-en-un-coup-dil">Les méthodes en un coup d'œil<a class="headerlink" href="#les-methodes-en-un-coup-dil" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Je veux...</th>
+<th>Méthode</th>
+<th>Partie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trouver le plus petit représentant</td>
+<td><strong>Reste</strong> de la division euclidienne par <code>n</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td>Un nombre négatif</td>
+<td><strong>Ajouter <code>n</code></strong> jusqu'à tomber entre 0 et <code>n − 1</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td>Montrer que <code>a ≡ b [n]</code></td>
+<td>Montrer que <strong><code>n</code> divise <code>b − a</code></strong></td>
+<td>3</td>
+</tr>
+<tr>
+<td>Montrer qu'un nombre est un multiple de <code>n</code></td>
+<td>Montrer qu'il est <strong>congru à 0</strong> modulo <code>n</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>Calculer avec de gros nombres</td>
+<td>Les <strong>remplacer par leur reste</strong>, puis ajouter ou multiplier</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Démontrer une propriété « pour tout <code>n</code> »</td>
+<td><strong>Tableau</strong> avec tous les restes possibles de <code>n</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td>Reste d'une grande puissance</td>
+<td>Réduire la base, chercher <strong>−1</strong> ou le <strong>cycle</strong>, diviser l'exposant</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Résoudre une équation</td>
+<td><strong>Tableau</strong>, puis écrire <strong>toutes</strong> les solutions <code>x = n×k + r</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td>Aller plus vite</td>
+<td>Multiplier par l'<strong>inverse</strong> (si PGCD = 1)</td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<h2 id="les-proprietes-rappel">Les propriétés (rappel)<a class="headerlink" href="#les-proprietes-rappel" title="Permanent link">&para;</a></h2>
+<p>Si <code>a ≡ a' [n]</code> et <code>b ≡ b' [n]</code> alors :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>a + b ≡ a' + b' [n]
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>a − b ≡ a' − b' [n]
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>a × b ≡ a' × b' [n]
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>aᵏ    ≡ a'ᵏ    [n]
+</code></pre></div>
+<h2 id="erreurs-frequentes">Erreurs fréquentes<a class="headerlink" href="#erreurs-frequentes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Oublier le modulo</strong> : <code>21 ≡ 16</code> ne veut rien dire, il faut écrire <code>21 ≡ 16 [5]</code>.</li>
+<li><strong>Confondre <code>≡</code> et <code>=</code></strong> : deux nombres congrus ne sont pas égaux, ils ont seulement le même reste.</li>
+<li><strong>Diviser dans une congruence</strong> : interdit. On utilise un tableau ou un inverse.</li>
+<li><strong>Réduire l'exposant modulo <code>n</code></strong> : on peut réduire la base, jamais l'exposant. Pour l'exposant, on utilise le cycle.</li>
+<li><strong>Écrire <code>aᵏ − bᵏ = (a − b)ᵏ</code></strong> : c'est faux.</li>
+<li><strong>Se contenter d'un exemple</strong> pour une équation : il faut donner <strong>toutes</strong> les solutions, sous la forme <code>x = n×k + r</code>.</li>
+<li><strong>Oublier une colonne</strong> dans un tableau (il y en a <strong>autant que le modulo</strong>, de 0 à <code>n − 1</code>).</li>
+<li><strong>Oublier que plusieurs solutions</strong> (ou aucune) sont possibles quand le coefficient de <code>x</code> et le modulo ne sont pas premiers entre eux.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pied de page" >
+        
+          
+          <a href="../arithmetique/" class="md-footer__link md-footer__link--prev" aria-label="Précédent: Arithmetique">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Précédent
+              </span>
+              <div class="md-ellipsis">
+                Arithmetique
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../calcul-matriciel/" class="md-footer__link md-footer__link--next" aria-label="Suivant: Calcul matriciel">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Suivant
+              </span>
+              <div class="md-ellipsis">
+                Calcul matriciel
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/pdf.js"></script>
+      
+    
+  </body>
+</html>

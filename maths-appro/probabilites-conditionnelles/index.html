@@ -1,0 +1,3225 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../statistiques-ajustement/">
+      
+      
+        <link rel="next" href="../denombrement/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Probabilités conditionnelles - cours-sio-ldv</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/pdf.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#probabilites-conditionnelles-et-independance" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../.." title="cours-sio-ldv" class="md-header__button md-logo" aria-label="cours-sio-ldv" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            cours-sio-ldv
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Probabilités conditionnelles
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Passer en mode clair"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Passer en mode clair" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Passer en mode sombre"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Passer en mode sombre" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="cours-sio-ldv" class="md-nav__button md-logo" aria-label="cours-sio-ldv" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    cours-sio-ldv
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CEJM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CEJM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-imperfections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vue d'ensemble
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-concurrence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-marches/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Marchés
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-agents-economiques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents économiques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-vue-ensemble/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vue d'ensemble Th1 Q1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q2-clauses-du-contrat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clauses du contrat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q2-effets-et-inexecution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Effets et inexecution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q2-formation-du-contrat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formation du contrat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q2-validite-du-contrat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validite du contrat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-finalites-et-rse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finalites et RSE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-logiques-entrepreneuriale-manageriale/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logique entrepreneuriale manageriale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-methode-et-cas-decathlon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Méthode et cas décathlon
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-parties-prenantes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parties prenantes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-performance-indicateurs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance indicateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-schema-notionnel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Th1 Schéma notionnel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cybersécurité
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cybersécurité
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Humez
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Humez
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cybersecurite/humez/menaces-attaques-services-en-ligne/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Menace attaques services en ligne
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dassonville
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dassonville
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cybersecurite/dassonville/temp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Développement
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Développement
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Java
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-variables-saisie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variables & Saisie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-caracteres-chaines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caractères & Chaines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-conditions-booleens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conditions & Booléens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-boucles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boucles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-tableaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tableaux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-procedures-fonctions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Procédures fonctions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maths
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Maths
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths/systemes-numeration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Système Numération
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths/arithmetique/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arithmetique
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths/congruences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Congruences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths/calcul-matriciel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calcul matriciel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maths Approfondies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Maths Approfondies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistiques-une-variable/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistiques une variable
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistiques-deux-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistiques deux variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistiques-ajustement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistiques ajustement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Probabilités conditionnelles
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Probabilités conditionnelles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#plan-du-cours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plan du cours
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0-rappels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Rappels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-probabilites-conditionnelles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Probabilités conditionnelles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Probabilités conditionnelles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#le-probleme-de-depart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le problème de départ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Définition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-proprietes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les propriétés
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-les-arbres-ponderes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Les arbres pondérés
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Les arbres pondérés">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#les-trois-regles-de-larbre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les trois règles de l'arbre
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemple-complet-les-phobies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple complet : les phobies
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-evenements-independants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Événements indépendants
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Événements indépendants">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#definition_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Définition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comment-verifier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comment vérifier
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-les-probabilites-en-programmation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Les probabilités en programmation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../denombrement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dénombrement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Réseau
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Réseau
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/architecture-reseaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Réseau
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/adresse-ip-classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adresse IP classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/adresse-ip-cidr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adresse IP CIDR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/sous-reseaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sous-réseaux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/client-serveur-et-ports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client serveur et ports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/modeles-osi-tcp-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modèles OSI TCP IP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/tcp-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/protocole-ftp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocole FTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Système
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Système
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_1" id="__nav_8_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Humez
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Humez
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/humez/sql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cousien
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cousien
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/cousien/chemins-absolu-relatif/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chemins absolu et relatif
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/cousien/commandes-ms-dos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commandes MS-DOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/cousien/jokers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les jokers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/cousien/commandes-batch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commandes Batch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#plan-du-cours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plan du cours
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0-rappels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0. Rappels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-probabilites-conditionnelles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Probabilités conditionnelles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Probabilités conditionnelles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#le-probleme-de-depart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le problème de départ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Définition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-proprietes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les propriétés
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-les-arbres-ponderes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Les arbres pondérés
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Les arbres pondérés">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#les-trois-regles-de-larbre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les trois règles de l'arbre
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemple-complet-les-phobies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple complet : les phobies
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-evenements-independants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Événements indépendants
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Événements indépendants">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#definition_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Définition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comment-verifier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comment vérifier
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-les-probabilites-en-programmation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Les probabilités en programmation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Accueil
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../statistiques-une-variable/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Maths Approfondies
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="probabilites-conditionnelles-et-independance">Probabilités conditionnelles et indépendance<a class="headerlink" href="#probabilites-conditionnelles-et-independance" title="Permanent link">&para;</a></h1>
+<p>Une probabilité mesure <strong>les chances qu'un événement se produise</strong>. Mais souvent, on possède <strong>une information supplémentaire</strong> : « sachant que la personne joue au tennis, quelle est la probabilité qu'elle fasse aussi de la natation ? ». Cette information <strong>change</strong> la probabilité. C'est ce qu'on appelle une <strong>probabilité conditionnelle</strong>.</p>
+<p>En informatique, on s'en sert pour les filtres anti-spam (« sachant que le mail contient le mot <em>gratuit</em>, quelle est la probabilité que ce soit un spam ? »), les tests de fiabilité, les diagnostics de pannes, l'apprentissage automatique...</p>
+<div class="admonition tip">
+<p class="admonition-title">L'idée à retenir pour tout le chapitre</p>
+<p>Connaître une information <strong>réduit l'ensemble des possibilités</strong>. « Sachant B » veut dire : <strong>on se place uniquement dans le cas où B est réalisé</strong>, et on regarde la part de ce cas où A se réalise aussi. Pour tout organiser, on utilise un <strong>tableau</strong> ou un <strong>arbre pondéré</strong>.</p>
+</div>
+<h2 id="plan-du-cours">Plan du cours<a class="headerlink" href="#plan-du-cours" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Partie</th>
+<th>Contenu</th>
+<th>Exercices liés</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Rappels : probabilité, événement contraire, réunion, intersection</td>
+<td>Exercice 1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Probabilités conditionnelles</td>
+<td>Exercices 1, 2 et 3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Arbres pondérés</td>
+<td>Exercices 2 et 3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Événements indépendants</td>
+<td>Exercice 3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Les probabilités en programmation</td>
+<td>(dans le cours)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="0-rappels">0. Rappels<a class="headerlink" href="#0-rappels" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Notion</th>
+<th>Notation</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Probabilité d'un événement</td>
+<td><code>p(A)</code></td>
+<td>un nombre <strong>entre 0 et 1</strong></td>
+</tr>
+<tr>
+<td>Événement contraire</td>
+<td><code>Ā</code></td>
+<td>« A ne se réalise <strong>pas</strong> »</td>
+</tr>
+<tr>
+<td>Intersection</td>
+<td><code>A ∩ B</code></td>
+<td>« A <strong>et</strong> B se réalisent <strong>tous les deux</strong> »</td>
+</tr>
+<tr>
+<td>Réunion</td>
+<td><code>A ∪ B</code></td>
+<td>« A <strong>ou</strong> B (ou les deux) se réalise »</td>
+</tr>
+</tbody>
+</table>
+<p>Quand tous les cas sont <strong>équiprobables</strong> :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>p(A) = nombre de cas favorables à A / nombre de cas possibles
+</code></pre></div>
+<p>Formules à connaître :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>p(Ā) = 1 − p(A)
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>p(A ∪ B) = p(A) + p(B) − p(A ∩ B)
+</code></pre></div>
+<p>On <strong>retire</strong> <code>p(A ∩ B)</code> car les cas où A et B sont réalisés ensemble sont comptés <strong>deux fois</strong> si on additionne simplement.</p>
+<hr />
+<h2 id="1-probabilites-conditionnelles">1. Probabilités conditionnelles<a class="headerlink" href="#1-probabilites-conditionnelles" title="Permanent link">&para;</a></h2>
+<h3 id="le-probleme-de-depart">Le problème de départ<a class="headerlink" href="#le-probleme-de-depart" title="Permanent link">&para;</a></h3>
+<p>On choisit un élève au hasard dans une classe de 12 garçons et 18 filles. Parmi eux, 14 ont plus de 18 ans (6 garçons et 8 filles). On note :</p>
+<ul>
+<li><code>G</code> : « l'élève est un garçon »</li>
+<li><code>A</code> : « l'élève a plus de 18 ans »</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Garçon <code>G</code></th>
+<th>Fille <code>Ḡ</code></th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Plus de 18 ans</strong> <code>A</code></td>
+<td>6</td>
+<td>8</td>
+<td>14</td>
+</tr>
+<tr>
+<td><strong>Moins de 18 ans</strong> <code>Ā</code></td>
+<td>6</td>
+<td>10</td>
+<td>16</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td>12</td>
+<td>18</td>
+<td>30</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Question 1.</strong> Quelle est la probabilité de choisir <strong>un garçon de plus de 18 ans</strong> ? C'est <code>p(G ∩ A) = 6/30</code> (6 élèves sur 30).</p>
+<p><strong>Question 2.</strong> Sachant que l'élève choisi a <strong>plus de 18 ans</strong>, quelle est la probabilité que ce soit un garçon ? On ne regarde plus les 30 élèves, mais <strong>seulement les 14</strong> de plus de 18 ans. Parmi eux, 6 sont des garçons : <strong>6/14</strong>. On note cette probabilité <code>p_A(G)</code>.</p>
+<p>La <strong>condition</strong> « sachant que l'élève a plus de 18 ans » <strong>change l'ensemble de référence</strong> : on passe de 30 élèves à 14.</p>
+<h3 id="definition">Définition<a class="headerlink" href="#definition" title="Permanent link">&para;</a></h3>
+<p>La <strong>probabilité de A sachant B</strong>, notée <code>p_B(A)</code>, est :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>p_B(A) = p(A ∩ B) / p(B)       (avec p(B) ≠ 0)
+</code></pre></div>
+<p>On divise par <code>p(B)</code> parce que l'<strong>univers</strong> de l'expérience n'est plus <code>Ω</code> (tous les cas possibles) mais <strong>B</strong>.</p>
+<p><strong>Vérification avec l'exemple :</strong> <code>p_A(G) = p(G ∩ A) / p(A) = (6/30) / (14/30) = 6/14</code> ✓.</p>
+<h3 id="les-proprietes">Les propriétés<a class="headerlink" href="#les-proprietes" title="Permanent link">&para;</a></h3>
+<div class="admonition tip">
+<p class="admonition-title">Propriétés</p>
+<ol>
+<li><code>0 ≤ p_B(A) ≤ 1</code> (c'est une probabilité).</li>
+<li><code>p_B(Ā) = 1 − p_B(A)</code> (le contraire, <strong>dans le même univers B</strong>).</li>
+<li><strong>Formule des probabilités composées</strong> : <code>p(A ∩ B) = p(B) × p_B(A)</code>, et aussi <code>p(A ∩ B) = p(A) × p_A(B)</code>.</li>
+</ol>
+</div>
+<p>La 3ᵉ propriété est simplement la définition « multipliée par <code>p(B)</code> ». C'est <strong>la formule la plus utile</strong> du chapitre : elle permet de calculer l'intersection de deux événements à partir d'une probabilité conditionnelle.</p>
+<div class="admonition warning">
+<p class="admonition-title">Ne pas confondre <code>p_A(B)</code> et <code>p_B(A)</code></p>
+<p>En général, <strong><code>p_A(B) ≠ p_B(A)</code></strong>. Exemple : la probabilité qu'une personne soit un garçon sachant qu'elle a plus de 18 ans (6/14) n'est pas la probabilité qu'elle ait plus de 18 ans sachant que c'est un garçon (6/12). <strong>L'événement après « sachant » est la condition (le dénominateur).</strong></p>
+</div>
+<p><strong>À toi de t'entraîner :</strong> exercices 1, 2 et 3.</p>
+<hr />
+<h2 id="2-les-arbres-ponderes">2. Les arbres pondérés<a class="headerlink" href="#2-les-arbres-ponderes" title="Permanent link">&para;</a></h2>
+<p>Un <strong>arbre pondéré</strong> est un schéma qui organise une expérience en <strong>plusieurs étapes</strong>. Chaque <strong>branche</strong> porte une <strong>probabilité</strong>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>                       p_A(B)        B      →  p(A ∩ B)
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>              A  ───────────────────
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>        p(A) /       p_A(B̄)         B̄      →  p(A ∩ B̄)
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>   ────────
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>        \            p_Ā(B)         B      →  p(Ā ∩ B)
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>   p(Ā)  \   Ā  ───────────────────
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>                       p_Ā(B̄)         B̄      →  p(Ā ∩ B̄)
+</code></pre></div>
+<h3 id="les-trois-regles-de-larbre">Les trois règles de l'arbre<a class="headerlink" href="#les-trois-regles-de-larbre" title="Permanent link">&para;</a></h3>
+<div class="admonition tip">
+<p class="admonition-title">Règles</p>
+<ol>
+<li><strong>La somme des probabilités des branches qui partent d'un même nœud vaut toujours 1.</strong></li>
+<li><strong>La probabilité d'une intersection</strong> (un chemin complet) est <strong>le produit des probabilités rencontrées sur le chemin</strong> : <code>p(A ∩ B) = p(A) × p_A(B)</code>.</li>
+<li><strong>Pour connaître <code>p(B)</code></strong>, on <strong>additionne les probabilités de tous les chemins</strong> qui mènent à B : <code>p(B) = p(A ∩ B) + p(Ā ∩ B)</code>. C'est la <strong>formule des probabilités totales</strong>.</li>
+</ol>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Pourquoi on multiplie et pourquoi on additionne ?</p>
+<ul>
+<li><strong>Le long d'un chemin</strong> (« A <strong>et ensuite</strong> B »), on <strong>multiplie</strong> : si 1/3 des personnes ont la phobie des araignées, et 1/4 de celles-ci ont aussi celle des serpents, alors 1/3 × 1/4 = 1/12 des personnes ont les deux.</li>
+<li><strong>Entre deux chemins différents</strong> (« B par le chemin 1 <strong>ou</strong> par le chemin 2 »), on <strong>additionne</strong>, car ce sont des cas qui s'excluent.</li>
+</ul>
+</div>
+<h3 id="exemple-complet-les-phobies">Exemple complet : les phobies<a class="headerlink" href="#exemple-complet-les-phobies" title="Permanent link">&para;</a></h3>
+<p>Une personne sur 3 a la phobie des araignées (<code>A</code>). Parmi celles-ci, une sur quatre a aussi la phobie des serpents (<code>S</code>). Sinon, une sur dix ne craint pas les serpents. On rencontre au hasard une personne de cette population.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>                  1/4          S      p(A ∩ S) = 1/3 × 1/4 = 1/12
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>         A  ───────────────
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>   1/3 /      3/4          S̄      p(A ∩ S̄) = 1/3 × 3/4 = 1/4
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>  ────
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>   2/3 \                 9/10        S      p(Ā ∩ S) = 2/3 × 9/10 = 3/5
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>         Ā  ───────────────
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>              1/10         S̄      p(Ā ∩ S̄) = 2/3 × 1/10 = 1/15
+</code></pre></div>
+<p>On peut en déduire :</p>
+<ul>
+<li><code>p(A ∩ S) = 1/3 × 1/4 = 1/12</code></li>
+<li><code>p(Ā ∩ S) = 2/3 × 9/10 = 3/5</code></li>
+<li><strong><code>p(S)</code></strong> = somme des chemins qui mènent à S : <code>1/12 + 3/5 = 5/60 + 36/60 = 41/60</code></li>
+<li><strong><code>p_S(A)</code></strong> (la probabilité d'avoir la phobie des araignées sachant qu'on a celle des serpents) : <code>p(A ∩ S) / p(S) = (1/12) / (41/60) = 5/41 ≈ 0,12</code></li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Cette dernière ligne est importante : elle « remonte » l'arbre</p>
+<p>L'arbre est construit « dans le sens du temps » (A d'abord, puis S). Pour répondre à <code>p_S(A)</code> (le sens inverse), on utilise la <strong>définition</strong> : <code>p(A ∩ S)</code> divisé par <code>p(S)</code>. <code>p(S)</code> s'obtient avec la <strong>formule des probabilités totales</strong>.</p>
+</div>
+<p><strong>À toi de t'entraîner :</strong> exercices 2 et 3.</p>
+<hr />
+<h2 id="3-evenements-independants">3. Événements indépendants<a class="headerlink" href="#3-evenements-independants" title="Permanent link">&para;</a></h2>
+<h3 id="definition_1">Définition<a class="headerlink" href="#definition_1" title="Permanent link">&para;</a></h3>
+<p>Deux événements <code>A</code> et <code>B</code> sont <strong>indépendants</strong> si le fait que l'un se réalise <strong>n'influence pas</strong> la probabilité de l'autre :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>p(A ∩ B) = p(A) × p(B)       ou encore       p_A(B) = p(B)
+</code></pre></div>
+<p>Cela signifie que la probabilité de <code>A</code> ne dépend pas du fait que <code>B</code> soit réalisé ou pas. <strong>Exemple :</strong> la couleur d'une voiture ne dépend pas de sa marque (si c'est vrai). Autre exemple : deux lancers successifs d'un dé sont indépendants.</p>
+<h3 id="comment-verifier">Comment vérifier<a class="headerlink" href="#comment-verifier" title="Permanent link">&para;</a></h3>
+<p>On calcule les deux membres de <code>p(A ∩ B) = p(A) × p(B)</code> et on compare.</p>
+<p><strong>Exemple (la classe de 30 élèves) :</strong> les événements <code>A</code> (plus de 18 ans) et <code>G</code> (garçon) sont-ils indépendants ?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>p(A) × p(G) = 14/30 × 12/30 = 168/900 = 14/75
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>p(A ∩ G)    = 6/30 = 1/5 = 15/75
+</code></pre></div>
+<p><code>14/75 ≠ 15/75</code> : les événements ne sont <strong>pas indépendants</strong>. Ils sont <strong>dépendants</strong>. Il y a plus de chances d'avoir un garçon de plus de 18 ans que ce qu'on aurait si les deux étaient indépendants.</p>
+<div class="admonition warning">
+<p class="admonition-title">Ne pas confondre « indépendants » et « incompatibles »</p>
+<ul>
+<li><strong>Incompatibles</strong> : <code>A ∩ B = ∅</code> (ils ne peuvent <strong>pas</strong> se produire en même temps).</li>
+<li><strong>Indépendants</strong> : <code>p(A ∩ B) = p(A) × p(B)</code>.</li>
+</ul>
+<p>Ce sont deux notions <strong>différentes</strong>. Deux événements incompatibles (de probabilités non nulles) sont même <strong>toujours dépendants</strong> : si l'un se réalise, l'autre ne peut pas.</p>
+</div>
+<hr />
+<h2 id="4-les-probabilites-en-programmation">4. Les probabilités en programmation<a class="headerlink" href="#4-les-probabilites-en-programmation" title="Permanent link">&para;</a></h2>
+<p>On peut <strong>simuler</strong> une expérience aléatoire et estimer les probabilités par la <strong>fréquence</strong> observée (loi des grands nombres).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">N</span> <span class="o">=</span> <span class="mi">100_000</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">nb_A</span> <span class="o">=</span> <span class="n">nb_S</span> <span class="o">=</span> <span class="n">nb_A_et_S</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span><span class="p">):</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    <span class="n">A</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="o">/</span><span class="mi">3</span>            <span class="c1"># phobie des araignées : p(A) = 1/3</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    <span class="k">if</span> <span class="n">A</span><span class="p">:</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>        <span class="n">S</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="o">/</span><span class="mi">4</span>        <span class="c1"># p_A(S) = 1/4</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>    <span class="k">else</span><span class="p">:</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>        <span class="n">S</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">9</span><span class="o">/</span><span class="mi">10</span>       <span class="c1"># p_Ā(S) = 9/10</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>    <span class="n">nb_A</span> <span class="o">+=</span> <span class="n">A</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>    <span class="n">nb_S</span> <span class="o">+=</span> <span class="n">S</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>    <span class="n">nb_A_et_S</span> <span class="o">+=</span> <span class="p">(</span><span class="n">A</span> <span class="ow">and</span> <span class="n">S</span><span class="p">)</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>
+<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"p(S)    ≈"</span><span class="p">,</span> <span class="n">nb_S</span> <span class="o">/</span> <span class="n">N</span><span class="p">)</span>             <span class="c1"># proche de 41/60 ≈ 0,683</span>
+<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="nb">print</span><span class="p">(</span><span class="s2">"p_S(A)  ≈"</span><span class="p">,</span> <span class="n">nb_A_et_S</span> <span class="o">/</span> <span class="n">nb_S</span><span class="p">)</span>     <span class="c1"># proche de 5/41 ≈ 0,122</span>
+</code></pre></div>
+<p>On retrouve les valeurs calculées avec l'arbre. La probabilité conditionnelle <code>p_S(A)</code> se calcule comme dans le cours : <strong>parmi les cas où S est réalisé, la part où A l'est aussi</strong>.</p>
+<hr />
+<h1 id="exercices">Exercices<a class="headerlink" href="#exercices" title="Permanent link">&para;</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Comment utiliser les exercices</p>
+<p>Chaque exercice indique le <strong>cours associé</strong>. Essaie d'abord seul, puis compare avec le corrigé.</p>
+</div>
+<h2 id="exercice-1-le-camp-de-vacances">Exercice 1 : le camp de vacances<a class="headerlink" href="#exercice-1-le-camp-de-vacances" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : parties 0 et 1 (tableau, intersection, réunion, probabilité conditionnelle).</strong></p>
+<p>Dans un camp de vacances hébergeant 80 personnes, on nous indique que 55 pratiquent la natation, 33 le tennis et 16 ne pratiquent aucun sport. On note :</p>
+<ul>
+<li><code>N</code> : « La personne pratique la natation » ; <code>N̄</code> : « La personne ne pratique pas la natation »</li>
+<li>
+<p><code>T</code> : « La personne pratique le tennis » ; <code>T̄</code> : « La personne ne pratique pas le tennis »</p>
+</li>
+<li>
+<p>Compléter le tableau ci-joint.</p>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>N</code></th>
+<th><code>N̄</code></th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>T̄</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Total</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Calculer les probabilités suivantes : <code>p(N)</code>, <code>p(T)</code>, <code>p(N ∩ T)</code>, <code>p(N ∪ T)</code>.</li>
+<li>Calculer la probabilité qu'une personne joue au tennis mais ne pratique pas la natation.</li>
+<li>Calculer la probabilité qu'une personne ne pratique pas la natation sachant qu'elle joue au tennis.</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>1. Le tableau.</strong> On commence par ce que l'on connaît : <code>N</code> = 55, <code>T</code> = 33, total = 80, et 16 personnes ne pratiquent aucun sport (case <code>N̄ ∩ T̄</code> = 16).</p>
+<ul>
+<li>Au moins un sport : 80 − 16 = 64 personnes, donc <code>|N ∪ T| = 64</code>.</li>
+<li>Personnes qui font <strong>les deux</strong> : 55 + 33 − 64 = <strong>24</strong> (on a compté deux fois ces 24 personnes en additionnant 55 et 33).</li>
+<li>Natation seulement : 55 − 24 = 31. Tennis seulement : 33 − 24 = 9.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>N</code></th>
+<th><code>N̄</code></th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T</code></td>
+<td>24</td>
+<td>9</td>
+<td>33</td>
+</tr>
+<tr>
+<td><code>T̄</code></td>
+<td>31</td>
+<td>16</td>
+<td>47</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td>55</td>
+<td>25</td>
+<td>80</td>
+</tr>
+</tbody>
+</table>
+<p>Vérification : 24 + 9 + 31 + 16 = 80 ✓.</p>
+<p><strong>2. Les probabilités</strong> (cas favorables ÷ 80) :</p>
+<ul>
+<li><code>p(N) = 55/80 = 11/16 ≈ 0,6875</code></li>
+<li><code>p(T) = 33/80 = 0,4125</code></li>
+<li><code>p(N ∩ T) = 24/80 = 0,3</code></li>
+<li><code>p(N ∪ T) = 64/80 = 0,8</code></li>
+</ul>
+<p>(On vérifie la formule : <code>p(N ∪ T) = p(N) + p(T) − p(N ∩ T) = 0,6875 + 0,4125 − 0,3 = 0,8</code> ✓.)</p>
+<p><strong>3. Tennis mais pas natation</strong> : c'est <code>T ∩ N̄</code>, donc <code>9/80 = 0,1125</code>.</p>
+<p><strong>4. Pas de natation sachant tennis</strong> : on se place <strong>parmi les 33 joueurs de tennis</strong>. Parmi eux, 9 ne font pas de natation.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>p_T(N̄) = p(T ∩ N̄) / p(T) = (9/80) / (33/80) = 9/33 = 3/11 ≈ 0,27
+</code></pre></div>
+</div>
+<h2 id="exercice-2-leau-magnesienne">Exercice 2 : l'eau magnésienne<a class="headerlink" href="#exercice-2-leau-magnesienne" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : parties 1 et 2 (probabilités conditionnelles, arbre pondéré, probabilités totales, probabilité inversée).</strong></p>
+<p>Une eau minérale est dite « magnésienne » lorsqu'elle contient plus de 50 mg de magnésium par litre. Une usine produit de l'eau minérale qu'elle vend en bouteilles de 1 litre. L'eau provient de deux sources, notées « source A » et « source B ». La « source A » fournit 70 % de la production totale des bouteilles d'eau et la « source B » le reste de cette production. Les contrôles de qualité ont montré que 20 % des bouteilles produites par la « source A » et 10 % des bouteilles produites par la « source B » ont un taux de magnésium qui dépasse 50 mg par litre.</p>
+<p>On prélève au hasard une bouteille d'eau parmi la production totale de la journée. Toutes les bouteilles d'eau ont la même probabilité d'être prélevées. On définit les événements suivants :</p>
+<ul>
+<li><code>A</code> : « la bouteille d'eau provient de la source A »</li>
+<li><code>B</code> : « la bouteille d'eau provient de la source B »</li>
+<li>
+<p><code>M</code> : « l'eau contenue dans la bouteille est magnésienne »</p>
+</li>
+<li>
+<p>Déduire des informations de l'énoncé les probabilités suivantes : a) <code>p(A)</code>, <code>p(B)</code> ; b) la probabilité de M sachant A notée <code>p_A(M)</code> et la probabilité de M sachant B notée <code>p_B(M)</code>.</p>
+</li>
+<li>Construire un arbre pondéré décrivant la situation.</li>
+<li>a) Calculer la probabilité <code>p(A ∩ M)</code> que la bouteille d'eau provienne de la « source A » et que son eau soit magnésienne. b) Calculer <code>p(B ∩ M)</code>.</li>
+<li>Montrer que <code>p(M) = 0,17</code>.</li>
+<li>Calculer la probabilité que l'eau contenue dans une bouteille provienne de la « source A » sachant qu'elle est magnésienne. On arrondira le résultat au centième.</li>
+</ul>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>1. a)</strong> La source A fournit 70 % de la production : <strong><code>p(A) = 0,7</code></strong>. La source B fournit « le reste » : <strong><code>p(B) = 1 − 0,7 = 0,3</code></strong>.</p>
+<p><strong>b)</strong> « 20 % des bouteilles produites par la source A sont magnésiennes » est une information <strong>sachant A</strong> : <strong><code>p_A(M) = 0,2</code></strong>. De même <strong><code>p_B(M) = 0,1</code></strong>.</p>
+<p><strong>2. L'arbre pondéré.</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>                   0,2         M      p(A ∩ M) = 0,7 × 0,2 = 0,14
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>          A ───────────────
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    0,7 /          0,8         M̄      p(A ∩ M̄) = 0,7 × 0,8 = 0,56
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>────────
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    0,3 \          0,1         M      p(B ∩ M) = 0,3 × 0,1 = 0,03
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>          B ───────────────
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>                   0,9         M̄      p(B ∩ M̄) = 0,3 × 0,9 = 0,27
+</code></pre></div>
+<p>Les branches qui partent d'un même nœud ont une somme égale à 1 (0,7 + 0,3 = 1 ; 0,2 + 0,8 = 1 ; 0,1 + 0,9 = 1).</p>
+<p><strong>3. a)</strong> <code>p(A ∩ M) = p(A) × p_A(M) = 0,7 × 0,2 =</code> <strong>0,14</strong>.</p>
+<p><strong>b)</strong> <code>p(B ∩ M) = p(B) × p_B(M) = 0,3 × 0,1 =</code> <strong>0,03</strong>.</p>
+<p><strong>4.</strong> <code>M</code> peut se réaliser par <strong>deux chemins</strong> : en venant de A <strong>ou</strong> en venant de B. On additionne (formule des probabilités totales) :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>p(M) = p(A ∩ M) + p(B ∩ M) = 0,14 + 0,03 = 0,17
+</code></pre></div>
+<p><strong>5.</strong> On cherche <code>p_M(A)</code> : « sachant que l'eau est magnésienne, quelle est la probabilité qu'elle vienne de A ? »</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>p_M(A) = p(A ∩ M) / p(M) = 0,14 / 0,17 = 14/17 ≈ 0,82
+</code></pre></div>
+<p>Environ <strong>82 %</strong> des bouteilles magnésiennes viennent de la source A. (Ce n'est pas <code>p_A(M) = 0,2</code> : on a <strong>inversé</strong> la condition.)</p>
+</div>
+<h2 id="exercice-3-les-achats-avec-carte-de-fidelite">Exercice 3 : les achats avec carte de fidélité<a class="headerlink" href="#exercice-3-les-achats-avec-carte-de-fidelite" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : parties 1, 2 et 3 (arbre, intersection, probabilités totales, indépendance).</strong></p>
+<p>Le service comptable d'un magasin réalise une étude sur le fichier des clients qui ont fait des achats le premier samedi du mois de novembre 2006. Il constate que 15 % des clients ont effectué leurs achats avec une carte de fidélité. Parmi ceux-ci, 80 % ont réalisé des achats d'un montant total supérieur à 50 €. Parmi les clients qui n'ont pas effectué leurs achats avec une carte de fidélité, 60 % ont réalisé des achats d'un montant total supérieur à 50 €. On choisit au hasard une fiche de ce fichier. On admet que toutes les fiches ont la même probabilité d'être choisies. On considère les événements suivants :</p>
+<ul>
+<li><code>F</code> : « la fiche choisie indique que le client a effectué ses achats avec une carte de fidélité »</li>
+<li><code>S</code> : « la fiche choisie indique que le client a réalisé des achats d'un montant total supérieur à 50 € »</li>
+</ul>
+<p>Pour répondre aux questions suivantes, on pourra construire un arbre.</p>
+<ol>
+<li>a) Donner la probabilité <code>p(F)</code> de l'événement F. b) Donner <code>p_F(S)</code>, la probabilité, sachant F, de l'événement S.</li>
+<li>Décrire par une phrase l'événement <code>F ∩ S</code>. Calculer la probabilité <code>p(F ∩ S)</code>.</li>
+<li>Montrer que la probabilité de l'événement S est égale à 0,63.</li>
+<li>Les événements F et S sont-ils indépendants ? Justifier la réponse.</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>L'arbre.</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>                   0,8          S      p(F ∩ S) = 0,15 × 0,8 = 0,12
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>          F ───────────────
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>   0,15 /          0,2          S̄      p(F ∩ S̄) = 0,15 × 0,2 = 0,03
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>─────────
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>   0,85 \          0,6          S      p(F̄ ∩ S) = 0,85 × 0,6 = 0,51
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>          F̄ ───────────────
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>                   0,4          S̄      p(F̄ ∩ S̄) = 0,85 × 0,4 = 0,34
+</code></pre></div>
+<p><strong>1. a)</strong> <code>p(F) = 0,15</code> (15 % des clients ont une carte de fidélité).</p>
+<p><strong>b)</strong> « Parmi ceux-ci (les clients avec carte), 80 % ont dépensé plus de 50 € » : <code>p_F(S) = 0,8</code>.</p>
+<p><strong>2.</strong> <code>F ∩ S</code> : « <strong>la fiche choisie est celle d'un client qui a payé avec sa carte de fidélité ET dont les achats dépassent 50 €</strong> ».</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>p(F ∩ S) = p(F) × p_F(S) = 0,15 × 0,8 = 0,12
+</code></pre></div>
+<p><strong>3.</strong> <code>S</code> se réalise par deux chemins (client avec carte, client sans carte) :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>p(S) = p(F ∩ S) + p(F̄ ∩ S) = 0,12 + 0,85 × 0,6 = 0,12 + 0,51 = 0,63
+</code></pre></div>
+<p><strong>4.</strong> On compare <code>p(F ∩ S)</code> et <code>p(F) × p(S)</code> :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>p(F) × p(S) = 0,15 × 0,63 = 0,0945
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>p(F ∩ S) = 0,12
+</code></pre></div>
+<p><code>0,0945 ≠ 0,12</code> : <strong>F et S ne sont pas indépendants</strong>. (On peut aussi remarquer que <code>p_F(S) = 0,8 ≠ p(S) = 0,63</code> : savoir que le client a une carte de fidélité <strong>augmente</strong> la probabilité qu'il dépense plus de 50 €.)</p>
+</div>
+<hr />
+<h1 id="aide-memoire">Aide-mémoire<a class="headerlink" href="#aide-memoire" title="Permanent link">&para;</a></h1>
+<h2 id="les-formules-en-un-coup-dil">Les formules en un coup d'œil<a class="headerlink" href="#les-formules-en-un-coup-dil" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Je veux...</th>
+<th>Formule</th>
+<th>Partie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Probabilité conditionnelle</td>
+<td><code>p_B(A) = p(A ∩ B) / p(B)</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>Intersection (produit)</td>
+<td><code>p(A ∩ B) = p(B) × p_B(A) = p(A) × p_A(B)</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>Contraire conditionnel</td>
+<td><code>p_B(Ā) = 1 − p_B(A)</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>Réunion</td>
+<td><code>p(A ∪ B) = p(A) + p(B) − p(A ∩ B)</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Probabilités totales</td>
+<td><code>p(B) = p(A ∩ B) + p(Ā ∩ B)</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td>Indépendance</td>
+<td><code>p(A ∩ B) = p(A) × p(B)</code> ou <code>p_A(B) = p(B)</code></td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<h2 id="lire-un-arbre">Lire un arbre<a class="headerlink" href="#lire-un-arbre" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Sur un chemin : on multiplie.</strong></li>
+<li><strong>Entre plusieurs chemins : on additionne.</strong></li>
+<li><strong>Autour d'un nœud : la somme vaut 1.</strong></li>
+</ul>
+<h2 id="erreurs-frequentes">Erreurs fréquentes<a class="headerlink" href="#erreurs-frequentes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Confondre <code>p_A(B)</code> et <code>p_B(A)</code></strong> : l'événement après « sachant » est la condition.</li>
+<li><strong>Additionner au lieu de multiplier</strong> le long d'un chemin de l'arbre.</li>
+<li><strong>Oublier un chemin</strong> en calculant <code>p(B)</code> avec les probabilités totales.</li>
+<li><strong>Écrire <code>p(A ∩ B) = p(A) × p(B)</code> sans avoir vérifié l'indépendance</strong>.</li>
+<li><strong>Confondre « indépendants » et « incompatibles »</strong>.</li>
+<li><strong>Oublier de retirer <code>p(A ∩ B)</code></strong> dans la probabilité d'une réunion.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pied de page" >
+        
+          
+          <a href="../statistiques-ajustement/" class="md-footer__link md-footer__link--prev" aria-label="Précédent: Statistiques ajustement">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Précédent
+              </span>
+              <div class="md-ellipsis">
+                Statistiques ajustement
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../denombrement/" class="md-footer__link md-footer__link--next" aria-label="Suivant: Dénombrement">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Suivant
+              </span>
+              <div class="md-ellipsis">
+                Dénombrement
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/pdf.js"></script>
+      
+    
+  </body>
+</html>

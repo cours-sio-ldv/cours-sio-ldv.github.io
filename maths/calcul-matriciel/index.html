@@ -1,0 +1,3747 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../congruences/">
+      
+      
+        <link rel="next" href="../../maths-appro/statistiques-une-variable/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Calcul matriciel - cours-sio-ldv</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/pdf.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#le-calcul-matriciel" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../.." title="cours-sio-ldv" class="md-header__button md-logo" aria-label="cours-sio-ldv" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            cours-sio-ldv
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Calcul matriciel
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Passer en mode clair"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Passer en mode clair" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Passer en mode sombre"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Passer en mode sombre" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="cours-sio-ldv" class="md-nav__button md-logo" aria-label="cours-sio-ldv" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    cours-sio-ldv
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CEJM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CEJM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-imperfections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vue d'ensemble
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-concurrence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-marches/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Marchés
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-agents-economiques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents économiques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-vue-ensemble/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vue d'ensemble Th1 Q1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q2-clauses-du-contrat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clauses du contrat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q2-effets-et-inexecution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Effets et inexecution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q2-formation-du-contrat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formation du contrat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q2-validite-du-contrat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validite du contrat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-finalites-et-rse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finalites et RSE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-logiques-entrepreneuriale-manageriale/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logique entrepreneuriale manageriale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-methode-et-cas-decathlon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Méthode et cas décathlon
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-parties-prenantes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parties prenantes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-performance-indicateurs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance indicateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-schema-notionnel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Th1 Schéma notionnel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cybersécurité
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cybersécurité
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Humez
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Humez
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cybersecurite/humez/menaces-attaques-services-en-ligne/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Menace attaques services en ligne
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dassonville
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dassonville
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cybersecurite/dassonville/temp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Développement
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Développement
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Java
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-variables-saisie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variables & Saisie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-caracteres-chaines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caractères & Chaines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-conditions-booleens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conditions & Booléens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-boucles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boucles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-tableaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tableaux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-procedures-fonctions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Procédures fonctions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maths
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Maths
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../systemes-numeration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Système Numération
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../arithmetique/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arithmetique
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../congruences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Congruences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calcul matriciel
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calcul matriciel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#plan-du-cours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plan du cours
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-definition-dune-matrice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Définition d'une matrice
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Définition d&#39;une matrice">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#un-exemple-pour-comprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Un exemple pour comprendre
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Définition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#matrice-carree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matrice carrée
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#egalite-de-deux-matrices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Égalité de deux matrices
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-les-matrices-particulieres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Les matrices particulières
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-somme-de-deux-matrices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Somme de deux matrices
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Somme de deux matrices">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#regle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Règle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-difference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La différence
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-produit-dune-matrice-par-un-reel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Produit d'une matrice par un réel
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Produit d&#39;une matrice par un réel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#regle_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Règle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-proprietes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les propriétés
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-produit-de-deux-matrices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Produit de deux matrices
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Produit de deux matrices">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quand-peut-on-multiplier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quand peut-on multiplier ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comment-calculer-un-coefficient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comment calculer un coefficient
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cas-frequent-une-matrice-multipliee-par-une-colonne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cas fréquent : une matrice multipliée par une colonne
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-proprietes-du-produit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les propriétés du produit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#le-piege-principal-ab-ba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le piège principal : AB ≠ BA
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-les-matrices-en-programmation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Les matrices en programmation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maths Approfondies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Maths Approfondies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths-appro/statistiques-une-variable/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistiques une variable
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths-appro/statistiques-deux-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistiques deux variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths-appro/statistiques-ajustement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistiques ajustement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths-appro/probabilites-conditionnelles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Probabilités conditionnelles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths-appro/denombrement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dénombrement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Réseau
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Réseau
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/architecture-reseaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Réseau
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/adresse-ip-classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adresse IP classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/adresse-ip-cidr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adresse IP CIDR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/sous-reseaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sous-réseaux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/client-serveur-et-ports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client serveur et ports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/modeles-osi-tcp-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modèles OSI TCP IP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/tcp-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/protocole-ftp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocole FTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Système
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Système
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_1" id="__nav_8_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Humez
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Humez
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/humez/sql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cousien
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cousien
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/cousien/chemins-absolu-relatif/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chemins absolu et relatif
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/cousien/commandes-ms-dos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commandes MS-DOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/cousien/jokers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les jokers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/cousien/commandes-batch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commandes Batch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#plan-du-cours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plan du cours
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-definition-dune-matrice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Définition d'une matrice
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Définition d&#39;une matrice">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#un-exemple-pour-comprendre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Un exemple pour comprendre
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Définition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#matrice-carree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Matrice carrée
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#egalite-de-deux-matrices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Égalité de deux matrices
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-les-matrices-particulieres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Les matrices particulières
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-somme-de-deux-matrices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Somme de deux matrices
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Somme de deux matrices">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#regle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Règle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#la-difference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La différence
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-produit-dune-matrice-par-un-reel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Produit d'une matrice par un réel
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Produit d&#39;une matrice par un réel">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#regle_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Règle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-proprietes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les propriétés
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-produit-de-deux-matrices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Produit de deux matrices
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Produit de deux matrices">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quand-peut-on-multiplier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quand peut-on multiplier ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comment-calculer-un-coefficient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comment calculer un coefficient
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cas-frequent-une-matrice-multipliee-par-une-colonne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cas fréquent : une matrice multipliée par une colonne
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-proprietes-du-produit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les propriétés du produit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#le-piege-principal-ab-ba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le piège principal : AB ≠ BA
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-les-matrices-en-programmation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Les matrices en programmation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Accueil
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../systemes-numeration/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Maths
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="le-calcul-matriciel">Le calcul matriciel<a class="headerlink" href="#le-calcul-matriciel" title="Permanent link">&para;</a></h1>
+<p>Une <strong>matrice</strong> est un <strong>tableau de nombres</strong>. Cela ressemble à une feuille de calcul Excel, mais avec des règles de calcul bien précises : on peut <strong>additionner</strong> deux tableaux, <strong>multiplier</strong> un tableau par un nombre, ou <strong>multiplier deux tableaux entre eux</strong>. Les matrices servent à modéliser des situations où beaucoup de données évoluent ensemble : stocks et prix, production d'ateliers, images (un pixel = un nombre dans un tableau), graphismes 3D, réseaux de neurones, statistiques...</p>
+<div class="admonition tip">
+<p class="admonition-title">L'idée à retenir pour tout le chapitre</p>
+<p>Une matrice est un tableau <strong>rangé en lignes et en colonnes</strong>, et <strong>tout le calcul repose sur ce rangement</strong> : pour additionner, on additionne <strong>case par case</strong> ; pour multiplier deux matrices, on combine <strong>les lignes de la première avec les colonnes de la seconde</strong>. Avant chaque calcul, pose-toi la question : <strong>« est-ce que les tailles sont compatibles ? »</strong></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Où en est-on dans le cours ?</p>
+<p>Ce chapitre s'arrête au <strong>produit de deux matrices</strong>. La suite du cours (matrice inverse, déterminant, résolution de systèmes) viendra ensuite.</p>
+</div>
+<h2 id="plan-du-cours">Plan du cours<a class="headerlink" href="#plan-du-cours" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Partie</th>
+<th>Contenu</th>
+<th>Exercices liés</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Définition : lignes, colonnes, coefficients</td>
+<td>Exercices 1 et 2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Les matrices particulières</td>
+<td>Exercice 2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Somme de deux matrices</td>
+<td>Exercice 3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Produit d'une matrice par un réel</td>
+<td>Exercice 3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Produit de deux matrices</td>
+<td>Exercices 4, 5 et 6</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Les matrices en programmation</td>
+<td>(dans le cours)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-definition-dune-matrice">1. Définition d'une matrice<a class="headerlink" href="#1-definition-dune-matrice" title="Permanent link">&para;</a></h2>
+<h3 id="un-exemple-pour-comprendre">Un exemple pour comprendre<a class="headerlink" href="#un-exemple-pour-comprendre" title="Permanent link">&para;</a></h3>
+<p>Trois ateliers <strong>A₁, A₂, A₃</strong> fabriquent deux produits <strong>P₁ et P₂</strong>. Sur une période donnée :</p>
+<ul>
+<li>A₁ produit 2 P₁ et 3 P₂</li>
+<li>A₂ produit 2 P₁ et 4 P₂</li>
+<li>A₃ produit 4 P₁ et 3 P₂</li>
+</ul>
+<p>On range ces informations dans un tableau : <strong>une ligne par produit</strong>, <strong>une colonne par atelier</strong>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>         A₁  A₂  A₃
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  P₁  (  2   2   4  )
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  P₂  (  3   4   3  )
+</code></pre></div>
+<p>On note cette matrice :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>M₁ = ( 2  2  4 )
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>     ( 3  4  3 )
+</code></pre></div>
+<p>C'est une matrice de <strong>2 lignes</strong> et <strong>3 colonnes</strong>.</p>
+<h3 id="definition">Définition<a class="headerlink" href="#definition" title="Permanent link">&para;</a></h3>
+<p>Soient <code>n</code> et <code>p</code> deux entiers non nuls. Une <strong>matrice</strong> <code>A</code> à <code>n</code> lignes et <code>p</code> colonnes est un tableau de nombres rangés sur <code>n</code> lignes et <code>p</code> colonnes. On la note <code>A = (aᵢⱼ)</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>        colonne 1  colonne 2  ...  colonne p
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>ligne 1 (  a₁₁       a₁₂      ...     a₁ₚ  )
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>ligne 2 (  a₂₁       a₂₂      ...     a₂ₚ  )
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>  ...   (  ...       ...      ...     ...  )
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>ligne n (  aₙ₁       aₙ₂      ...     aₙₚ  )
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Notation</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aᵢⱼ</code></td>
+<td>le <strong>coefficient</strong> situé à la <strong>ligne <code>i</code></strong> et à la <strong>colonne <code>j</code></strong></td>
+</tr>
+<tr>
+<td><code>n × p</code></td>
+<td>la <strong>dimension</strong> (ou « taille ») de la matrice : <code>n</code> lignes, <code>p</code> colonnes</td>
+</tr>
+<tr>
+<td><code>Mₙ,ₚ(ℝ)</code></td>
+<td>l'<strong>ensemble</strong> de toutes les matrices à <code>n</code> lignes et <code>p</code> colonnes dont les coefficients sont des réels</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Toujours dans l'ordre : ligne d'abord, colonne ensuite</p>
+<p>Dans <code>aᵢⱼ</code>, le <strong>premier</strong> indice est la <strong>ligne</strong>, le <strong>second</strong> est la <strong>colonne</strong>. Retiens « <strong>L</strong>igne puis <strong>C</strong>olonne ». Par exemple <code>a₂₃</code> est le nombre de la <strong>2ᵉ ligne</strong>, <strong>3ᵉ colonne</strong>. De même, une matrice <code>2 × 3</code> a 2 lignes et 3 colonnes (et <strong>pas</strong> l'inverse).</p>
+</div>
+<h3 id="exemple">Exemple<a class="headerlink" href="#exemple" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>A = ( 6  2  3 )
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    ( 7  1  8 )
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    ( 5  4  9 )
+</code></pre></div>
+<ul>
+<li><code>A</code> est une matrice de dimension <strong>3 × 3</strong> (3 lignes, 3 colonnes).</li>
+<li><code>a₁₁ = 6</code> (ligne 1, colonne 1)</li>
+<li><code>a₂₃ = 8</code> (ligne 2, colonne 3)</li>
+<li><code>a₃₂ = 4</code> (ligne 3, colonne 2)</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Astuce pour lire un coefficient</p>
+<p>Pour trouver <code>aᵢⱼ</code> : <strong>descends</strong> jusqu'à la ligne <code>i</code> avec le doigt, puis <strong>avance</strong> vers la droite jusqu'à la colonne <code>j</code>.</p>
+</div>
+<h3 id="matrice-carree">Matrice carrée<a class="headerlink" href="#matrice-carree" title="Permanent link">&para;</a></h3>
+<p>Une matrice qui a <strong>autant de lignes que de colonnes</strong> est dite <strong>carrée</strong>. On parle de matrice carrée <strong>d'ordre <code>n</code></strong> lorsqu'elle est de dimension <code>n × n</code>. La matrice <code>A</code> ci-dessus est une matrice carrée d'ordre 3. On note <code>Mₙ(ℝ)</code> l'ensemble des matrices carrées d'ordre <code>n</code>.</p>
+<h3 id="egalite-de-deux-matrices">Égalité de deux matrices<a class="headerlink" href="#egalite-de-deux-matrices" title="Permanent link">&para;</a></h3>
+<p>Deux matrices <code>A = (aᵢⱼ)</code> et <code>B = (bᵢⱼ)</code> sont <strong>égales</strong> lorsque :</p>
+<ol>
+<li>elles ont <strong>la même dimension</strong>, et</li>
+<li>leurs coefficients <strong>à la même place</strong> sont égaux : <code>aᵢⱼ = bᵢⱼ</code> pour tous <code>i</code> et <code>j</code>.</li>
+</ol>
+<p><strong>Exemple :</strong> pour quelles valeurs de <code>x</code> et <code>y</code> a-t-on l'égalité suivante ?</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>( 1  x )   ( 1  2 )
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>( 3  4 ) = ( y  4 )
+</code></pre></div>
+<p>Les deux matrices sont de dimension <code>2 × 2</code>. On compare les cases <strong>une à une</strong> :</p>
+<ul>
+<li>ligne 1, colonne 2 : <code>x = 2</code></li>
+<li>ligne 2, colonne 1 : <code>3 = y</code></li>
+</ul>
+<p>Les matrices sont égales <strong>si et seulement si <code>x = 2</code> et <code>y = 3</code></strong>. (Les autres cases, 1 et 4, sont déjà égales.)</p>
+<p><strong>À toi de t'entraîner :</strong> exercices 1 et 2.</p>
+<hr />
+<h2 id="2-les-matrices-particulieres">2. Les matrices particulières<a class="headerlink" href="#2-les-matrices-particulieres" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Nom</th>
+<th>Description</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Matrice nulle</strong></td>
+<td>Tous ses coefficients valent 0. On la note <code>0</code> (ou <code>0ₙ,ₚ</code>)</td>
+<td><code>( 0 0 0 ; 0 0 0 )</code></td>
+</tr>
+<tr>
+<td><strong>Matrice colonne</strong></td>
+<td>Une <strong>seule colonne</strong></td>
+<td><code>( 4 ; 7 ; 2 )</code></td>
+</tr>
+<tr>
+<td><strong>Matrice ligne</strong></td>
+<td>Une <strong>seule ligne</strong></td>
+<td><code>( 4  7  2 )</code></td>
+</tr>
+<tr>
+<td><strong>Matrice diagonale</strong></td>
+<td>Matrice <strong>carrée</strong> dont tous les coefficients <strong>en dehors de la diagonale</strong> sont nuls</td>
+<td>voir ci-dessous</td>
+</tr>
+<tr>
+<td><strong>Matrice identité</strong> <code>Iₙ</code></td>
+<td>Matrice carrée d'ordre <code>n</code> avec des <strong>1 sur la diagonale</strong> et des <strong>0 partout ailleurs</strong></td>
+<td>voir ci-dessous</td>
+</tr>
+</tbody>
+</table>
+<p>La <strong>diagonale</strong> (ou diagonale principale) est la ligne qui part du coin <strong>en haut à gauche</strong> et descend vers le coin <strong>en bas à droite</strong> : ce sont les coefficients <code>a₁₁, a₂₂, a₃₃, ...</code></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Matrice diagonale :          Matrices identité :
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>( 2   0   0 )                I₂ = ( 1  0 )        I₃ = ( 1  0  0 )
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>( 0  -1   0 )                     ( 0  1 )             ( 0  1  0 )
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>( 0   0   5 )                                          ( 0  0  1 )
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">À quoi sert la matrice identité ?</p>
+<p>Elle joue le <strong>même rôle que le nombre 1</strong> pour la multiplication : multiplier une matrice par <code>Iₙ</code> ne la change pas (voir la partie 5). De même, la matrice nulle joue le rôle du nombre 0.</p>
+</div>
+<hr />
+<h2 id="3-somme-de-deux-matrices">3. Somme de deux matrices<a class="headerlink" href="#3-somme-de-deux-matrices" title="Permanent link">&para;</a></h2>
+<h3 id="regle">Règle<a class="headerlink" href="#regle" title="Permanent link">&para;</a></h3>
+<p>On ne peut additionner que <strong>deux matrices de même dimension</strong>. La somme <code>A + B</code> est la matrice dont chaque coefficient est la <strong>somme des deux coefficients situés à la même place</strong> :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>A + B = (aᵢⱼ + bᵢⱼ)
+</code></pre></div>
+<p><strong>Exemple :</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>( 1   4   0 )   ( 0  -1   3 )   ( 1+0    4+(-1)    0+3  )   ( 1  3  3 )
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>(-2   0  10 ) + ( 4   5  -2 ) = (-2+4    0+5      10+(-2))  = ( 2  5  8 )
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Dimensions différentes : addition impossible</p>
+<p>On ne peut <strong>pas</strong> additionner une matrice <code>2 × 3</code> et une matrice <code>3 × 2</code> (il n'y a pas de « case à la même place »). Ce n'est pas un calcul qui donne zéro : il <strong>n'existe pas</strong>.</p>
+</div>
+<h3 id="la-difference">La différence<a class="headerlink" href="#la-difference" title="Permanent link">&para;</a></h3>
+<p>On soustrait de la même façon, case par case : <code>A − B = (aᵢⱼ − bᵢⱼ)</code>.</p>
+<p><strong>À toi de t'entraîner :</strong> exercice 3.</p>
+<hr />
+<h2 id="4-produit-dune-matrice-par-un-reel">4. Produit d'une matrice par un réel<a class="headerlink" href="#4-produit-dune-matrice-par-un-reel" title="Permanent link">&para;</a></h2>
+<h3 id="regle_1">Règle<a class="headerlink" href="#regle_1" title="Permanent link">&para;</a></h3>
+<p>Soit une matrice <code>A = (aᵢⱼ)</code> et un réel <code>k</code>. La matrice <code>kA</code> s'obtient en <strong>multipliant chaque coefficient de <code>A</code> par <code>k</code></strong> :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>kA = (k × aᵢⱼ)
+</code></pre></div>
+<p><strong>Exemple dans la vie réelle.</strong> On reprend la matrice de production <code>M₁</code> de la partie 1. Si les ateliers gardent le même rythme pendant <strong>3 périodes</strong>, la production totale est :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>3 × M₁ = 3 × ( 2  2  4 )   ( 6   6  12 )
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>             ( 3  4  3 ) = ( 9  12   9 )
+</code></pre></div>
+<p>Chaque nombre est multiplié par 3 : l'atelier A₃ produit 12 P₁ sur 3 périodes (4 × 3).</p>
+<h3 id="les-proprietes">Les propriétés<a class="headerlink" href="#les-proprietes" title="Permanent link">&para;</a></h3>
+<p>Soient <code>A</code>, <code>B</code>, <code>C</code> des matrices de même dimension, et <code>λ</code>, <code>γ</code> des réels.</p>
+<div class="admonition tip">
+<p class="admonition-title">Propriétés</p>
+<ul>
+<li>L'addition est <strong>commutative</strong> : <code>A + B = B + A</code></li>
+<li>L'addition est <strong>associative</strong> : <code>(A + B) + C = A + (B + C)</code></li>
+<li>La multiplication par un réel est <strong>distributive</strong> sur les réels : <code>(λ + γ)A = λA + γA</code></li>
+<li>La multiplication par un réel est <strong>distributive</strong> sur les matrices : <code>λ(A + B) = λA + λB</code></li>
+</ul>
+</div>
+<p><strong>En gros :</strong> pour la somme et la multiplication par un réel, <strong>les matrices se comportent comme les nombres</strong>. On peut développer et réduire comme d'habitude.</p>
+<p><strong>Exemple :</strong> 4A − 2B se calcule en deux temps : on calcule <code>4A</code>, puis <code>2B</code>, puis on soustrait case par case.</p>
+<p><strong>À toi de t'entraîner :</strong> exercice 3, questions 2 et 4.</p>
+<hr />
+<h2 id="5-produit-de-deux-matrices">5. Produit de deux matrices<a class="headerlink" href="#5-produit-de-deux-matrices" title="Permanent link">&para;</a></h2>
+<p>C'est <strong>la partie la plus importante</strong> du chapitre. Ici, on <strong>ne multiplie pas case par case</strong> !</p>
+<h3 id="quand-peut-on-multiplier">Quand peut-on multiplier ?<a class="headerlink" href="#quand-peut-on-multiplier" title="Permanent link">&para;</a></h3>
+<div class="admonition tip">
+<p class="admonition-title">Condition de compatibilité</p>
+<p>On peut calculer <code>A × B</code> <strong>seulement si le nombre de colonnes de <code>A</code> est égal au nombre de lignes de <code>B</code>.</strong></p>
+<p>Si <code>A</code> est de dimension <strong>n × p</strong> et <code>B</code> de dimension <strong>p × q</strong>, alors <code>A × B</code> existe et est de dimension <strong>n × q</strong>.</p>
+</div>
+<p>On écrit les dimensions côte à côte pour vérifier :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>   A       ×      B       =     AB
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>(n × p)       (p × q)        (n × q)
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>     └──égaux──┘
+</code></pre></div>
+<p>Les deux nombres du <strong>milieu</strong> doivent être <strong>égaux</strong> (c'est <code>p</code>), et le résultat a les dimensions des deux nombres <strong>extérieurs</strong> (<code>n × q</code>).</p>
+<table>
+<thead>
+<tr>
+<th><code>A</code></th>
+<th><code>B</code></th>
+<th><code>A × B</code> ?</th>
+<th>Dimension du résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 × 3</td>
+<td>3 × 2</td>
+<td><strong>possible</strong></td>
+<td>2 × 2</td>
+</tr>
+<tr>
+<td>3 × 3</td>
+<td>3 × 1</td>
+<td><strong>possible</strong></td>
+<td>3 × 1</td>
+</tr>
+<tr>
+<td>2 × 3</td>
+<td>2 × 3</td>
+<td><strong>impossible</strong> (3 ≠ 2)</td>
+<td>n'existe pas</td>
+</tr>
+</tbody>
+</table>
+<h3 id="comment-calculer-un-coefficient">Comment calculer un coefficient<a class="headerlink" href="#comment-calculer-un-coefficient" title="Permanent link">&para;</a></h3>
+<p>Le coefficient situé à la <strong>ligne <code>i</code>, colonne <code>j</code></strong> du produit <code>AB</code> est obtenu avec <strong>la ligne <code>i</code> de <code>A</code></strong> et <strong>la colonne <code>j</code> de <code>B</code></strong> : on multiplie les coefficients <strong>deux à deux</strong> dans l'ordre, puis on <strong>additionne</strong>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>cᵢⱼ = aᵢ₁ × b₁ⱼ + aᵢ₂ × b₂ⱼ + ... + aᵢₚ × bₚⱼ
+</code></pre></div>
+<p><strong>Exemple pas à pas :</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>A = ( 2  2  4 )         B = ( 1  2 )
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    ( 3  4  3 )             ( 2  3 )
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>                            ( 1  2 )
+</code></pre></div>
+<p><code>A</code> est de dimension 2 × 3 et <code>B</code> de dimension 3 × 2 : le produit existe et sera de dimension <strong>2 × 2</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Coefficient</th>
+<th>Ligne de <code>A</code></th>
+<th>Colonne de <code>B</code></th>
+<th>Calcul</th>
+<th>Résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>c₁₁</code></td>
+<td>ligne 1 : (2 2 4)</td>
+<td>colonne 1 : (1 2 1)</td>
+<td>2×1 + 2×2 + 4×1</td>
+<td><strong>10</strong></td>
+</tr>
+<tr>
+<td><code>c₁₂</code></td>
+<td>ligne 1 : (2 2 4)</td>
+<td>colonne 2 : (2 3 2)</td>
+<td>2×2 + 2×3 + 4×2</td>
+<td><strong>18</strong></td>
+</tr>
+<tr>
+<td><code>c₂₁</code></td>
+<td>ligne 2 : (3 4 3)</td>
+<td>colonne 1 : (1 2 1)</td>
+<td>3×1 + 4×2 + 3×1</td>
+<td><strong>14</strong></td>
+</tr>
+<tr>
+<td><code>c₂₂</code></td>
+<td>ligne 2 : (3 4 3)</td>
+<td>colonne 2 : (2 3 2)</td>
+<td>3×2 + 4×3 + 3×2</td>
+<td><strong>24</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>A × B = ( 10  18 )
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>        ( 14  24 )
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">L'astuce pour ne pas se tromper : la disposition en croix</p>
+<p>On écrit <code>B</code> <strong>au-dessus et à droite</strong> de <code>A</code>, et le résultat se place <strong>à l'intersection</strong>. Chaque case du résultat se calcule avec <strong>la ligne à sa gauche</strong> et <strong>la colonne au-dessus</strong>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>                  B
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>               ( 1  2 )
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>               ( 2  3 )
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>               ( 1  2 )
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>        A
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>( 2  2  4 )   ( 10  18 )     ← ligne 1 de A  × colonnes de B
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>( 3  4  3 )   ( 14  24 )     ← ligne 2 de A  × colonnes de B
+</code></pre></div>
+</div>
+<h3 id="cas-frequent-une-matrice-multipliee-par-une-colonne">Cas fréquent : une matrice multipliée par une colonne<a class="headerlink" href="#cas-frequent-une-matrice-multipliee-par-une-colonne" title="Permanent link">&para;</a></h3>
+<p>Si <code>B</code> est une <strong>matrice colonne</strong>, le résultat est aussi une <strong>matrice colonne</strong>. Chaque ligne de <code>A</code> donne <strong>un seul nombre</strong>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>( 1  2 ) × ( 5 ) = ( 1×5 + 2×6 ) = ( 17 )
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>( 3  4 )   ( 6 )   ( 3×5 + 4×6 )   ( 39 )
+</code></pre></div>
+<p>C'est ce qui sert à calculer des <strong>totaux</strong> (un stock × un prix, par exemple : voir l'exercice 6).</p>
+<h3 id="les-proprietes-du-produit">Les propriétés du produit<a class="headerlink" href="#les-proprietes-du-produit" title="Permanent link">&para;</a></h3>
+<p>Soient <code>A ∈ Mₙ,ₚ(ℝ)</code>, <code>B ∈ Mₚ,q(ℝ)</code> et <code>C ∈ M_q,r(ℝ)</code> (tailles compatibles) :</p>
+<div class="admonition tip">
+<p class="admonition-title">Propriétés</p>
+<ul>
+<li>Le produit est <strong>associatif</strong> : <code>(AB)C = A(BC)</code></li>
+<li>Le produit est <strong>distributif</strong> sur l'addition : <code>A(B + C) = AB + AC</code> et <code>(A + B)C = AC + BC</code></li>
+<li>Si <code>A</code> est <strong>carrée d'ordre <code>n</code></strong>, alors <code>A × Iₙ = Iₙ × A = A</code>, et <code>A × 0ₙ = 0ₙ × A = 0ₙ</code></li>
+</ul>
+</div>
+<h3 id="le-piege-principal-ab-ba">Le piège principal : AB ≠ BA<a class="headerlink" href="#le-piege-principal-ab-ba" title="Permanent link">&para;</a></h3>
+<div class="admonition warning">
+<p class="admonition-title">Attention : le produit de matrices n'est pas commutatif</p>
+<p><strong>En général, <code>AB ≠ BA</code>.</strong> L'<strong>ordre</strong> compte ! Parfois <code>AB</code> existe et <code>BA</code> n'existe même pas. Même quand les deux existent, ils sont souvent différents.</p>
+</div>
+<p><strong>Exemple avec deux matrices carrées :</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>A = ( 1  1 )     B = ( 1  0 )
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>    ( 0  1 )         ( 1  1 )
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>A × B = ( 1×1 + 1×1    1×0 + 1×1 ) = ( 2  1 )
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>        ( 0×1 + 1×1    0×0 + 1×1 )   ( 1  1 )
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>B × A = ( 1×1 + 0×0    1×1 + 0×1 ) = ( 1  1 )
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>        ( 1×1 + 1×0    1×1 + 1×1 )   ( 1  2 )
+</code></pre></div>
+<p><code>AB ≠ BA</code>. Il faut donc <strong>toujours respecter l'ordre</strong> des matrices.</p>
+<p><strong>À toi de t'entraîner :</strong> exercices 4, 5 et 6.</p>
+<hr />
+<h2 id="6-les-matrices-en-programmation">6. Les matrices en programmation<a class="headerlink" href="#6-les-matrices-en-programmation" title="Permanent link">&para;</a></h2>
+<p>En Python, on représente une matrice par une <strong>liste de listes</strong> (une liste par ligne), ou on utilise la bibliothèque <strong>NumPy</strong>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>              <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">]])</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>              <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>              <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]])</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>
+<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>    <span class="c1"># (2, 3)  -&gt; 2 lignes, 3 colonnes</span>
+<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>    <span class="c1"># 4       -&gt; a_13 (ATTENTION : numérotation à partir de 0)</span>
+<a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">A</span> <span class="o">+</span> <span class="n">A</span><span class="p">)</span>      <span class="c1"># somme, case par case</span>
+<a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a><span class="nb">print</span><span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">A</span><span class="p">)</span>      <span class="c1"># produit par un réel</span>
+<a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">A</span> <span class="o">@</span> <span class="n">B</span><span class="p">)</span>      <span class="c1"># produit de matrices : [[10 18] [14 24]]</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Je veux...</th>
+<th>NumPy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La dimension</td>
+<td><code>A.shape</code></td>
+</tr>
+<tr>
+<td>Le coefficient ligne <code>i</code>, colonne <code>j</code></td>
+<td><code>A[i-1, j-1]</code> (les indices commencent à <strong>0</strong>)</td>
+</tr>
+<tr>
+<td>La somme <code>A + B</code></td>
+<td><code>A + B</code></td>
+</tr>
+<tr>
+<td>Le produit par un réel <code>kA</code></td>
+<td><code>k * A</code></td>
+</tr>
+<tr>
+<td>Le produit de matrices <code>AB</code></td>
+<td><code>A @ B</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Deux pièges en Python</p>
+<ul>
+<li><code>A * B</code> <strong>ne fait pas le produit de matrices</strong> : il multiplie <strong>case par case</strong>. Pour le vrai produit, il faut l'opérateur <strong><code>@</code></strong>.</li>
+<li>Les indices commencent à <strong>0</strong> : le coefficient <code>a₁₁</code> du cours s'écrit <code>A[0, 0]</code>.</li>
+</ul>
+</div>
+<hr />
+<h1 id="exercices">Exercices<a class="headerlink" href="#exercices" title="Permanent link">&para;</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Comment utiliser les exercices</p>
+<p>Chaque exercice indique le <strong>cours associé</strong>. Relis la partie correspondante <strong>avant</strong> de regarder le corrigé, et essaie d'abord seul sur une feuille. Tu peux vérifier tes résultats avec NumPy (partie 6).</p>
+</div>
+<h2 id="exercice-1-dimension-et-coefficients">Exercice 1 : dimension et coefficients<a class="headerlink" href="#exercice-1-dimension-et-coefficients" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 1 (dimension, notation <code>aᵢⱼ</code>).</strong></p>
+<p>Donner la dimension, et les coefficients d'indices (1, 1), (3, 2) et (1, 2) de la matrice suivante :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>A = ( 0   -42   7   0 )
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>    ( 3   0,1  10   0 )
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>    ( 5    8    1   0 )
+</code></pre></div>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>Dimension.</strong> On compte les lignes : 3. On compte les colonnes : 4. <code>A</code> est de dimension <strong>3 × 4</strong> (<code>A ∈ M₃,₄(ℝ)</code>). Ce n'est <strong>pas</strong> une matrice carrée.</p>
+<p><strong>Les coefficients</strong> (ligne d'abord, colonne ensuite) :</p>
+<table>
+<thead>
+<tr>
+<th>Indice</th>
+<th>Où ?</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(1, 1)</td>
+<td>ligne 1, colonne 1</td>
+<td><strong>a₁₁ = 0</strong></td>
+</tr>
+<tr>
+<td>(3, 2)</td>
+<td>ligne 3, colonne 2</td>
+<td><strong>a₃₂ = 8</strong></td>
+</tr>
+<tr>
+<td>(1, 2)</td>
+<td>ligne 1, colonne 2</td>
+<td><strong>a₁₂ = −42</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="exercice-2-construire-une-matrice-avec-une-formule">Exercice 2 : construire une matrice avec une formule<a class="headerlink" href="#exercice-2-construire-une-matrice-avec-une-formule" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : parties 1 et 2 (coefficient <code>aᵢⱼ</code>, matrice carrée).</strong></p>
+<p>On considère les matrices <code>A = (aᵢⱼ)</code> et <code>B = (bᵢⱼ)</code> carrées d'ordre 3, définies par <code>aᵢⱼ = 4i − j</code> et <code>bᵢⱼ = j</code>. Écrire ces matrices.</p>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p>Une matrice carrée d'ordre 3 a 3 lignes et 3 colonnes : <code>i</code> et <code>j</code> varient de 1 à 3. On calcule <strong>chaque coefficient</strong> avec la formule.</p>
+<p><strong>Matrice A : <code>aᵢⱼ = 4i − j</code></strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>j = 1</code></th>
+<th><code>j = 2</code></th>
+<th><code>j = 3</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>i = 1</code></td>
+<td>4×1 − 1 = <strong>3</strong></td>
+<td>4×1 − 2 = <strong>2</strong></td>
+<td>4×1 − 3 = <strong>1</strong></td>
+</tr>
+<tr>
+<td><code>i = 2</code></td>
+<td>4×2 − 1 = <strong>7</strong></td>
+<td>4×2 − 2 = <strong>6</strong></td>
+<td>4×2 − 3 = <strong>5</strong></td>
+</tr>
+<tr>
+<td><code>i = 3</code></td>
+<td>4×3 − 1 = <strong>11</strong></td>
+<td>4×3 − 2 = <strong>10</strong></td>
+<td>4×3 − 3 = <strong>9</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>A = (  3   2   1 )
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>    (  7   6   5 )
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>    ( 11  10   9 )
+</code></pre></div>
+<p><strong>Matrice B : <code>bᵢⱼ = j</code>.</strong> Le coefficient ne dépend que de la <strong>colonne</strong> <code>j</code> : toute la colonne 1 vaut 1, toute la colonne 2 vaut 2, toute la colonne 3 vaut 3.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>B = ( 1  2  3 )
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>    ( 1  2  3 )
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>    ( 1  2  3 )
+</code></pre></div>
+</div>
+<h2 id="exercice-3-somme-difference-et-multiplication-par-un-reel">Exercice 3 : somme, différence et multiplication par un réel<a class="headerlink" href="#exercice-3-somme-difference-et-multiplication-par-un-reel" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : parties 3 et 4.</strong></p>
+<p>On donne les matrices :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>A = ( -3    4   90 )          B = ( -2  -4   8 )
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>    (  1  -10    5 )              (  2   0   5 )
+</code></pre></div>
+<p>Calculer à la main puis vérifier à la calculatrice : 1. <code>A + B</code>   2. <code>3 × A</code>   3. <code>A − B</code>   4. <code>4A − 2B</code></p>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><code>A</code> et <code>B</code> ont la même dimension (2 × 3) : la somme et la différence existent.</p>
+<p><strong>1. A + B</strong> (on additionne case par case)</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>A + B = ( -3+(-2)    4+(-4)    90+8 ) = ( -5   0  98 )
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>        (  1+2     -10+0       5+5  )   (  3 -10  10 )
+</code></pre></div>
+<p><strong>2. 3 × A</strong> (on multiplie chaque coefficient par 3)</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>3A = ( -9    12   270 )
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>     (  3   -30    15 )
+</code></pre></div>
+<p><strong>3. A − B</strong> (on soustrait case par case)</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>A − B = ( -3-(-2)    4-(-4)    90-8 ) = ( -1   8  82 )
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>        (  1-2     -10-0        5-5 )   ( -1 -10   0 )
+</code></pre></div>
+<p><strong>4. 4A − 2B.</strong> On calcule d'abord <code>4A</code> et <code>2B</code>, puis on soustrait.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>4A = ( -12   16  360 )        2B = ( -4  -8  16 )
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>     (   4  -40   20 )             (  4   0  10 )
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>4A − 2B = ( -12-(-4)    16-(-8)    360-16 ) = ( -8   24  344 )
+<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>          (   4-4      -40-0        20-10 )   (  0  -40   10 )
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Piège des signes</p>
+<p>Quand on soustrait un coefficient <strong>négatif</strong>, on <strong>ajoute</strong> : <code>−12 − (−4) = −12 + 4 = −8</code>.</p>
+</div>
+<p><strong>Vérification avec Python :</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">90</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">]])</span>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">]])</span>
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">A</span> <span class="o">+</span> <span class="n">B</span><span class="p">)</span>
+<a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="nb">print</span><span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">A</span><span class="p">)</span>
+<a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">A</span> <span class="o">-</span> <span class="n">B</span><span class="p">)</span>
+<a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a><span class="nb">print</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">A</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">B</span><span class="p">)</span>
+</code></pre></div>
+</div>
+<h2 id="exercice-4-produits-de-matrices-a-la-main">Exercice 4 : produits de matrices à la main<a class="headerlink" href="#exercice-4-produits-de-matrices-a-la-main" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 5 (produit de deux matrices).</strong></p>
+<p>Calculer manuellement les produits de matrices suivants :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>a)  ( 2  0 ) × (  2  -2 )
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>    ( 0  2 )   (  3   2 )
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>
+<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>b)  (  1   2   4 )   ( 1 )
+<a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>    (  2  -5   2 ) × ( 3 )
+<a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a>    ( -3   1   1 )   ( 4 )
+<a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a>
+<a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a>c)  (  1  -1   1 )   (  3   0  -1 )
+<a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a>    (  3   0   6 ) × ( -2   1   7 )
+<a id="__codelineno-27-10" name="__codelineno-27-10" href="#__codelineno-27-10"></a>    (  0   2   1 )   (  1   0   1 )
+</code></pre></div>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>a) (2 × 2) × (2 × 2) → résultat 2 × 2</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>c₁₁ = 2×2 + 0×3 = 4         c₁₂ = 2×(-2) + 0×2 = -4
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>c₂₁ = 0×2 + 2×3 = 6         c₂₂ = 0×(-2) + 2×2 = 4
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>résultat = ( 4  -4 )
+<a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a>           ( 6   4 )
+</code></pre></div>
+<p>(La première matrice est <code>2 × I₂</code> : multiplier par elle revient à tout doubler, comme <code>2 × B</code>.)</p>
+<p><strong>b) (3 × 3) × (3 × 1) → résultat 3 × 1.</strong> Chaque ligne de la grande matrice se combine avec la colonne.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>ligne 1 : 1×1 + 2×3 + 4×4    = 1 + 6 + 16 = 23
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>ligne 2 : 2×1 + (-5)×3 + 2×4 = 2 - 15 + 8 = -5
+<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>ligne 3 : (-3)×1 + 1×3 + 1×4 = -3 + 3 + 4 =  4
+<a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>
+<a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a>résultat = ( 23 )
+<a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a>           ( -5 )
+<a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a>           (  4 )
+</code></pre></div>
+<p><strong>c) (3 × 3) × (3 × 3) → résultat 3 × 3.</strong> On calcule les 9 coefficients (ligne <code>i</code> de la première × colonne <code>j</code> de la seconde). Les colonnes de la seconde matrice sont : C₁ = (3, −2, 1), C₂ = (0, 1, 0), C₃ = (−1, 7, 1).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Colonne 1 (3, −2, 1)</th>
+<th>Colonne 2 (0, 1, 0)</th>
+<th>Colonne 3 (−1, 7, 1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ligne 1 (1, −1, 1)</strong></td>
+<td>3 + 2 + 1 = <strong>6</strong></td>
+<td>0 − 1 + 0 = <strong>−1</strong></td>
+<td>−1 − 7 + 1 = <strong>−7</strong></td>
+</tr>
+<tr>
+<td><strong>Ligne 2 (3, 0, 6)</strong></td>
+<td>9 + 0 + 6 = <strong>15</strong></td>
+<td>0 + 0 + 0 = <strong>0</strong></td>
+<td>−3 + 0 + 6 = <strong>3</strong></td>
+</tr>
+<tr>
+<td><strong>Ligne 3 (0, 2, 1)</strong></td>
+<td>0 − 4 + 1 = <strong>−3</strong></td>
+<td>0 + 2 + 0 = <strong>2</strong></td>
+<td>0 + 14 + 1 = <strong>15</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>résultat = (  6  -1  -7 )
+<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>           ( 15   0   3 )
+<a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>           ( -3   2  15 )
+</code></pre></div>
+</div>
+<h2 id="exercice-5-puissances-dune-matrice-et-equation-matricielle">Exercice 5 : puissances d'une matrice et équation matricielle<a class="headerlink" href="#exercice-5-puissances-dune-matrice-et-equation-matricielle" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 5 (produit, matrices carrées) et partie 3 (somme).</strong></p>
+<p>Soit la matrice :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>F = ( 1   3  0 )
+<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>    ( 0  -1  1 )
+<a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>    ( 2   1  0 )
+</code></pre></div>
+<ol>
+<li>Calculer <code>F²</code> puis <code>F³</code>.</li>
+<li>Déterminer la matrice carrée d'ordre 3 <code>A</code> telle que <code>F² + A = F³</code>.</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>1. <code>F²</code> = <code>F × F</code></strong></p>
+<p>On combine chaque ligne de <code>F</code> avec chaque colonne de <code>F</code>. Colonnes de <code>F</code> : C₁ = (1, 0, 2), C₂ = (3, −1, 1), C₃ = (0, 1, 0).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>C₁ (1, 0, 2)</th>
+<th>C₂ (3, −1, 1)</th>
+<th>C₃ (0, 1, 0)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L₁ (1, 3, 0)</strong></td>
+<td>1 + 0 + 0 = <strong>1</strong></td>
+<td>3 − 3 + 0 = <strong>0</strong></td>
+<td>0 + 3 + 0 = <strong>3</strong></td>
+</tr>
+<tr>
+<td><strong>L₂ (0, −1, 1)</strong></td>
+<td>0 + 0 + 2 = <strong>2</strong></td>
+<td>0 + 1 + 1 = <strong>2</strong></td>
+<td>0 − 1 + 0 = <strong>−1</strong></td>
+</tr>
+<tr>
+<td><strong>L₃ (2, 1, 0)</strong></td>
+<td>2 + 0 + 0 = <strong>2</strong></td>
+<td>6 − 1 + 0 = <strong>5</strong></td>
+<td>0 + 1 + 0 = <strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>F² = ( 1  0   3 )
+<a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>     ( 2  2  -1 )
+<a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a>     ( 2  5   1 )
+</code></pre></div>
+<p><strong><code>F³</code> = <code>F² × F</code></strong> (on utilise <code>F²</code> à gauche, <code>F</code> à droite) :</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>C₁ (1, 0, 2)</th>
+<th>C₂ (3, −1, 1)</th>
+<th>C₃ (0, 1, 0)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L₁ de F² (1, 0, 3)</strong></td>
+<td>1 + 0 + 6 = <strong>7</strong></td>
+<td>3 + 0 + 3 = <strong>6</strong></td>
+<td>0 + 0 + 0 = <strong>0</strong></td>
+</tr>
+<tr>
+<td><strong>L₂ de F² (2, 2, −1)</strong></td>
+<td>2 + 0 − 2 = <strong>0</strong></td>
+<td>6 − 2 − 1 = <strong>3</strong></td>
+<td>0 + 2 + 0 = <strong>2</strong></td>
+</tr>
+<tr>
+<td><strong>L₃ de F² (2, 5, 1)</strong></td>
+<td>2 + 0 + 2 = <strong>4</strong></td>
+<td>6 − 5 + 1 = <strong>2</strong></td>
+<td>0 + 5 + 0 = <strong>5</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>F³ = ( 7  6  0 )
+<a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>     ( 0  3  2 )
+<a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a>     ( 4  2  5 )
+</code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Vérification possible</p>
+<p>On peut aussi calculer <code>F³ = F × F²</code> : d'après l'associativité (<code>F(FF) = (FF)F</code>), on doit obtenir <strong>exactement la même matrice</strong>. C'est un bon moyen de détecter une erreur de calcul.</p>
+</div>
+<p><strong>2. Résoudre <code>F² + A = F³</code>.</strong> Comme pour des nombres, on <strong>soustrait <code>F²</code> des deux côtés</strong> : <code>A = F³ − F²</code>. On soustrait case par case :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>A = ( 7-1   6-0   0-3 )   (  6   6  -3 )
+<a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>    ( 0-2   3-2   2-(-1)) = ( -2   1   3 )
+<a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a>    ( 4-2   2-5   5-1 )   (  2  -3   4 )
+</code></pre></div>
+<p><strong>A = ( 6 6 −3 ; −2 1 3 ; 2 −3 4 )</strong></p>
+</div>
+<h2 id="exercice-6-stock-de-televiseurs">Exercice 6 : stock de téléviseurs<a class="headerlink" href="#exercice-6-stock-de-televiseurs" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 5 (produit de matrices, matrice × colonne).</strong></p>
+<p>L'inventaire de téléviseurs de type A et B, en stock dans trois points de vente de la grande chaîne Tardy, est donné par la matrice <code>M</code>, où les <strong>lignes</strong> indiquent les stocks disponibles dans chacun des 3 points de vente. Le prix des téléviseurs de type A et B est donné par la matrice <code>N</code> :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>M = (  8  11 )          N = ( 300 )
+<a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>    ( 17  15 )              ( 500 )
+<a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a>    ( 12   1 )
+</code></pre></div>
+<ol>
+<li>Que représente le nombre 17 ?</li>
+<li>Calculer le produit <code>M × N</code>.</li>
+<li>Que représentent les nombres obtenus dans la matrice <code>M × N</code> ?</li>
+<li>Quelle est la valeur du stock dans le premier lieu de vente ?</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>1. Le nombre 17.</strong> Il est à la <strong>ligne 2, colonne 1</strong>. Les lignes sont les points de vente, et les colonnes sont les types (A puis B). Donc 17 est le <strong>nombre de téléviseurs de type A dans le 2ᵉ point de vente</strong>.</p>
+<p><strong>2. Le produit <code>M × N</code>.</strong> <code>M</code> est de dimension 3 × 2 et <code>N</code> de dimension 2 × 1 : le produit existe et sera de dimension <strong>3 × 1</strong>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>ligne 1 : 8×300  + 11×500 = 2 400 + 5 500 =  7 900
+<a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a>ligne 2 : 17×300 + 15×500 = 5 100 + 7 500 = 12 600
+<a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a>ligne 3 : 12×300 +  1×500 = 3 600 +   500 =  4 100
+<a id="__codelineno-36-4" name="__codelineno-36-4" href="#__codelineno-36-4"></a>
+<a id="__codelineno-36-5" name="__codelineno-36-5" href="#__codelineno-36-5"></a>M × N = (  7 900 )
+<a id="__codelineno-36-6" name="__codelineno-36-6" href="#__codelineno-36-6"></a>        ( 12 600 )
+<a id="__codelineno-36-7" name="__codelineno-36-7" href="#__codelineno-36-7"></a>        (  4 100 )
+</code></pre></div>
+<p><strong>3. Interprétation.</strong> Chaque ligne de <code>M</code> (les stocks d'un point de vente) est multipliée par les prix (type A × prix de A, plus type B × prix de B). Chaque nombre de <code>M × N</code> est donc <strong>la valeur totale du stock d'un point de vente</strong> (en euros, si les prix sont en euros).</p>
+<p><strong>4. Le premier lieu de vente.</strong> C'est le premier coefficient de <code>M × N</code> : <strong>7 900 €</strong> (8 téléviseurs A à 300 € et 11 téléviseurs B à 500 €).</p>
+<div class="admonition note">
+<p class="admonition-title">Pourquoi le produit de matrices est le bon outil ici</p>
+<p>Dès qu'on veut calculer « <strong>quantité × prix</strong>, puis additionner » pour <strong>plusieurs lignes à la fois</strong>, c'est exactement la définition du produit d'une matrice par une colonne. Avec NumPy : <code>M @ N</code>.</p>
+</div>
+</div>
+<hr />
+<h1 id="aide-memoire">Aide-mémoire<a class="headerlink" href="#aide-memoire" title="Permanent link">&para;</a></h1>
+<h2 id="les-calculs-en-un-coup-dil">Les calculs en un coup d'œil<a class="headerlink" href="#les-calculs-en-un-coup-dil" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Je veux...</th>
+<th>Condition</th>
+<th>Méthode</th>
+<th>Partie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lire <code>aᵢⱼ</code></td>
+<td>:</td>
+<td><strong>Ligne <code>i</code></strong>, puis <strong>colonne <code>j</code></strong></td>
+<td>1</td>
+</tr>
+<tr>
+<td>Donner la dimension</td>
+<td>:</td>
+<td><code>n</code> lignes × <code>p</code> colonnes</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>A + B</code> ou <code>A − B</code></td>
+<td><strong>même dimension</strong></td>
+<td>Case par case</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>kA</code></td>
+<td>aucune</td>
+<td><strong>Chaque</strong> coefficient × <code>k</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>A × B</code></td>
+<td>colonnes de <code>A</code> = lignes de <code>B</code></td>
+<td><strong>Ligne de <code>A</code> × colonne de <code>B</code></strong>, on additionne</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Dimension de <code>A × B</code></td>
+<td>(n×p) × (p×q)</td>
+<td><strong>n × q</strong></td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<h2 id="erreurs-frequentes">Erreurs fréquentes<a class="headerlink" href="#erreurs-frequentes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Inverser lignes et colonnes</strong> : une matrice <code>2 × 3</code> a <strong>2 lignes</strong> et 3 colonnes. Et <code>aᵢⱼ</code>, c'est ligne <code>i</code>, colonne <code>j</code>.</li>
+<li><strong>Additionner deux matrices de dimensions différentes</strong> : c'est impossible.</li>
+<li><strong>Multiplier case par case</strong> pour un produit de matrices : faux. On combine <strong>lignes × colonnes</strong>. (La multiplication case par case n'existe qu'avec un nombre réel, <code>kA</code>.)</li>
+<li><strong>Oublier de vérifier la compatibilité</strong> des tailles avant un produit.</li>
+<li><strong>Penser que <code>AB = BA</code></strong> : en général, c'est faux. L'<strong>ordre</strong> compte.</li>
+<li><strong>Oublier de multiplier tous les coefficients</strong> dans <code>kA</code>, ou se tromper dans les signes avec <code>A − B</code> quand <code>B</code> contient des négatifs.</li>
+<li><strong>En Python</strong>, utiliser <code>A * B</code> au lieu de <code>A @ B</code>, ou oublier que les indices commencent à 0.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pied de page" >
+        
+          
+          <a href="../congruences/" class="md-footer__link md-footer__link--prev" aria-label="Précédent: Congruences">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Précédent
+              </span>
+              <div class="md-ellipsis">
+                Congruences
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../maths-appro/statistiques-une-variable/" class="md-footer__link md-footer__link--next" aria-label="Suivant: Statistiques une variable">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Suivant
+              </span>
+              <div class="md-ellipsis">
+                Statistiques une variable
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/pdf.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,3619 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../statistiques-deux-variables/">
+      
+      
+        <link rel="next" href="../probabilites-conditionnelles/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Statistiques ajustement - cours-sio-ldv</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/pdf.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#statistiques-a-deux-variables-lajustement" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../.." title="cours-sio-ldv" class="md-header__button md-logo" aria-label="cours-sio-ldv" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            cours-sio-ldv
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Statistiques ajustement
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Passer en mode clair"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Passer en mode clair" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Passer en mode sombre"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Passer en mode sombre" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="cours-sio-ldv" class="md-nav__button md-logo" aria-label="cours-sio-ldv" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    cours-sio-ldv
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CEJM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CEJM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-imperfections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vue d'ensemble
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-concurrence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concurrence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-marches/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Marchés
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-agents-economiques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents économiques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q1-vue-ensemble/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vue d'ensemble Th1 Q1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q2-clauses-du-contrat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clauses du contrat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q2-effets-et-inexecution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Effets et inexecution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q2-formation-du-contrat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formation du contrat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q2-validite-du-contrat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validite du contrat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-finalites-et-rse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finalites et RSE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-logiques-entrepreneuriale-manageriale/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logique entrepreneuriale manageriale
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-methode-et-cas-decathlon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Méthode et cas décathlon
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-parties-prenantes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parties prenantes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-q3-performance-indicateurs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance indicateurs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cejm/th1-schema-notionnel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Th1 Schéma notionnel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cybersécurité
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cybersécurité
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Humez
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Humez
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cybersecurite/humez/menaces-attaques-services-en-ligne/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Menace attaques services en ligne
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dassonville
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dassonville
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cybersecurite/dassonville/temp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Développement
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Développement
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Java
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-variables-saisie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variables & Saisie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-caracteres-chaines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Caractères & Chaines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-conditions-booleens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conditions & Booléens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-boucles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boucles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-tableaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tableaux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../developpement/Java/java-procedures-fonctions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Procédures fonctions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maths
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Maths
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths/systemes-numeration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Système Numération
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths/arithmetique/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arithmetique
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths/congruences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Congruences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maths/calcul-matriciel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Calcul matriciel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Maths Approfondies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Maths Approfondies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistiques-une-variable/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistiques une variable
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../statistiques-deux-variables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistiques deux variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistiques ajustement
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistiques ajustement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#plan-du-cours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plan du cours
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-pourquoi-ajuster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Pourquoi ajuster ?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Pourquoi ajuster ?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Définition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interpolation-et-extrapolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interpolation et extrapolation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-la-methode-de-mayer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. La méthode de Mayer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. La méthode de Mayer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quand-lutiliser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quand l'utiliser ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#le-principe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le principe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-etapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les étapes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-la-methode-des-moindres-carres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. La méthode des moindres carrés
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. La méthode des moindres carrés">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#le-principe_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le principe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-formules-si-on-doit-calculer-a-la-main" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les formules (si on doit calculer à la main)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemple-la-meme-serie-que-pour-mayer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple (la même série que pour Mayer)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#le-coefficient-de-correlation-lineaire-r" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le coefficient de corrélation linéaire r
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mayer-ou-moindres-carres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mayer ou moindres carrés ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-utiliser-la-droite-dajustement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Utiliser la droite d'ajustement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-ajustement-non-lineaire-et-changement-de-variable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Ajustement non linéaire et changement de variable
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Ajustement non linéaire et changement de variable">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quand-le-nuage-nest-pas-aligne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quand le nuage n'est pas aligné
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemple-1-lajustement-exponentiel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple 1 : l'ajustement exponentiel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemple-2-un-changement-de-variable-avec-un-carre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple 2 : un changement de variable avec un carré
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-lajustement-en-programmation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. L'ajustement en programmation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../probabilites-conditionnelles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Probabilités conditionnelles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../denombrement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dénombrement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Réseau
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Réseau
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/architecture-reseaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture Réseau
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/adresse-ip-classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adresse IP classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/adresse-ip-cidr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adresse IP CIDR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/sous-reseaux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sous-réseaux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/client-serveur-et-ports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client serveur et ports
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/modeles-osi-tcp-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modèles OSI TCP IP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/tcp-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TCP UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reseau/protocole-ftp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocole FTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Système
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Système
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_1" id="__nav_8_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Humez
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Humez
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/humez/sql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cousien
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cousien
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/cousien/chemins-absolu-relatif/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chemins absolu et relatif
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/cousien/commandes-ms-dos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commandes MS-DOS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/cousien/jokers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Les jokers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../systeme/cousien/commandes-batch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commandes Batch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#plan-du-cours" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plan du cours
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-pourquoi-ajuster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Pourquoi ajuster ?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Pourquoi ajuster ?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Définition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interpolation-et-extrapolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interpolation et extrapolation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-la-methode-de-mayer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. La méthode de Mayer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. La méthode de Mayer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quand-lutiliser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quand l'utiliser ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#le-principe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le principe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-etapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les étapes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-la-methode-des-moindres-carres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. La méthode des moindres carrés
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. La méthode des moindres carrés">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#le-principe_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le principe
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#les-formules-si-on-doit-calculer-a-la-main" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les formules (si on doit calculer à la main)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemple-la-meme-serie-que-pour-mayer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple (la même série que pour Mayer)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#le-coefficient-de-correlation-lineaire-r" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Le coefficient de corrélation linéaire r
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mayer-ou-moindres-carres" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mayer ou moindres carrés ?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-utiliser-la-droite-dajustement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Utiliser la droite d'ajustement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-ajustement-non-lineaire-et-changement-de-variable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Ajustement non linéaire et changement de variable
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Ajustement non linéaire et changement de variable">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quand-le-nuage-nest-pas-aligne" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quand le nuage n'est pas aligné
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemple-1-lajustement-exponentiel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple 1 : l'ajustement exponentiel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exemple-2-un-changement-de-variable-avec-un-carre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemple 2 : un changement de variable avec un carré
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-lajustement-en-programmation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. L'ajustement en programmation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Accueil
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../statistiques-une-variable/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Maths Approfondies
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="statistiques-a-deux-variables-lajustement">Statistiques à deux variables : l'ajustement<a class="headerlink" href="#statistiques-a-deux-variables-lajustement" title="Permanent link">&para;</a></h1>
+<p>Quand on a un <strong>nuage de points</strong> qui a une forme régulière (presque une droite), on aimerait le <strong>résumer par une équation</strong> : <code>y = ax + b</code>. Avec cette équation, on peut <strong>prévoir</strong> des valeurs qu'on n'a pas mesurées : quelle sera la taille d'un enfant de 3 ans ? Combien de personnes achèteront à 30 € ? Quelle est la distance d'arrêt à 150 km/h ?</p>
+<div class="admonition tip">
+<p class="admonition-title">L'idée à retenir pour tout le chapitre</p>
+<p><strong>Ajuster</strong> un nuage, c'est trouver la <strong>courbe (en général une droite)</strong> qui passe « au plus près » des points. Il existe deux méthodes pour trouver cette droite : <strong>Mayer</strong> (simple, à la main) et les <strong>moindres carrés</strong> (plus précise, à la calculatrice). Un nombre, le <strong>coefficient de corrélation <code>r</code></strong>, dit si la droite est une bonne idée. Si le nuage n'est pas aligné, on peut parfois le <strong>redresser</strong> par un <strong>changement de variable</strong>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Ce qu'il faut avoir lu avant</p>
+<p>Le tableau de couples, le nuage de points et le point moyen <code>G</code> sont vus dans le chapitre <a href="../statistiques-deux-variables/">statistiques à deux variables</a>.</p>
+</div>
+<h2 id="plan-du-cours">Plan du cours<a class="headerlink" href="#plan-du-cours" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Partie</th>
+<th>Contenu</th>
+<th>Exercices liés</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Pourquoi ajuster ? Interpolation et extrapolation</td>
+<td>Exercices 1 et 4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>La méthode de Mayer</td>
+<td>Exercice 1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>La méthode des moindres carrés et le coefficient <code>r</code></td>
+<td>Exercices 2 et 4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Utiliser la droite d'ajustement</td>
+<td>Exercices 1, 3 et 4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Ajustement non linéaire et changement de variable</td>
+<td>Exercices 3 et 5</td>
+</tr>
+<tr>
+<td>6</td>
+<td>L'ajustement en programmation</td>
+<td>(dans le cours)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-pourquoi-ajuster">1. Pourquoi ajuster ?<a class="headerlink" href="#1-pourquoi-ajuster" title="Permanent link">&para;</a></h2>
+<h3 id="definition">Définition<a class="headerlink" href="#definition" title="Permanent link">&para;</a></h3>
+<p>Quand un nuage de points a <strong>une forme qui rappelle la représentation d'une fonction</strong> (droite, parabole, exponentielle...), on peut chercher <strong>l'équation d'une courbe</strong> pour « approcher » le nuage. On fait alors un <strong>ajustement</strong>. Si la courbe est une <strong>droite</strong>, l'ajustement est dit <strong>linéaire</strong> (ou <strong>affine</strong>) : on cherche <code>y = mx + p</code> (ou <code>y = ax + b</code>).</p>
+<div class="admonition warning">
+<p class="admonition-title">L'ajustement donne une approximation, pas la vérité</p>
+<p>La droite ne passe en général <strong>par aucun point</strong> exactement. Elle donne une <strong>estimation</strong>, et la réalité s'en écarte un peu.</p>
+</div>
+<h3 id="interpolation-et-extrapolation">Interpolation et extrapolation<a class="headerlink" href="#interpolation-et-extrapolation" title="Permanent link">&para;</a></h3>
+<p>Une fois la droite trouvée, on s'en sert pour prévoir. Il y a deux situations :</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Description</th>
+<th>Fiabilité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Interpolation</strong></td>
+<td>On prévoit une valeur <strong>à l'intérieur</strong> de la zone des données (entre les <code>x</code> mesurés)</td>
+<td>En général <strong>fiable</strong></td>
+</tr>
+<tr>
+<td><strong>Extrapolation</strong></td>
+<td>On prévoit une valeur <strong>en dehors</strong> de la zone des données</td>
+<td><strong>Risquée</strong> : plus on s'éloigne, moins on peut se fier au modèle</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-la-methode-de-mayer">2. La méthode de Mayer<a class="headerlink" href="#2-la-methode-de-mayer" title="Permanent link">&para;</a></h2>
+<h3 id="quand-lutiliser">Quand l'utiliser ?<a class="headerlink" href="#quand-lutiliser" title="Permanent link">&para;</a></h3>
+<p>Si le nuage a une <strong>direction privilégiée</strong> (il s'étire le long d'une droite), on fait un <strong>ajustement linéaire</strong>. La méthode de Mayer est la plus simple, <strong>faisable sans calculatrice</strong>.</p>
+<h3 id="le-principe">Le principe<a class="headerlink" href="#le-principe" title="Permanent link">&para;</a></h3>
+<p>On <strong>coupe le nuage en deux</strong> (en deux groupes de points, de taille égale ou presque, en séparant les plus petits <code>x</code> des plus grands), on calcule le <strong>point moyen de chaque groupe</strong>, et la droite d'ajustement est <strong>la droite qui passe par ces deux points moyens</strong>.</p>
+<h3 id="les-etapes">Les étapes<a class="headerlink" href="#les-etapes" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Couper</strong> le nuage en deux groupes (les <code>x</code> les plus petits d'un côté, les plus grands de l'autre).</li>
+<li>Calculer le <strong>point moyen <code>G₁(x₁ ; y₁)</code></strong> du premier groupe et le <strong>point moyen <code>G₂(x₂ ; y₂)</code></strong> du second.</li>
+<li>Calculer le <strong>coefficient directeur</strong> : <code>m = (y₂ − y₁) / (x₂ − x₁)</code>.</li>
+<li>Calculer l'<strong>ordonnée à l'origine</strong> : <code>p = y₁ − m × x₁</code>.</li>
+<li>La droite d'ajustement a pour équation <strong><code>y = mx + p</code></strong>.</li>
+</ol>
+<h3 id="exemple">Exemple<a class="headerlink" href="#exemple" title="Permanent link">&para;</a></h3>
+<p>On a la série suivante, avec 6 points A, B, C, D, E, F :</p>
+<table>
+<thead>
+<tr>
+<th>Point</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+<th>F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>xᵢ</code></td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>yᵢ</code></td>
+<td>6</td>
+<td>6</td>
+<td>11</td>
+<td>10</td>
+<td>11</td>
+<td>16</td>
+</tr>
+</tbody>
+</table>
+<p>Le nuage est manifestement presque linéaire (il monte). On coupe en deux groupes de 3 points :</p>
+<ul>
+<li><strong>Groupe 1 (A, B, C)</strong> : <code>x₁ = (0 + 1 + 2) / 3 = 1</code>, <code>y₁ = (6 + 6 + 11) / 3 ≈ 7,7</code>. On a <strong>G₁(1 ; 7,7)</strong>.</li>
+<li><strong>Groupe 2 (D, E, F)</strong> : <code>x₂ = (3 + 4 + 5) / 3 = 4</code>, <code>y₂ = (10 + 11 + 16) / 3 ≈ 12,3</code>. On a <strong>G₂(4 ; 12,3)</strong>.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>m = (y₂ − y₁) / (x₂ − x₁) = (12,3 − 7,7) / (4 − 1) ≈ 1,53
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>p = y₁ − m × x₁ = 7,7 − 1,53 × 1 = 6,17
+</code></pre></div>
+<p>La droite d'ajustement par la méthode de Mayer est <strong>y = 1,53x + 6,17</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">Une remarque sur les arrondis</p>
+<p>Avec les valeurs exactes (<code>y₁ = 23/3</code> et <code>y₂ = 37/3</code>), on trouve <code>m = 14/9 ≈ 1,56</code> et <code>p = 55/9 ≈ 6,11</code>. L'écart vient des arrondis intermédiaires à 7,7 et 12,3. Pour être précis, on garde <strong>plusieurs décimales</strong> jusqu'à la fin.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Pour tracer la droite</p>
+<p>Il suffit de <strong>deux points</strong> : <code>G₁</code> et <code>G₂</code> sont sur la droite, on les place et on trace la règle.</p>
+</div>
+<hr />
+<h2 id="3-la-methode-des-moindres-carres">3. La méthode des moindres carrés<a class="headerlink" href="#3-la-methode-des-moindres-carres" title="Permanent link">&para;</a></h2>
+<h3 id="le-principe_1">Le principe<a class="headerlink" href="#le-principe_1" title="Permanent link">&para;</a></h3>
+<p>La droite des <strong>moindres carrés</strong> est celle qui <strong>minimise la somme des carrés des écarts verticaux</strong> entre chaque point du nuage et la droite. C'est la droite qui s'approche « le mieux » de tous les points à la fois. Elle est plus précise que Mayer, mais le calcul à la main est long : on utilise la <strong>calculatrice</strong> (menu statistiques à deux variables, régression linéaire <code>y = a + bx</code> ou <code>y = ax + b</code>) ou un tableur.</p>
+<h3 id="les-formules-si-on-doit-calculer-a-la-main">Les formules (si on doit calculer à la main)<a class="headerlink" href="#les-formules-si-on-doit-calculer-a-la-main" title="Permanent link">&para;</a></h3>
+<p>On note <code>N</code> le nombre de couples, <code>x̄</code> et <code>ȳ</code> les moyennes, et :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Var(x) = (Σ xᵢ²) / N − x̄²                        (variance de x)
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>Cov(x,y) = (Σ xᵢ yᵢ) / N − x̄ × ȳ                 (covariance)
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>a = Cov(x,y) / Var(x)       b = ȳ − a × x̄
+</code></pre></div>
+<p>La droite est <strong>y = ax + b</strong>. On voit au passage qu'elle <strong>passe par le point moyen G(x̄ ; ȳ)</strong>.</p>
+<h3 id="exemple-la-meme-serie-que-pour-mayer">Exemple (la même série que pour Mayer)<a class="headerlink" href="#exemple-la-meme-serie-que-pour-mayer" title="Permanent link">&para;</a></h3>
+<p>La calculatrice donne <strong>y ≈ 1,83x + 5,43</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">Vérification à la main</p>
+<p><code>x̄ = 2,5</code> et <code>ȳ = 10</code>. On trouve <code>Σ(x − x̄)(y − ȳ) = 32</code> et <code>Σ(x − x̄)² = 17,5</code>, donc <code>a = 32 / 17,5 ≈ 1,83</code> et <code>b = 10 − 1,83 × 2,5 ≈ 5,43</code> (certaines calculatrices tronquent à 5,42).</p>
+</div>
+<h3 id="le-coefficient-de-correlation-lineaire-r">Le coefficient de corrélation linéaire <code>r</code><a class="headerlink" href="#le-coefficient-de-correlation-lineaire-r" title="Permanent link">&para;</a></h3>
+<p>La calculatrice donne aussi un nombre <code>r</code> (<strong>coefficient de corrélation linéaire</strong>), toujours compris <strong>entre −1 et 1</strong> :</p>
+<table>
+<thead>
+<tr>
+<th>Valeur de <code>r</code></th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>r</code> proche de <strong>1</strong></td>
+<td>Points <strong>presque alignés</strong> sur une droite <strong>qui monte</strong></td>
+</tr>
+<tr>
+<td><code>r</code> proche de <strong>−1</strong></td>
+<td>Points <strong>presque alignés</strong> sur une droite <strong>qui descend</strong></td>
+</tr>
+<tr>
+<td><code>r</code> proche de <strong>0</strong></td>
+<td><strong>Pas d'alignement</strong> : la droite ne résume pas le nuage</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">La règle du cours</p>
+<ul>
+<li>Si <strong>|r| &gt; 0,8</strong>, l'ajustement linéaire est <strong>justifié</strong> : la droite est une bonne approximation du nuage.</li>
+<li>Si <strong>|r| &lt; 0,8</strong>, l'ajustement linéaire <strong>n'est pas justifié</strong>.</li>
+</ul>
+<p>(|r| est la <strong>valeur absolue</strong> de <code>r</code> : on ignore le signe.)</p>
+</div>
+<p>Pour la série de l'exemple : <code>r ≈ 0,91 &gt; 0,8</code> : l'ajustement linéaire est <strong>justifié</strong>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Le signe de r n'est pas la qualité de l'ajustement</p>
+<p><code>r = −0,99</code> est <strong>un excellent ajustement</strong> (la droite descend). Ce qui compte pour la qualité, c'est la valeur absolue.</p>
+</div>
+<h3 id="mayer-ou-moindres-carres">Mayer ou moindres carrés ?<a class="headerlink" href="#mayer-ou-moindres-carres" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Mayer</th>
+<th>Moindres carrés</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Calcul</td>
+<td>Simple, à la main</td>
+<td>À la calculatrice</td>
+</tr>
+<tr>
+<td>Précision</td>
+<td>Approximative</td>
+<td><strong>La meilleure droite</strong></td>
+</tr>
+<tr>
+<td>Mesure de qualité</td>
+<td>Non</td>
+<td>Oui : coefficient <code>r</code></td>
+</tr>
+</tbody>
+</table>
+<p>Les deux droites sont proches (ici <code>y = 1,53x + 6,17</code> et <code>y = 1,83x + 5,43</code>).</p>
+<hr />
+<h2 id="4-utiliser-la-droite-dajustement">4. Utiliser la droite d'ajustement<a class="headerlink" href="#4-utiliser-la-droite-dajustement" title="Permanent link">&para;</a></h2>
+<p>Avec <code>y = ax + b</code>, on peut répondre à trois types de questions.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Méthode</th>
+<th>Exemple avec <code>y = −8,53x + 525</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Prévoir <code>y</code></strong> pour un <code>x</code> donné</td>
+<td>On <strong>remplace <code>x</code></strong> par la valeur</td>
+<td>Pour x = 40 : <code>y = −8,53 × 40 + 525 ≈ 184</code></td>
+</tr>
+<tr>
+<td><strong>Trouver <code>x</code></strong> pour un <code>y</code> donné</td>
+<td>On <strong>résout</strong> <code>y = ax + b</code></td>
+<td>Pour y = 300 : <code>x = (300 − 525) / (−8,53) ≈ 26,4</code></td>
+</tr>
+<tr>
+<td><strong>Une inégalité</strong> (« plus de... », « moins de... »)</td>
+<td>On résout l'<strong>inéquation</strong></td>
+<td><code>−8,53x + 525 &gt; 300</code> donne <code>x &lt; 26,4</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Piège classique : changer le sens de l'inégalité</p>
+<p>Quand on <strong>divise par un nombre négatif</strong> (comme <code>−8,53</code>), on <strong>retourne</strong> le sens de l'inégalité :
+<code>−8,53x &gt; −225</code> donne <code>x &lt; 26,4</code> (et non <code>x &gt; 26,4</code>).</p>
+</div>
+<p>On peut aussi lire les réponses <strong>graphiquement</strong> sur la droite tracée : on part de la valeur connue sur un axe, on rejoint la droite, puis on lit l'autre axe.</p>
+<hr />
+<h2 id="5-ajustement-non-lineaire-et-changement-de-variable">5. Ajustement non linéaire et changement de variable<a class="headerlink" href="#5-ajustement-non-lineaire-et-changement-de-variable" title="Permanent link">&para;</a></h2>
+<h3 id="quand-le-nuage-nest-pas-aligne">Quand le nuage n'est pas aligné<a class="headerlink" href="#quand-le-nuage-nest-pas-aligne" title="Permanent link">&para;</a></h3>
+<p>Si le nuage <strong>ressemble à une courbe</strong> (et non à une droite), on peut <strong>se ramener à une droite</strong> grâce à un <strong>changement de variable</strong> : on remplace <code>y</code> (ou <code>x</code>) par une <strong>fonction</strong> de lui-même (un carré, un logarithme...) qui <strong>redresse</strong> le nuage. On fait ensuite un ajustement linéaire sur les nouvelles valeurs, puis on revient aux variables de départ.</p>
+<h3 id="exemple-1-lajustement-exponentiel">Exemple 1 : l'ajustement exponentiel<a class="headerlink" href="#exemple-1-lajustement-exponentiel" title="Permanent link">&para;</a></h3>
+<p>On étudie la variable <code>z</code> en fonction de <code>x</code>. On pose le changement de variable <code>y = ln(z)</code> et on constate que le nuage <code>(xᵢ ; yᵢ)</code> est aligné. L'ajustement donne, par exemple :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>y = 1,83x + 5,42
+</code></pre></div>
+<p>On « remonte » à <code>z</code> en utilisant la fonction <strong>exponentielle</strong> (réciproque du logarithme) :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ln(z) = 1,83x + 5,42
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>z = e^(1,83x + 5,42) = e^(5,42) × e^(1,83x) ≈ 225,88 × e^(1,83x)
+</code></pre></div>
+<p>On obtient un <strong>ajustement exponentiel</strong> de <code>z</code> en fonction de <code>x</code>.</p>
+<h3 id="exemple-2-un-changement-de-variable-avec-un-carre">Exemple 2 : un changement de variable avec un carré<a class="headerlink" href="#exemple-2-un-changement-de-variable-avec-un-carre" title="Permanent link">&para;</a></h3>
+<p>Pour la distance d'arrêt d'une voiture, on ne trouve pas de lien linéaire avec la vitesse <code>v</code> (la distance croît comme <code>v²</code>). On pose <code>x = v²</code> et on cherche un ajustement linéaire de <code>y</code> en fonction de <code>x</code> : voir l'exercice 3.</p>
+<div class="admonition tip">
+<p class="admonition-title">La recette du changement de variable</p>
+<ol>
+<li>Choisir la transformation (<code>x = v²</code>, <code>y = ln(z)</code>...) en s'aidant de la <strong>forme du nuage</strong> ou d'une <strong>considération physique</strong>.</li>
+<li>Calculer la <strong>nouvelle colonne</strong> du tableau.</li>
+<li>Faire l'ajustement <strong>linéaire</strong> sur les nouvelles variables (calculatrice).</li>
+<li><strong>Revenir</strong> aux variables de départ.</li>
+</ol>
+</div>
+<hr />
+<h2 id="6-lajustement-en-programmation">6. L'ajustement en programmation<a class="headerlink" href="#6-lajustement-en-programmation" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">16</span><span class="p">])</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">polyfit</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>      <span class="c1"># droite des moindres carrés y = a x + b</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">corrcoef</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>     <span class="c1"># coefficient de corrélation linéaire</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span>                  <span class="c1"># 1.828..., 5.428..., 0.914...</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="o">*</span> <span class="mi">6</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span>                <span class="c1"># prévision pour x = 6 (extrapolation)</span>
+</code></pre></div>
+<p>Pour un ajustement exponentiel, on ajuste <code>ln(y)</code> :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">polyfit</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">y</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>    <span class="c1"># ln(y) = a x + b</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="c1"># donc y ≈ exp(b) * exp(a x)</span>
+</code></pre></div>
+<hr />
+<h1 id="exercices">Exercices<a class="headerlink" href="#exercices" title="Permanent link">&para;</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Comment utiliser les exercices</p>
+<p>Chaque exercice indique le <strong>cours associé</strong>. Essaie d'abord seul, puis compare avec le corrigé.</p>
+</div>
+<h2 id="exercice-1-la-taille-dun-enfant-methode-de-mayer">Exercice 1 : la taille d'un enfant (méthode de Mayer)<a class="headerlink" href="#exercice-1-la-taille-dun-enfant-methode-de-mayer" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : parties 2 et 4 (Mayer, prévisions).</strong></p>
+<p>La taille moyenne d'un enfant entre 6 et 33 mois est donnée par le tableau suivant (<code>x</code> désigne l'âge exprimé en mois et <code>y</code> la taille en centimètres) :</p>
+<table>
+<thead>
+<tr>
+<th><code>x</code></th>
+<th>6</th>
+<th>9</th>
+<th>12</th>
+<th>15</th>
+<th>18</th>
+<th>21</th>
+<th>24</th>
+<th>27</th>
+<th>30</th>
+<th>33</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>y</code></td>
+<td>66</td>
+<td>71</td>
+<td>74</td>
+<td>77</td>
+<td>80</td>
+<td>83</td>
+<td>85</td>
+<td>88</td>
+<td>90</td>
+<td>92</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Représenter le nuage de points (en abscisse 1 cm pour 2 mois, en ordonnée 1 cm pour 10 cm).</li>
+<li>Tracer et déterminer une équation de la droite d'ajustement du nuage par la méthode de Mayer.</li>
+<li>Graphiquement puis algébriquement, répondre aux deux questions : a) Quelle est la taille moyenne d'un enfant de 3 ans ? b) À quel âge la taille moyenne d'un enfant est-elle de 75 cm ?</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>1. Le nuage.</strong> On place les 10 points <code>(6 ; 66)</code>, <code>(9 ; 71)</code>, ..., <code>(33 ; 92)</code>. Ils sont presque alignés sur une droite qui monte.</p>
+<p><strong>2. Mayer.</strong> On coupe le nuage en deux groupes de 5 points.</p>
+<ul>
+<li><strong>Groupe 1</strong> (x de 6 à 18) : <code>x₁ = (6 + 9 + 12 + 15 + 18) / 5 = 12</code> et <code>y₁ = (66 + 71 + 74 + 77 + 80) / 5 = 368 / 5 = 73,6</code>. <strong>G₁(12 ; 73,6)</strong>.</li>
+<li><strong>Groupe 2</strong> (x de 21 à 33) : <code>x₂ = (21 + 24 + 27 + 30 + 33) / 5 = 27</code> et <code>y₂ = (83 + 85 + 88 + 90 + 92) / 5 = 438 / 5 = 87,6</code>. <strong>G₂(27 ; 87,6)</strong>.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>m = (87,6 − 73,6) / (27 − 12) = 14 / 15 ≈ 0,933
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>p = 73,6 − (14/15) × 12 = 73,6 − 11,2 = 62,4
+</code></pre></div>
+<p>La droite est <strong>y = 0,933x + 62,4</strong> (c'est-à-dire <code>y = (14/15)x + 62,4</code>).</p>
+<p><strong>Tracé :</strong> on place <code>G₁</code> et <code>G₂</code> (ou les points <code>(6 ; 68)</code> et <code>(33 ; 93,2)</code>) et on trace la droite.</p>
+<p><strong>3. a) Un enfant de 3 ans.</strong> 3 ans = <strong>36 mois</strong>.
+- Graphiquement : on part de 36 sur l'axe horizontal, on monte jusqu'à la droite, et on lit environ 96 cm.
+- Algébriquement : <code>y = (14/15) × 36 + 62,4 = 33,6 + 62,4 = 96</code>.</p>
+<p>La taille moyenne d'un enfant de 3 ans est d'environ <strong>96 cm</strong>. (C'est une <strong>extrapolation</strong> : 36 mois est en dehors des données, qui s'arrêtent à 33 mois, mais elle reste proche.)</p>
+<p><strong>b) Taille de 75 cm.</strong> On résout <code>(14/15)x + 62,4 = 75</code> :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>(14/15) x = 12,6   donc   x = 12,6 × 15 / 14 = 13,5
+</code></pre></div>
+<p>La taille moyenne est de 75 cm vers <strong>13,5 mois</strong>, soit environ 1 an et 1 mois et demi.</p>
+</div>
+<h2 id="exercice-2-les-pins-moindres-carres-et-correlation">Exercice 2 : les pins (moindres carrés et corrélation)<a class="headerlink" href="#exercice-2-les-pins-moindres-carres-et-correlation" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 3 (moindres carrés, coefficient <code>r</code>) et partie 4.</strong></p>
+<p>On a mesuré en cm la hauteur <code>h</code> et la circonférence <code>c</code> au collet d'un lot de pins de 5 ans :</p>
+<table>
+<thead>
+<tr>
+<th><code>c</code> en cm</th>
+<th>15</th>
+<th>21</th>
+<th>17</th>
+<th>22</th>
+<th>20</th>
+<th>13</th>
+<th>23</th>
+<th>19</th>
+<th>15</th>
+<th>18</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>h</code> en cm</td>
+<td>300</td>
+<td>380</td>
+<td>330</td>
+<td>360</td>
+<td>420</td>
+<td>290</td>
+<td>420</td>
+<td>350</td>
+<td>320</td>
+<td>360</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Déterminer le coefficient de corrélation linéaire entre <code>c</code> et <code>h</code>.</li>
+<li>Déterminer une équation de la droite de régression de <code>h</code> en fonction de <code>c</code> par la méthode des moindres carrés.</li>
+<li>À combien peut-on estimer la hauteur d'un pin dont la circonférence est égale à 16 cm ?</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p>Ici, <code>c</code> joue le rôle de <code>x</code> et <code>h</code> celui de <code>y</code>. On a <code>N = 10</code> couples. À la calculatrice (mode statistiques à deux variables), on obtient :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>c̄ = 18,3     h̄ = 353
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>a ≈ 11,94    b ≈ 134,5    r ≈ 0,876
+</code></pre></div>
+<p><strong>Vérification à la main</strong> (formules de la partie 3) :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Var(c) = 3 447/10 − 18,3² = 344,7 − 334,89 = 9,81
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>Var(h) = 1 264 300/10 − 353² = 126 430 − 124 609 = 1 821
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>Cov(c,h) = 65 770/10 − 18,3 × 353 = 6 577 − 6 459,9 = 117,1
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>a = 117,1 / 9,81 ≈ 11,94
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>b = 353 − 11,94 × 18,3 ≈ 134,5
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>r = 117,1 / √(9,81 × 1 821) ≈ 117,1 / 133,6 ≈ 0,876
+</code></pre></div>
+<p><strong>1.</strong> Le coefficient de corrélation linéaire est <strong>r ≈ 0,88</strong>. Comme <code>r &gt; 0,8</code>, l'ajustement linéaire est <strong>justifié</strong>.</p>
+<p><strong>2.</strong> La droite de régression de <code>h</code> en <code>c</code> est <strong>h ≈ 11,94 c + 134,5</strong>.</p>
+<p><strong>3.</strong> Pour <code>c = 16</code> :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>h ≈ 11,94 × 16 + 134,5 ≈ 191,0 + 134,5 ≈ 325,5
+</code></pre></div>
+<p>On estime la hauteur à environ <strong>326 cm</strong>. (16 est entre les valeurs mesurées 13 et 23 : c'est une <strong>interpolation</strong>, donc l'estimation est fiable.)</p>
+</div>
+<h2 id="exercice-3-la-distance-darret-changement-de-variable">Exercice 3 : la distance d'arrêt (changement de variable)<a class="headerlink" href="#exercice-3-la-distance-darret-changement-de-variable" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : partie 5 (changement de variable) et partie 3.</strong></p>
+<p>On a mesuré la distance d'arrêt <code>y</code> (en m) d'une automobile en fonction de sa vitesse <code>v</code> (en km/h) :</p>
+<table>
+<thead>
+<tr>
+<th>Vitesse <code>vᵢ</code></th>
+<th>27</th>
+<th>43</th>
+<th>62</th>
+<th>80</th>
+<th>98</th>
+<th>115</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>xᵢ = vᵢ²</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Distance d'arrêt <code>yᵢ</code></td>
+<td>6,8</td>
+<td>20,5</td>
+<td>35,9</td>
+<td>67,8</td>
+<td>101,2</td>
+<td>135,8</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Compléter le tableau en calculant sur la deuxième ligne les valeurs successives de <code>x = v²</code>.</li>
+<li>Des considérations d'ordre physique conduisent à rechercher un modèle linéaire de <code>y</code> par rapport à <code>x</code> (et non directement à <code>v</code>). Déterminer, à 10⁻³ près, le coefficient de corrélation linéaire de la série double <code>(x ; y)</code> et une équation de la droite de régression de <code>y</code> en <code>x</code>. En déduire une relation entre <code>y</code> et <code>v</code>.</li>
+<li>À l'aide de cette relation, calculer une estimation de la distance d'arrêt correspondant à une vitesse de 150 km/h.</li>
+<li>Le manuel du code de la route donne la méthode suivante pour calculer une estimation de la distance d'arrêt exprimée en mètres : « Prendre le carré de la vitesse exprimée en dizaine de km/h. » Au vu de la relation obtenue entre <code>y</code> et <code>v</code> à la question 2, cette méthode vous paraît-elle fiable ?</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>1. Le carré de la vitesse.</strong></p>
+<table>
+<thead>
+<tr>
+<th><code>vᵢ</code></th>
+<th>27</th>
+<th>43</th>
+<th>62</th>
+<th>80</th>
+<th>98</th>
+<th>115</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>xᵢ = vᵢ²</code></td>
+<td>729</td>
+<td>1 849</td>
+<td>3 844</td>
+<td>6 400</td>
+<td>9 604</td>
+<td>13 225</td>
+</tr>
+</tbody>
+</table>
+<p><strong>2. Régression de <code>y</code> en <code>x</code>.</strong> À la calculatrice, avec les couples <code>(xᵢ ; yᵢ)</code> :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>a ≈ 0,0104      b ≈ −0,47      r ≈ 0,999
+</code></pre></div>
+<p>Le coefficient de corrélation est <strong>r ≈ 0,999</strong>, très proche de 1 : l'ajustement linéaire de <code>y</code> en fonction de <code>x = v²</code> est <strong>excellent</strong>.</p>
+<p>La droite est <code>y ≈ 0,0104 x − 0,47</code>. Comme <code>x = v²</code>, la relation entre <code>y</code> et <code>v</code> est :</p>
+<p><strong>y ≈ 0,0104 v² − 0,47</strong></p>
+<p><strong>3. Pour <code>v = 150</code> km/h.</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>y ≈ 0,0104 × 150² − 0,47 = 0,0104 × 22 500 − 0,47 ≈ 233,5
+</code></pre></div>
+<p>La distance d'arrêt estimée est d'environ <strong>234 m</strong>. (Extrapolation : 150 km/h dépasse la plus grande vitesse mesurée, 115 km/h, mais le modèle est très bon.)</p>
+<p><strong>4. La méthode du code de la route.</strong> La vitesse en dizaines de km/h est <code>v / 10</code>. La méthode donne <code>y = (v/10)² = v² / 100 = 0,01 v²</code>. Notre relation est <code>y ≈ 0,0104 v² − 0,47</code>, soit environ <code>1,04 × (v/10)² − 0,47</code>. Le coefficient est très proche de 1, et le terme −0,47 est négligeable. À 150 km/h, la règle donne <code>15² = 225 m</code> contre 234 m : un écart d'environ <strong>4 %</strong>. La méthode est donc <strong>assez fiable</strong>, avec une <strong>légère sous-estimation</strong>.</p>
+</div>
+<h2 id="exercice-4-le-prix-dun-nouveau-produit">Exercice 4 : le prix d'un nouveau produit<a class="headerlink" href="#exercice-4-le-prix-dun-nouveau-produit" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : parties 3 et 4 (moindres carrés, <code>r</code>, prévisions et inéquations).</strong></p>
+<p>Lors d'une enquête réalisée auprès de 500 personnes, on a estimé le nombre de personnes prêtes à acheter un nouveau produit en fonction du prix de ce produit :</p>
+<table>
+<thead>
+<tr>
+<th>Prix proposé en euros <code>xᵢ</code></th>
+<th>52</th>
+<th>47</th>
+<th>44</th>
+<th>38,5</th>
+<th>35,5</th>
+<th>32</th>
+<th>31</th>
+<th>28</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nombre d'acheteurs potentiels <code>yᵢ</code></td>
+<td>80</td>
+<td>125</td>
+<td>145</td>
+<td>200</td>
+<td>225</td>
+<td>250</td>
+<td>265</td>
+<td>280</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Représenter le nuage de points <code>(xᵢ ; yᵢ)</code> en prenant 1 cm pour 5 euros en abscisse (de 15 à 60) et 1 cm pour 50 personnes en ordonnée (de 0 à 400).</li>
+<li>Déterminer l'équation de la droite de régression de <code>y</code> en <code>x</code> sous la forme <code>y = ax + b</code> en arrondissant <code>a</code> à 2 décimales et <code>b</code> à l'entier, ainsi que le coefficient de corrélation associé arrondi à 4 décimales. Cet ajustement linéaire vous paraît-il raisonnable ?</li>
+<li>Tracer cette droite sur le graphique et placer le point moyen de ce nuage.</li>
+<li>En utilisant cet ajustement : quel prix maximal doit-on proposer pour que plus de 60 % des personnes interrogées soient prêtes à l'acheter ? Au-delà de quel prix le taux d'acheteurs potentiels tombe-t-il sous 10 % ?</li>
+</ol>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>1. Le nuage.</strong> On place les 8 points. Ils forment une ligne <strong>qui descend</strong> : plus le prix est élevé, moins il y a d'acheteurs.</p>
+<p><strong>2. La régression.</strong> Ici <code>N = 8</code>, <code>x̄ = 308 / 8 = 38,5</code> et <code>ȳ = 1 570 / 8 = 196,25</code>. À la calculatrice :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>a ≈ −8,53       b ≈ 525       r ≈ −0,9986
+</code></pre></div>
+<p>La droite est <strong>y = −8,53x + 525</strong>, avec un coefficient de corrélation <strong>r ≈ −0,9986</strong>.</p>
+<p>Comme <code>|r| ≈ 0,9986 &gt; 0,8</code>, l'ajustement linéaire est <strong>très raisonnable</strong> (le signe négatif traduit que la droite descend).</p>
+<p><strong>3. Le tracé.</strong> Le point moyen est <strong>G(38,5 ; 196,25)</strong>. On vérifie que la droite passe bien par G : <code>−8,53 × 38,5 + 525 ≈ 196,6</code>. Pour tracer la droite, on prend deux points, par exemple <code>x = 30</code> : <code>y ≈ 269</code> et <code>x = 50</code> : <code>y ≈ 98</code>.</p>
+<p><strong>4. Les prévisions.</strong></p>
+<ul>
+<li><strong>Plus de 60 % des 500 personnes</strong> : <code>0,6 × 500 = 300</code> personnes. On résout <code>−8,53x + 525 &gt; 300</code>.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>−8,53 x &gt; −225      donc      x &lt; 225 / 8,53 ≈ 26,4
+</code></pre></div>
+<p>(On a <strong>retourné</strong> le sens de l'inégalité en divisant par un nombre négatif.) Le prix maximal à proposer est d'environ <strong>26 €</strong>.</p>
+<ul>
+<li><strong>Moins de 10 %</strong> : <code>0,1 × 500 = 50</code> personnes. On résout <code>−8,53x + 525 &lt; 50</code> :</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>−8,53 x &lt; −475      donc      x &gt; 475 / 8,53 ≈ 55,7
+</code></pre></div>
+<p>Au-delà d'environ <strong>56 €</strong>, le taux d'acheteurs potentiels tombe sous 10 %.</p>
+<div class="admonition warning">
+<p class="admonition-title">Attention : ce sont des extrapolations</p>
+<p>Les prix mesurés vont de 28 € à 52 €. Les deux résultats (26 € et 56 €) sont <strong>en dehors</strong> de cette zone : ce sont des <strong>estimations moins fiables</strong> que celles obtenues entre 28 € et 52 €.</p>
+</div>
+</div>
+<h2 id="exercice-5-les-altimetres-des-avions-suite-de-lexercice-sur-la-pression">Exercice 5 : les altimètres des avions (suite de l'exercice sur la pression)<a class="headerlink" href="#exercice-5-les-altimetres-des-avions-suite-de-lexercice-sur-la-pression" title="Permanent link">&para;</a></h2>
+<p><strong>Cours associé : parties 1, 4 et 5 (ajustement, extrapolation).</strong> Cet exercice prolonge l'exercice 1 du chapitre <a href="../statistiques-deux-variables/">statistiques à deux variables</a>.</p>
+<p>Rappel des données (altitude en km, pression en hPa) :</p>
+<table>
+<thead>
+<tr>
+<th><code>xᵢ</code></th>
+<th>0</th>
+<th>0,5</th>
+<th>1</th>
+<th>1,5</th>
+<th>2</th>
+<th>2,5</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>yᵢ</code></td>
+<td>1 013</td>
+<td>955</td>
+<td>900</td>
+<td>847</td>
+<td>797</td>
+<td>750</td>
+<td>705</td>
+</tr>
+</tbody>
+</table>
+<p>L'appareil de mesure de la pression atmosphérique d'un avion de ligne volant à 6 km d'altitude indique 370 hPa. Celui d'un autre avion de ligne volant aussi à 6 km d'altitude indique 590 hPa. Proposer une méthode pour indiquer quel avion a mal réglé son altimètre.</p>
+<div class="admonition success">
+<p class="admonition-title">Corrigé</p>
+<p><strong>La méthode.</strong> On <strong>ajuste le nuage</strong> avec les données, on <strong>extrapole</strong> la pression à 6 km avec le modèle, et on regarde <strong>quelle indication est la plus éloignée</strong> de cette prévision.</p>
+<p><strong>Avec un ajustement linéaire</strong> (moindres carrés, <code>r</code> très proche de −1 car le nuage est presque aligné) :</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>y ≈ −102,6 x + 1 006
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>Pour x = 6 : y ≈ −102,6 × 6 + 1 006 ≈ 390 hPa
+</code></pre></div>
+<p>Le modèle linéaire prévoit environ <strong>390 hPa</strong>. L'indication de <strong>370 hPa</strong> est proche (écart 20 hPa), celle de <strong>590 hPa</strong> est très éloignée (écart 200 hPa). Dans ce modèle, c'est <strong>l'avion qui indique 590 hPa</strong> dont l'appareil est mal réglé.</p>
+<div class="admonition warning">
+<p class="admonition-title">Mais on extrapole loin des données</p>
+<p>Les mesures s'arrêtent à 3 km, et on prévoit à 6 km, <strong>deux fois plus loin</strong>. De plus, le nuage est <strong>légèrement incurvé</strong> (la pression baisse de moins en moins vite). Un <strong>ajustement exponentiel</strong> (on ajuste <code>ln(y)</code> en fonction de <code>x</code>, comme dans la partie 5) est plus réaliste : on trouve <code>y ≈ 1 014 × e^(−0,121 x)</code>, ce qui donne environ <strong>490 hPa</strong> à 6 km.</p>
+</div>
+<p>Avec ce meilleur modèle, les deux indications (370 et 590) sont à peu près <strong>à égale distance</strong> de la prévision (écarts de 120 et 100 hPa) : on <strong>ne peut pas conclure</strong> avec certitude sans plus de données (par exemple, des mesures à plus haute altitude). La conclusion honnête est donc : <strong>la méthode (ajuster, extrapoler, comparer) est correcte, mais le résultat dépend du modèle choisi, et une extrapolation lointaine est risquée.</strong></p>
+</div>
+<hr />
+<h1 id="aide-memoire">Aide-mémoire<a class="headerlink" href="#aide-memoire" title="Permanent link">&para;</a></h1>
+<h2 id="les-methodes-en-un-coup-dil">Les méthodes en un coup d'œil<a class="headerlink" href="#les-methodes-en-un-coup-dil" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Je veux...</th>
+<th>Méthode</th>
+<th>Partie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Une droite à la main</td>
+<td><strong>Mayer</strong> : deux points moyens <code>G₁</code>, <code>G₂</code>, puis <code>m</code> et <code>p</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>m</code> (Mayer)</td>
+<td><code>m = (y₂ − y₁) / (x₂ − x₁)</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>p</code> (Mayer)</td>
+<td><code>p = y₁ − m × x₁</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td>La meilleure droite</td>
+<td><strong>Moindres carrés</strong> (calculatrice) : <code>y = ax + b</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>Savoir si la droite est bonne</td>
+<td>**</td>
+<td>r</td>
+</tr>
+<tr>
+<td>Prévoir <code>y</code></td>
+<td>Remplacer <code>x</code> dans <code>y = ax + b</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>Trouver <code>x</code> ou résoudre une inégalité</td>
+<td>Résoudre <code>ax + b = y</code> (inverser l'inégalité si on divise par un négatif)</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Redresser un nuage courbe</td>
+<td><strong>Changement de variable</strong> (<code>x = v²</code>, <code>y = ln(z)</code>...)</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<h2 id="erreurs-frequentes">Erreurs fréquentes<a class="headerlink" href="#erreurs-frequentes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Mayer : oublier de couper en deux groupes égaux</strong> (les petits <code>x</code> d'un côté, les grands de l'autre).</li>
+<li><strong>Arrondir trop tôt</strong> <code>G₁</code> et <code>G₂</code>, ce qui déforme la droite.</li>
+<li><strong>Confondre <code>a</code> et <code>b</code></strong> : <code>a</code> est le coefficient directeur (la pente), <code>b</code> l'ordonnée à l'origine.</li>
+<li><strong>Croire que <code>r = −0,99</code> est un mauvais ajustement</strong> : il est excellent (seul <code>|r|</code> compte).</li>
+<li><strong>Oublier de retourner l'inégalité</strong> quand on divise par un nombre négatif.</li>
+<li><strong>Faire confiance à une extrapolation lointaine</strong> sans précaution.</li>
+<li><strong>Oublier de revenir aux variables de départ</strong> après un changement de variable (<code>x = v²</code> → écrire la relation avec <code>v</code>).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pied de page" >
+        
+          
+          <a href="../statistiques-deux-variables/" class="md-footer__link md-footer__link--prev" aria-label="Précédent: Statistiques deux variables">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Précédent
+              </span>
+              <div class="md-ellipsis">
+                Statistiques deux variables
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../probabilites-conditionnelles/" class="md-footer__link md-footer__link--next" aria-label="Suivant: Probabilités conditionnelles">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Suivant
+              </span>
+              <div class="md-ellipsis">
+                Probabilités conditionnelles
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/pdf.js"></script>
+      
+    
+  </body>
+</html>
