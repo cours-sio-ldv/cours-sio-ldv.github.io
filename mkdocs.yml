@@ -48,21 +48,21 @@ markdown_extensions:
 nav:
   - Accueil: index.md
   - CEJM:
-      - Vue d'ensemble: cejm\th1-q1-imperfections.md
-      - Concurrence : cejm\th1-q1-concurrence.md
-      - Marchés : cejm\th1-q1-marches.md
-      - Agents économiques : cejm\th1-q1-agents-economiques.md
-      - Vue d'ensemble Th1 Q1 : cejm\th1-q2-vue-ensemble.md
-      - Clauses du contrat : cejm\th1-q2-clauses-du-contrat.md
-      - Effets et inexecution : cejm\th1-q2-effets-et-inexecution.md
-      - Formation du contrat : cejm\th1-q2-formation-du-contrat.md
-      - Validite du contrat : cejm\th1-q2-validite-du-contrat.md
-      - Finalites et RSE: cejm\th1-q3-finalites-et-rse.md
-      - Logique entrepreneuriale manageriale: cejm\th1-q3-logiques-entrepreneuriale-manageriale.md
-      - Méthode et cas décathlon : cejm\th1-q3-methode-et-cas-decathlon.md
-      - Parties prenantes : cejm\th1-q3-parties-prenantes.md
-      - Performance indicateurs : cejm\th1-q3-performance-indicateurs.md
-      - Th1 Schéma notionnel : cejm\th1-schema-notionnel.md
+      - Vue d'ensemble: cejm/th1-q1-imperfections.md
+      - Concurrence : cejm/th1-q1-concurrence.md
+      - Marchés : cejm/th1-q1-marches.md
+      - Agents économiques : cejm/th1-q1-agents-economiques.md
+      - Vue d'ensemble Th1 Q1 : cejm/th1-q2-vue-ensemble.md
+      - Clauses du contrat : cejm/th1-q2-clauses-du-contrat.md
+      - Effets et inexecution : cejm/th1-q2-effets-et-inexecution.md
+      - Formation du contrat : cejm/th1-q2-formation-du-contrat.md
+      - Validite du contrat : cejm/th1-q2-validite-du-contrat.md
+      - Finalites et RSE: cejm/th1-q3-finalites-et-rse.md
+      - Logique entrepreneuriale manageriale: cejm/th1-q3-logiques-entrepreneuriale-manageriale.md
+      - Méthode et cas décathlon : cejm/th1-q3-methode-et-cas-decathlon.md
+      - Parties prenantes : cejm/th1-q3-parties-prenantes.md
+      - Performance indicateurs : cejm:th1-q3-performance-indicateurs.md
+      - Th1 Schéma notionnel : cejm/th1-schema-notionnel.md
   - Cybersécurité: 
     - Humez:
       - Menace attaques services en ligne: cybersecurite/humez/menaces-attaques-services-en-ligne.md
@@ -70,23 +70,23 @@ nav:
       - Test : cybersecurite/dassonville/temp.md
   - Développement:
     - Java:
-      - Variables & Saisie: developpement\Java\java-variables-saisie.md
-      - Caractères & Chaines: developpement\Java\java-caracteres-chaines.md
-      - Conditions & Booléens: developpement\Java\java-conditions-booleens.md
-      - Boucles: developpement\Java\java-boucles.md
-      - Tableaux: developpement\Java\java-tableaux.md
-      - Procédures fonctions: developpement\Java\java-procedures-fonctions.md
+      - Variables & Saisie: developpement/Java/java-variables-saisie.md
+      - Caractères & Chaines: developpement/Java/java-caracteres-chaines.md
+      - Conditions & Booléens: developpement/Java/java-conditions-booleens.md
+      - Boucles: developpement/Java/java-boucles.md
+      - Tableaux: developpement/Java/java-tableaux.md
+      - Procédures fonctions: developpement/Java/java-procedures-fonctions.md
   - Maths:
       - Système Numération: maths/systemes-numeration.md
       - Arithmetique: maths/arithmetique.md
       - Congruences: maths/congruences.md
       - Calcul matriciel: maths/calcul-matriciel.md
   - Maths Approfondies:
-      - Statistiques une variable : maths-appro\statistiques-une-variable.md
-      - Statistiques deux variables : maths-appro\statistiques-deux-variables.md
-      - Statistiques ajustement : maths-appro\statistiques-ajustement.md
-      - Probabilités conditionnelles : maths-appro\probabilites-conditionnelles.md
-      - Dénombrement : maths-appro\denombrement.md
+      - Statistiques une variable : maths-appro/statistiques-une-variable.md
+      - Statistiques deux variables : maths-appro/statistiques-deux-variables.md
+      - Statistiques ajustement : maths-appro/statistiques-ajustement.md
+      - Probabilités conditionnelles : maths-appro/probabilites-conditionnelles.md
+      - Dénombrement : maths-appro/denombrement.md
   - Réseau:
       - Architecture Réseau : reseau/architecture-reseaux.md
       - Adresse IP classes : reseau/adresse-ip-classes.md
