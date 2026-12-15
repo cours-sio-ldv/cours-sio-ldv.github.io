@@ -1,0 +1,266 @@
+/* ==========================================================================
+   DA "éditeur de code" pour MkDocs Material
+   Principe : le décor vient du vocabulaire de l'informatique (chemins de
+   fichiers, titres Markdown visibles, coloration syntaxique), le texte reste
+   le héros. Pas d'ombres, pas de dégradés, pas d'animation.
+   Pour changer les couleurs : modifier uniquement les 8 variables --dc-*.
+   ========================================================================== */
+
+/* ---------- Palette ------------------------------------------------------ */
+
+[data-md-color-scheme="default"] {
+  --dc-bg:      #fbfbfc;
+  --dc-surface: #f0f2f6;
+  --dc-border:  #d6dbe5;
+  --dc-fg:      #1d2230;
+  --dc-muted:   #5d667c;
+  --dc-faint:   #8b93a7;
+  --dc-accent:  #2a56c6;
+  --dc-accent-soft: rgba(42, 86, 198, 0.10);
+
+  /* coloration du code : bleu = mots-clés, ambre = chaînes */
+  --md-code-hl-keyword-color:     #2a56c6;
+  --md-code-hl-string-color:      #94560a;
+  --md-code-hl-number-color:      #a33a7a;
+  --md-code-hl-constant-color:    #a33a7a;
+  --md-code-hl-function-color:    #6b3fb5;
+  --md-code-hl-special-color:     #2a56c6;
+  --md-code-hl-comment-color:     #6f778c;
+  --md-code-hl-operator-color:    #5d667c;
+  --md-code-hl-punctuation-color: #5d667c;
+  --md-code-hl-name-color:        #1d2230;
+  --md-code-hl-variable-color:    #1d2230;
+}
+
+[data-md-color-scheme="slate"] {
+  --dc-bg:      #0d1117;
+  --dc-surface: #161b22;
+  --dc-border:  #2b323d;
+  --dc-fg:      #d0d7de;
+  --dc-muted:   #8b949e;
+  --dc-faint:   #5f6874;
+  --dc-accent:  #7fa2ff;
+  --dc-accent-soft: rgba(127, 162, 255, 0.14);
+
+  --md-code-hl-keyword-color:     #7fa2ff;
+  --md-code-hl-string-color:      #e3b26b;
+  --md-code-hl-number-color:      #e58bb0;
+  --md-code-hl-constant-color:    #e58bb0;
+  --md-code-hl-function-color:    #b79cff;
+  --md-code-hl-special-color:     #7fa2ff;
+  --md-code-hl-comment-color:     #7c85a0;
+  --md-code-hl-operator-color:    #9aa2bd;
+  --md-code-hl-punctuation-color: #9aa2bd;
+  --md-code-hl-name-color:        #d3d7e2;
+  --md-code-hl-variable-color:    #d3d7e2;
+}
+
+/* Branchement sur les variables de Material */
+[data-md-color-scheme="default"],
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color:            var(--dc-bg);
+  --md-default-fg-color:            var(--dc-fg);
+  --md-default-fg-color--light:     var(--dc-muted);
+  --md-default-fg-color--lighter:   var(--dc-faint);
+  --md-default-fg-color--lightest:  var(--dc-border);
+
+  --md-primary-fg-color:            var(--dc-accent);
+  --md-primary-bg-color:            var(--dc-fg);
+  --md-primary-bg-color--light:     var(--dc-muted);
+  --md-accent-fg-color:             var(--dc-accent);
+  --md-accent-fg-color--transparent: var(--dc-accent-soft);
+
+  --md-typeset-color:               var(--dc-fg);
+  --md-typeset-a-color:             var(--dc-accent);
+  --md-typeset-table-color:         var(--dc-border);
+  --md-typeset-mark-color:          var(--dc-accent-soft);
+
+  --md-code-bg-color:               var(--dc-surface);
+  --md-code-fg-color:               var(--dc-fg);
+
+  --md-footer-bg-color:             var(--dc-bg);
+  --md-footer-bg-color--dark:       var(--dc-bg);
+  --md-footer-fg-color:             var(--dc-fg);
+  --md-footer-fg-color--light:      var(--dc-muted);
+  --md-footer-fg-color--lighter:    var(--dc-faint);
+
+  --md-shadow-z1: none;
+  --md-shadow-z2: none;
+  --md-shadow-z3: none;
+}
+
+::selection { background: var(--dc-accent-soft); }
+
+/* ---------- En-tête : une barre plate, le titre est un chemin ------------- */
+
+.md-header {
+  background: var(--dc-bg);
+  color: var(--dc-fg);
+  box-shadow: none;
+  border-bottom: 1px solid var(--dc-border);
+}
+
+.md-header[data-md-state="shadow"] { box-shadow: none; }
+
+/* pas de logo : le titre suffit */
+.md-header__button.md-logo { display: none; }
+
+@media screen and (min-width: 76.25em) {
+  .md-header__title { margin-left: 0.6rem; }
+}
+
+.md-header__title {
+  font-family: var(--md-code-font-family);
+  font-weight: 500;
+}
+
+/* le nom du site se lit comme la racine du dossier : ~/cours-sio-ldv */
+.md-header__topic:first-child .md-ellipsis::before {
+  content: "~/";
+  color: var(--dc-faint);
+}
+
+.md-search__form {
+  background: var(--dc-surface);
+  border: 1px solid var(--dc-border);
+  border-radius: 2px;
+}
+
+.md-search__form:hover { background: var(--dc-surface); }
+
+.md-search__input::placeholder { color: var(--dc-muted); }
+
+/* ---------- Navigation : l'arborescence des dossiers ---------------------- */
+
+.md-nav,
+.md-path {
+  font-family: var(--md-code-font-family);
+}
+
+/* les dossiers se terminent par "/", les fiches non (comme `ls -F`) */
+.md-nav__item--nested > .md-nav__link > .md-ellipsis::after {
+  content: "/";
+  color: var(--dc-faint);
+}
+
+.md-nav__link--active,
+.md-nav__item .md-nav__link--active {
+  font-weight: 600;
+}
+
+/* fil d'Ariane = chemin du fichier : systeme / humez / sql */
+.md-path { font-size: 0.7rem; }
+
+.md-path__link { color: var(--dc-muted); }
+
+.md-path__item:not(:first-child)::before {
+  content: "/";
+  display: inline;
+  width: auto;
+  height: auto;
+  margin: 0 0.35em;
+  background: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  color: var(--dc-faint);
+}
+
+/* ---------- Texte -------------------------------------------------------- */
+
+.md-typeset {
+  line-height: 1.7;
+}
+
+/* une ligne de texte ne dépasse pas ~72 caractères ; code et tableaux restent larges */
+.md-typeset p,
+.md-typeset ul,
+.md-typeset ol {
+  max-width: 72ch;
+}
+
+/* titres : les # du Markdown restent visibles, ils indiquent le niveau */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4 {
+  font-family: var(--md-code-font-family);
+  font-weight: 600;
+  color: var(--dc-fg);
+  letter-spacing: -0.01em;
+}
+
+.md-typeset h1 { font-size: 1.7em;  margin: 0 0 1.1em; }
+.md-typeset h2 { font-size: 1.3em;  margin: 2.2em 0 0.7em; }
+.md-typeset h3 { font-size: 1.08em; margin: 1.8em 0 0.6em; }
+.md-typeset h4 { font-size: 0.95em; margin: 1.5em 0 0.5em; }
+
+.md-typeset h1::before,
+.md-typeset h2::before,
+.md-typeset h3::before,
+.md-typeset h4::before {
+  color: var(--dc-faint);
+  font-weight: 400;
+}
+
+.md-typeset h1::before { content: "# "; }
+.md-typeset h2::before { content: "## "; }
+.md-typeset h3::before { content: "### "; }
+.md-typeset h4::before { content: "#### "; }
+
+/* ---------- Code --------------------------------------------------------- */
+
+.md-typeset :not(pre) > code {
+  border: 1px solid var(--dc-border);
+  border-radius: 2px;
+  padding: 0.05em 0.35em;
+  font-size: 0.85em;
+}
+
+.md-typeset .highlight {
+  border: 1px solid var(--dc-border);
+  border-radius: 2px;
+}
+
+.md-typeset pre > code {
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+/* ---------- Tableaux ----------------------------------------------------- */
+
+.md-typeset table:not([class]) {
+  border: 1px solid var(--dc-border);
+  border-radius: 2px;
+  box-shadow: none;
+  font-size: 0.78rem;
+}
+
+.md-typeset table:not([class]) th {
+  background: var(--dc-surface);
+  color: var(--dc-fg);
+  font-family: var(--md-code-font-family);
+  font-weight: 600;
+}
+
+/* ---------- Encadrés (À retenir, Attention...) --------------------------- */
+
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: 2px;
+  box-shadow: none;
+  font-size: 0.78rem;
+}
+
+.md-typeset .admonition-title,
+.md-typeset summary {
+  font-family: var(--md-code-font-family);
+  font-weight: 600;
+  font-size: 0.95em;
+}
+
+/* ---------- Pied de page ------------------------------------------------- */
+
+.md-footer { border-top: 1px solid var(--dc-border); }
+
+.md-footer__link,
+.md-footer__title { font-family: var(--md-code-font-family); }

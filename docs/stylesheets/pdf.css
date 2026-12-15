@@ -1,0 +1,117 @@
+/* ==========================================================================
+   Bouton « Télécharger en PDF » + mise en page d'impression.
+   À charger APRÈS extra.css (voir mkdocs.yml).
+   ========================================================================== */
+
+/* ---------- Le bouton ---------------------------------------------------- */
+
+.dc-pdf {
+  display: block;
+  width: fit-content;
+  margin: 0 0 0.8rem auto;
+  padding: 0.3em 0.7em;
+  font: 500 0.68rem/1.4 var(--md-code-font-family);
+  color: var(--dc-muted);
+  background: transparent;
+  border: 1px solid var(--dc-border);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.dc-pdf:hover,
+.dc-pdf:focus-visible {
+  color: var(--dc-accent);
+  border-color: var(--dc-accent);
+}
+
+/* ---------- Impression / export PDF -------------------------------------- */
+
+@media print {
+  @page { margin: 16mm 14mm; }
+
+  /* on force la palette claire, même si le site est affiché en sombre */
+  [data-md-color-scheme="default"],
+  [data-md-color-scheme="slate"] {
+    --dc-bg:      #ffffff;
+    --dc-surface: #f1f3f7;
+    --dc-border:  #c9ced8;
+    --dc-fg:      #14171f;
+    --dc-muted:   #444b5c;
+    --dc-faint:   #7a8296;
+    --dc-accent:  #1f46a8;
+    --dc-accent-soft: rgba(31, 70, 168, 0.10);
+
+    --md-code-hl-keyword-color:     #1f46a8;
+    --md-code-hl-string-color:      #8a4f08;
+    --md-code-hl-number-color:      #9a3270;
+    --md-code-hl-constant-color:    #9a3270;
+    --md-code-hl-function-color:    #5e36a3;
+    --md-code-hl-special-color:     #1f46a8;
+    --md-code-hl-comment-color:     #5f677c;
+    --md-code-hl-operator-color:    #444b5c;
+    --md-code-hl-punctuation-color: #444b5c;
+    --md-code-hl-name-color:        #14171f;
+    --md-code-hl-variable-color:    #14171f;
+  }
+
+  body { background: #ffffff; }
+
+  /* on garde uniquement le contenu de la fiche */
+  .md-header,
+  .md-sidebar,
+  .md-footer,
+  .md-top,
+  .md-path,
+  .md-tabs,
+  .dc-pdf,
+  .headerlink,
+  .md-clipboard {
+    display: none !important;
+  }
+
+  .md-main__inner,
+  .md-content,
+  .md-content__inner {
+    margin: 0;
+    padding: 0;
+    max-width: none;
+  }
+
+  .md-typeset p,
+  .md-typeset ul,
+  .md-typeset ol {
+    max-width: none;
+  }
+
+  /* garder les couleurs des tableaux et blocs de code à l'impression */
+  .md-typeset pre > code,
+  .md-typeset table:not([class]) th,
+  .md-typeset .admonition-title,
+  .md-typeset summary {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* éviter de couper un bloc en deux entre deux pages */
+  .md-typeset pre,
+  .md-typeset .highlight,
+  .md-typeset .admonition,
+  .md-typeset details,
+  .md-typeset table tr,
+  .md-typeset img {
+    break-inside: avoid;
+  }
+
+  .md-typeset h1,
+  .md-typeset h2,
+  .md-typeset h3,
+  .md-typeset h4 {
+    break-after: avoid;
+  }
+
+  /* les longues lignes de code passent à la ligne au lieu d'être coupées */
+  .md-typeset pre > code {
+    white-space: pre-wrap;
+    overflow: visible;
+  }
+}
